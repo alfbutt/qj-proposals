@@ -5819,9 +5819,10 @@ function _buildAdsProposal() {
   const gstMult        = includeGst ? 1.1 : 1;
   const spendDisplay   = `$${spendMin}`;
   const weeklyDisplay  = `$${Math.round(spendMin * 7 * gstMult).toLocaleString('en-AU')}`;
-  const mgmtRaw        = parseFloat(mgmtWeekly) || 0;
-  const mgmtFinal      = includeGst ? Math.round(mgmtRaw * 1.1) : mgmtRaw;
-  const mgmtDisplay    = `$${mgmtFinal}/week${includeGst ? ' inc. GST' : ' + GST'}`;
+  const mgmtRaw        = parseFloat(mgmtWeekly);
+  const mgmtDisplay    = isNaN(mgmtRaw)
+    ? mgmtWeekly  // raw string e.g. "Packages range from $300 - $500 per week"
+    : `$${includeGst ? Math.round(mgmtRaw * 1.1) : mgmtRaw}/week${includeGst ? ' inc. GST' : ' + GST'}`;
   const today = new Date().toLocaleDateString('en-AU', { day:'numeric', month:'long', year:'numeric' });
 
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><!-- v28sep --><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -5959,10 +5960,10 @@ body{background:var(--dark);color:#fff;font-family:-apple-system,BlinkMacSystemF
     <div class="sec-body">No lock-in contracts. No hidden fees. A flexible daily ad spend — start lean, scale up as results come in.</div>
     <div class="spend-block">
       <div style="font-size:13px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;">Daily Ad Spend</div>
-      <div class="spend-amount">${spendDisplay}<span style="font-size:22px;color:#555;"> p/d minimum</span></div>
+      <div class="spend-amount">${spendDisplay}<span style="font-size:22px;color:#555;"> p/d</span></div>
       <div class="spend-period">Goes directly to your ad account · ~${weeklyDisplay}/week estimated${includeGst ? ' inc. GST' : ''}</div>
       <div class="spend-breakdown">
-        <div class="spend-item"><div class="val">${spendDisplay}</div><div class="lbl">Minimum daily</div></div>
+        <div class="spend-item"><div class="val">${spendDisplay}</div><div class="lbl">Daily ad spend</div></div>
         <div class="spend-item"><div class="val">${weeklyDisplay}</div><div class="lbl">Est. weekly</div></div>
         <div class="spend-item"><div class="val">100%</div><div class="lbl">To your ads</div></div>
       </div>
