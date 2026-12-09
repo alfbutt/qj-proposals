@@ -2798,6 +2798,14 @@
         </div>
         <div id="pipeline-guarantee-label" style="font-size:10px;color:#444;margin-bottom:10px;line-height:1.5;">Off — $500k in pipeline opportunity within 90 days or we work free after</div>
 
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;margin-bottom:2px;">
+          <label class="pa-label" style="margin:0;">🏦 Include 5 Deposits in 90 Days Guarantee</label>
+          <div id="deposit-guarantee-toggle" data-on="true" onclick="toggleDepositGuarantee()" style="width:44px;height:24px;border-radius:12px;background:#C9A225;cursor:pointer;position:relative;transition:background 0.2s;flex-shrink:0;">
+            <div id="deposit-guarantee-knob" style="width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:3px;left:23px;transition:left 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.3);"></div>
+          </div>
+        </div>
+        <div id="deposit-guarantee-label" style="font-size:10px;color:#C9A225;margin-bottom:10px;line-height:1.5;">On — 5 confirmed deposits in 90 days or we work free</div>
+
         <label class="pa-label" style="margin-top:10px;">Payment Link (after signing)</label>
         <input class="pa-input" id="pa-payment-url" type="text" placeholder="e.g. https://pay.qualityjobs.com.au/...">
         <div style="font-size:10px;color:#444;margin-top:4px;line-height:1.5;">Client is redirected here after they sign — e.g. Stripe, Square or your invoice link.</div>
@@ -7021,6 +7029,26 @@ async function pipelineDelete(id) {
   });
 })();
 
+function toggleDepositGuarantee() {
+  const toggle = document.getElementById('deposit-guarantee-toggle');
+  const knob   = document.getElementById('deposit-guarantee-knob');
+  const label  = document.getElementById('deposit-guarantee-label');
+  const isOn   = toggle.dataset.on === 'true';
+  if (isOn) {
+    toggle.dataset.on       = 'false';
+    toggle.style.background = '#333';
+    knob.style.left         = '3px';
+    label.style.color       = '#444';
+    label.textContent       = 'Off — deposit guarantee not included';
+  } else {
+    toggle.dataset.on       = 'true';
+    toggle.style.background = '#C9A225';
+    knob.style.left         = '23px';
+    label.style.color       = '#C9A225';
+    label.textContent       = 'On — 5 confirmed deposits in 90 days or we work free';
+  }
+}
+
 function togglePipelineGuarantee() {
   const toggle = document.getElementById('pipeline-guarantee-toggle');
   const knob   = document.getElementById('pipeline-guarantee-knob');
@@ -7094,6 +7122,7 @@ async function _buildAgreement(tunnelBase) {
   const ongoingRetainer   = (document.getElementById('agr-t-retainer')?.value || '').trim();
   const includeCallOff          = document.getElementById('calloff-toggle')?.dataset.on !== 'false';
   const includePipelineGuarantee = document.getElementById('pipeline-guarantee-toggle')?.dataset.on === 'true';
+  const includeDepositGuarantee  = document.getElementById('deposit-guarantee-toggle')?.dataset.on !== 'false';
   const clientABN         = (document.getElementById('agr-t-abn')?.value || '').trim();
 
   // Build scope from selected services + always-included core items
@@ -7405,20 +7434,20 @@ async function _buildAgreement(tunnelBase) {
 
   ${includeGuarantee ? `<!-- 7. GUARANTEE -->
   <h2>7. Guarantee Mechanics</h2>
-  <div class="guarantee-box" style="border-color:#E8C04A;">
+  ${includeDepositGuarantee ? `<div class="guarantee-box" style="border-color:#E8C04A;">
     <h3>7.1 Deposit Guarantee</h3>
     <p style="margin:0">Quality Jobs guarantees that ${clientName} will receive a minimum of <strong>5 confirmed deposits</strong> from leads generated through the programme within the first <strong>90 days</strong> of campaign launch. If this benchmark is not met, Quality Jobs will continue managing all campaigns at <strong>no management fee</strong> until 5 deposits are achieved.</p>
-  </div>
+  </div>` : ''}
   <div class="guarantee-box" style="margin-top:12px;">
-    <h3>7.2 Performance Guarantee</h3>
+    <h3>${includeDepositGuarantee ? '7.2' : '7.1'} Performance Guarantee</h3>
     <p style="margin:0">${isMtM ? `Quality Jobs guarantees that ${clientName} will achieve a minimum of <strong>${guaranteeAmt}</strong> in verified renovation work from leads generated through the programme.${guaranteeQuotes ? ` Based on the volume and quality of leads delivered, ${clientName} can reasonably expect to receive <strong>${guaranteeQuotes} job quotes</strong> per month.` : ''}` : `Quality Jobs guarantees that within the initial ${duration} term, ${clientName} will achieve a minimum of <strong>${guaranteeAmt}</strong> in verified renovation work from leads generated through the programme.${guaranteeQuotes ? ` Based on the volume and quality of leads delivered, ${clientName} can reasonably expect to receive <strong>${guaranteeQuotes} job quotes</strong> during this period.` : ''}`}</p>
   </div>
   ${includeCallOff ? `<div class="guarantee-box" style="margin-top:12px;">
-    <h3>7.3 One-Month Revenue Call-Off Period</h3>
+    <h3>${includeDepositGuarantee ? '7.3' : '7.2'} One-Month Revenue Call-Off Period</h3>
     ${isMtM ? '' : `<p style="margin:0">Upon completion of the initial ${duration} term, a <strong>1-month call-off period</strong> will commence automatically. During this month ${clientName} continues on the standard management fee and Quality Jobs continues all services in full. This period exists solely to allow leads and quotes generated during the programme to convert into confirmed, invoiced revenue — ensuring ${clientName} receives full credit for all pipeline work produced.</p>`}
   </div>` : ''}
   <div class="guarantee-box" style="margin-top:12px;">
-    <h3>7.4 "Work for Free" Commitment</h3>
+    <h3>${includeDepositGuarantee ? '7.4' : '7.3'} "Work for Free" Commitment</h3>
     <p style="margin:0">${isMtM ? `If the ${guaranteeAmt} revenue benchmark has not been reached in any given month, Quality Jobs will continue managing and optimising all campaigns at <strong>no additional management fee</strong> for a further <strong>1 month</strong>.` : `If, after the initial ${duration} term${includeCallOff ? ' <strong>plus</strong> the one-month call-off period' : ''}, the ${guaranteeAmt} revenue benchmark has still not been reached, Quality Jobs will continue managing and optimising all campaigns at <strong>no additional management fee</strong> for a further <strong>1 month</strong>.`}</p>
     <ul style="margin-top:10px;">
       <li><span>Guarantee applies to management fees only — ad spend continues to be paid directly by ${clientName}</span></li>
@@ -7427,7 +7456,7 @@ async function _buildAgreement(tunnelBase) {
   </div>
   ${includePipelineGuarantee ? `
   <div class="guarantee-box" style="margin-top:12px;border-color:#C9A225;">
-    <h3>7.5 $500,000 Pipeline Opportunity Guarantee</h3>
+    <h3>${includeDepositGuarantee ? '7.5' : '7.4'} $500,000 Pipeline Opportunity Guarantee</h3>
     <p style="margin:0">Quality Jobs guarantees to generate a minimum of <strong>$500,000 in pipeline opportunity</strong> (combined value of quotes issued and leads qualified) for ${clientName} within the initial ${duration} term. If this benchmark is not reached by the end of the ${duration} term, Quality Jobs will continue providing all services at <strong>no management fee</strong> until the $500,000 pipeline figure is achieved.</p>
     <ul style="margin-top:10px;">
       <li><span>Pipeline opportunity is defined as the combined value of all quotes issued and qualified leads passed to ${clientName} during the term</span></li>
@@ -7437,7 +7466,7 @@ async function _buildAgreement(tunnelBase) {
   </div>` : ''}
   ${ongoingRetainer ? `
   <div class="guarantee-box" style="margin-top:12px;">
-    <h3>${includePipelineGuarantee ? '7.6' : '7.5'} Ongoing Monthly Retainer</h3>
+    <h3>${[includeDepositGuarantee, includePipelineGuarantee].filter(Boolean).length === 2 ? '7.6' : [includeDepositGuarantee, includePipelineGuarantee].some(Boolean) ? '7.5' : '7.4'} Ongoing Monthly Retainer</h3>
     <p style="margin:0">${isMtM ? `This agreement operates on a rolling month-by-month basis at a retainer of <strong>${price}</strong>. Either party may terminate by providing <strong>30 days written notice</strong> at any time.` : `Following the completion of the initial ${duration} term, this agreement will continue on a rolling monthly basis at a retainer of <strong>${ongoingRetainer}</strong>. Either party may terminate the ongoing arrangement by providing 30 days written notice at any time.`}</p>
   </div>` : ''}
 
