@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><!-- v28sep -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quality Jobs — Proposal for Lifestyle Building Services</title>
+<script>
+(function(){
+  try {
+    var sent = sessionStorage.getItem('qj_notified');
+    if (sent) return;
+    sessionStorage.setItem('qj_notified','1');
+    fetch('https://qj-ad-previews.netlify.app/.netlify/functions/qj-notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action:       'opened',
+        doc_type:     'Proposal',
+        client_name:  'Lifestyle Building Services',
+        contact_name: 'Kathy & Eddie',
+        doc_url:      location.href,
+        filename:     window._QJ_FILENAME || '',
+        opened_at:    new Date().toLocaleString('en-AU',{timeZone:'Australia/Sydney'})
+      })
+    });
+  } catch(e) {}
+})();
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --gold:#C9A225;--gold-light:#E8C04A;--gold-dark:#A07B10;
+    --charcoal:#1a1a1a;--charcoal2:#252525;--charcoal3:#2a2a2a;
+    --cream:#F2EDE4;--cream2:#EDE8DF;
+    --white:#ffffff;--text-mid:#555;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--charcoal);color:var(--white);overflow-x:hidden;}
+
+  /* ── HERO ── */
+  #hero{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;padding:80px 40px;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#000 0%,var(--charcoal) 100%);
+  }
+  .grid-bg{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(201,162,37,0.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(201,162,37,0.05) 1px,transparent 1px);
+    background-size:80px 80px;
+  }
+  .hero-glow{
+    position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+    width:700px;height:700px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,37,0.15) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .logos-row{
+    display:flex;align-items:center;gap:16px;margin-bottom:36px;
+    animation:fadeUp 0.5s ease both;
+  }
+  .logos-row .divider{
+    width:1px;height:48px;background:rgba(201,162,37,0.3);
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(201,162,37,0.1);border:1px solid rgba(201,162,37,0.2);
+    border-radius:100px;padding:6px 18px;font-size:11px;font-weight:700;
+    color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;
+    margin-bottom:24px;animation:fadeUp 0.5s 0.1s ease both;
+  }
+  .hero-prepared{font-size:12px;color:#666;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;animation:fadeUp 0.5s 0.15s ease both;}
+  .hero-client{
+    font-size:clamp(52px,8vw,96px);font-weight:900;line-height:1;
+    background:linear-gradient(135deg,#fff 30%,var(--gold) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:20px;animation:fadeUp 0.5s 0.2s ease both;
+  }
+  .hero-sub{font-size:17px;color:rgba(255,255,255,0.45);max-width:580px;line-height:1.8;margin-bottom:48px;animation:fadeUp 0.5s 0.3s ease both;}
+  .hero-cta{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:#000;border:none;border-radius:100px;padding:16px 40px;
+    font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;
+    box-shadow:0 8px 40px rgba(201,162,37,0.35);
+    transition:transform 0.2s,box-shadow 0.2s;animation:fadeUp 0.5s 0.4s ease both;
+  }
+  .hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(201,162,37,0.45);}
+  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:10px;color:#333;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite;}
+
+  /* ── SECTION BASE ── */
+  .sec{padding:100px 40px;max-width:1040px;margin:0 auto;}
+  .sec-tag{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+  .sec-title{font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1.05;margin-bottom:16px;}
+  .sec-body{font-size:16px;color:rgba(255,255,255,0.45);line-height:1.8;max-width:680px;}
+
+  /* ── PROBLEM ── */
+  #problem{background:#111;border-top:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;max-width:100%;padding:100px 40px;}
+  #problem .inner{max-width:1040px;margin:0 auto;}
+  .pain-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:40px;}
+  .pain-card{
+    background:var(--charcoal2);border:1px solid #2e2e2e;border-radius:16px;padding:24px;
+    position:relative;overflow:hidden;
+  }
+  .pain-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#e74c3c,transparent);}
+  .pain-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.4;}
+  .pain-no{font-size:28px;font-weight:900;color:#e74c3c;opacity:0.15;position:absolute;top:14px;right:16px;line-height:1;}
+
+  /* ── MIRO BOARD EMBED ── */
+  #system{background:var(--charcoal);max-width:100%;padding:100px 40px;}
+  #system .inner{max-width:1040px;margin:0 auto;}
+  .miro-frame{
+    margin-top:40px;border-radius:20px;overflow:hidden;
+    border:1px solid rgba(201,162,37,0.25);
+    box-shadow:0 20px 80px rgba(0,0,0,0.6);
+    position:relative;
+  }
+  .miro-bar{
+    background:#111;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e1e1e;
+  }
+  .miro-dots{display:flex;gap:5px;}
+  .miro-dots span{width:11px;height:11px;border-radius:50%;display:block;}
+  .miro-url{flex:1;background:#0a0a0a;border-radius:5px;padding:4px 12px;font-size:11px;color:#555;font-family:monospace;}
+  .miro-iframe{width:100%;height:600px;border:none;display:block;background:#1a1a1a;}
+
+  /* ── TESTIMONIALS ── */
+  #social{background:#111;border-top:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;max-width:100%;padding:100px 0 100px;}
+  #social .inner{max-width:1040px;margin:0 auto;padding:0 40px;}
+  .testi-track{
+    display:flex;gap:16px;overflow-x:auto;padding:32px 40px 16px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:var(--gold) #222;
+  }
+  .testi-track::-webkit-scrollbar{height:4px;}
+  .testi-track::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+  .testi-card{
+    flex-shrink:0;width:220px;scroll-snap-align:start;
+    background:var(--charcoal2);border:1px solid #2e2e2e;border-radius:16px;overflow:hidden;
+    transition:transform 0.2s,border-color 0.2s;
+  }
+  .testi-card:hover{transform:translateY(-4px);border-color:var(--gold);}
+  .testi-photo{position:relative;}
+  .testi-photo img{width:100%;height:200px;object-fit:cover;object-position:top;display:block;}
+  .testi-photo .placeholder{width:100%;height:200px;background:linear-gradient(135deg,#1a1a2e,#2a2a4e);display:flex;align-items:center;justify-content:center;font-size:40px;}
+  .testi-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .testi-play div{width:46px;height:46px;background:rgba(0,0,0,0.6);border-radius:50%;border:2.5px solid rgba(255,255,255,0.8);display:flex;align-items:center;justify-content:center;}
+  .testi-play div::after{content:'';width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:17px solid #fff;margin-left:3px;}
+  .testi-info{padding:12px 14px;}
+  .testi-amount{font-size:20px;color:var(--gold);font-weight:900;}
+  .testi-name{font-size:11px;font-weight:700;color:#fff;margin:3px 0 2px;}
+  .testi-result{font-size:10px;color:rgba(255,255,255,0.5);line-height:1.4;}
+
+  /* ── STATS ── */
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0;}
+  .stat-card{background:var(--charcoal2);border:1px solid #2e2e2e;border-radius:16px;padding:28px;text-align:center;}
+  .stat-val{font-size:52px;font-weight:900;color:var(--gold);line-height:1;}
+  .stat-label{font-size:11px;color:#555;margin-top:8px;text-transform:uppercase;letter-spacing:1px;}
+
+  /* ── INSIGHTS (from transcript) ── */
+  .insight-card{background:#111;border:1px solid #1e1e1e;border-radius:16px;padding:28px;margin-top:24px;}
+  .insight-card .itag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:16px;}
+  .insight-line{display:flex;gap:10px;font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:10px;}
+  .insight-line span{color:var(--gold);flex-shrink:0;font-weight:700;}
+
+  /* ── INVESTMENT ── */
+  .price-card{
+    background:linear-gradient(145deg,var(--charcoal),var(--charcoal2));
+    border:1px solid var(--gold);border-radius:24px;padding:52px;
+    margin-top:40px;position:relative;overflow:hidden;text-align:center;
+  }
+  .price-card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(201,162,37,0.08),transparent);
+  }
+  .price-amount{font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--gold);line-height:1.2;}
+  .price-period{font-size:16px;color:#555;margin-top:6px;}
+  .price-adspend{font-size:13px;color:#444;margin-top:4px;}
+  .incl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:32px auto;max-width:600px;text-align:left;}
+  .incl-item{display:flex;align-items:center;gap:8px;font-size:13px;color:#ccc;}
+  .incl-item::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;}
+  .guarantee{
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(201,162,37,0.1);border:1px solid rgba(201,162,37,0.2);
+    border-radius:100px;padding:12px 24px;font-size:13px;color:var(--gold);font-weight:600;margin-top:24px;
+  }
+
+  /* ── NEXT STEPS ── */
+  .steps{margin-top:40px;display:flex;flex-direction:column;gap:14px;}
+  .step-row{display:flex;align-items:flex-start;gap:16px;background:var(--charcoal2);border:1px solid #2e2e2e;border-radius:14px;padding:20px;}
+  .step-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#000;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+  .step-desc{font-size:12px;color:#555;line-height:1.5;}
+
+  /* ── FOOTER ── */
+  footer{background:#000;border-top:1px solid #111;text-align:center;padding:70px 40px;}
+  footer img{height:44px;margin-bottom:16px;}
+  footer .cta{font-size:22px;font-weight:800;color:#fff;margin-bottom:8px;}
+  footer p{font-size:12px;color:#333;}
+
+  /* ── CREAM ACCENT STRIP ── */
+  .cream-strip{
+    background:var(--cream);padding:60px 40px;border-top:none;border-bottom:none;
+    max-width:100%;
+  }
+  .cream-strip .inner{max-width:1040px;margin:0 auto;}
+  .cream-strip .sec-tag{color:var(--gold-dark);}
+  .cream-strip .sec-title{color:var(--charcoal);}
+  .cream-strip .sec-body{color:var(--text-mid);}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ── MOBILE RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .hero-title{font-size:clamp(32px,9vw,52px);}
+    .hero-sub{font-size:15px;}
+    .hero-cta{padding:14px 28px;font-size:14px;}
+    .sec{padding:64px 20px;}
+    #problem{padding:64px 20px;}
+    #social{padding:64px 0;}
+    #social .inner{padding:0 20px;}
+    .testi-track{padding:24px 20px 16px;}
+    .testi-card{width:180px;}
+    .testi-photo img,.testi-photo .placeholder{height:180px;}
+    .pain-grid{grid-template-columns:1fr;}
+    .stats-row{grid-template-columns:1fr;gap:12px;}
+    .incl-grid{grid-template-columns:1fr;}
+    .steps{gap:16px;}
+    .step-row{gap:14px;}
+    .step-num{width:36px;height:36px;font-size:14px;flex-shrink:0;}
+    /* Show mobile Miro board nav, hide desktop iframe */
+    .miro-iframe{display:none !important;}
+    .miro-mobile-fallback{display:flex !important;}
+    /* Logos bar */
+    .logo-bar{gap:16px 24px;}
+    /* Next steps section */
+    #next-steps{padding:64px 20px;}
+    /* Quoting bonus */
+    .quoting-inner{flex-direction:column;gap:24px;}
+    footer{padding:60px 20px;}
+    footer .cta{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="logos-row">
+    <img src="https://proposals.qualityjobs.com.au/qj-logo.png" style="height:56px;width:auto;" alt="Quality Jobs" onerror="this.style.display='none'">
+    <div class="divider"></div><img src="data:image/webp;base64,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" style="height:56px;width:auto;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.05);padding:6px;">
+  </div>
+  <div class="hero-tag">✦ Exclusive Proposal · 11 December 2026</div>
+  <div class="hero-prepared">Prepared exclusively for</div>
+  <div class="hero-client">Lifestyle Building Services</div>
+  <div class="hero-sub">Hi Kathy & Eddie — this is exactly how Quality Jobs is going to take your Bathroom Renovations business to 10 Qualified Job Quotes. Built just for you.</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;">
+    <a class="hero-cta" href="#problem">See the plan →</a>
+    <a href="https://proposals.qualityjobs.com.au/qj-agreement-lifestyle-building-services-1796939103208.html" target="_blank" style="display:inline-block;background:transparent;border:2px solid rgba(201,162,37,0.6);color:#C9A225;font-weight:800;font-size:15px;letter-spacing:0.5px;padding:16px 36px;border-radius:14px;text-decoration:none;transition:all 0.2s;">✍️ Review &amp; Sign Agreement</a>
+  </div>
+  <div class="scroll-hint">↓ scroll to explore</div>
+</div>
+
+<!-- PROBLEM -->
+<div id="problem">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-tag">The Problem</div>
+      <div class="sec-title">What we identified<br>standing in your way</div>
+      <div class="sec-body">From our conversation, these are the exact friction points we're going to eliminate.</div>
+    </div>
+    <div class="pain-grid">
+      
+          <div class="pain-card reveal">
+            <div class="pain-no">1</div>
+            <div class="pain-title">Your business is at a critical transition point, with succession planning top of mind as you bring the next generation into leadership. You need systems and processes that ensure your operation runs with predictability and consistency—so the business thrives under new ownership, not just survives it.</div>
+          </div>
+    </div>
+  </div>
+</div>
+
+<!-- SYSTEM: MIRO BOARD EMBED -->
+<div id="system">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-tag">Your Custom Renovation System</div>
+      <div class="sec-title">The full system<br>we walked you through</div>
+      <div class="sec-body">This is the exact framework we're implementing for Lifestyle Building Services. Scroll through every component below.</div>
+    </div>
+    <div class="miro-frame reveal">
+      <div class="miro-bar">
+        <div class="miro-dots">
+          <span style="background:#ff5f57;"></span>
+          <span style="background:#febc2e;"></span>
+          <span style="background:#28c840;"></span>
+        </div>
+        <div class="miro-url">qualityjobs.com.au — Renovation Marketing System</div>
+      </div>
+      <iframe class="miro-iframe" src="https://proposals.qualityjobs.com.au/qj-pitch-canvas.html?board=4" scrolling="yes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" id="miro-embed"></iframe>
+
+      <!-- MOBILE MIRO NAV — actual Board 4 iframe with step navigation -->
+      <div class="miro-mobile-fallback" style="display:none;flex-direction:column;background:#0a0a14;">
+        <!-- Step label bar -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#111;border-bottom:1px solid #1a1a2a;flex-shrink:0;">
+          <div>
+            <div id="mb-step-label" style="font-size:13px;font-weight:800;color:#fff;line-height:1.2;">Renovation Marketing System</div>
+            <div id="mb-step-counter" style="font-size:10px;color:#C9A225;font-weight:700;margin-top:1px;">Step 1 of 9</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="mb-prev" onclick="event.preventDefault();event.stopPropagation();mbPrev();" style="width:44px;height:44px;border-radius:50%;background:#1a1a2a;border:1px solid #2a2a3a;color:#888;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;" disabled>‹</button>
+            <button id="mb-next" onclick="event.preventDefault();event.stopPropagation();mbNext();" style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#C9A225,#E8C04A);border:none;color:#000;font-size:18px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;">›</button>
+          </div>
+        </div>
+        <!-- The actual Miro Board iframe -->
+        <iframe id="mb-iframe" src="https://proposals.qualityjobs.com.au/qj-pitch-canvas.html?board=4"
+          style="width:100%;height:480px;border:none;display:block;background:#111;pointer-events:none;"
+          scrolling="no"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+        <!-- Dot strip -->
+        <div style="display:flex;gap:5px;align-items:center;justify-content:center;padding:10px;background:#111;border-top:1px solid #1a1a2a;flex-wrap:wrap;">
+          <div class="mb-dot" onclick="mbGoTo(0)" title="Renovation Marketing System" style="width:18px;height:6px;border-radius:3px;background:#C9A225;transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(1)" title="Social Media Set Up" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(2)" title="Targeted Renovation Ads" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(3)" title="Lead Vetting Team" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(4)" title="CRM Ecosystem" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(5)" title="Booking System" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(6)" title="Quoting Software" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(7)" title="ROI Dashboard" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(8)" title="Client Results" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:32px;">
+      
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">🎯</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Meta Ads</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Hyper-targeted campaigns engineered to reach homeowners with real renovation budgets.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">📱</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Social Media Setup</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Your pages rebuilt from the ground up to attract and convert high-quality leads.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">💬</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">CRM Ecosystem</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Every enquiry, message and follow-up centralised in one branded mobile app.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">📅</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Booking System</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Qualified leads book directly into your calendar — fully automated.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">📋</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Quoting Software</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Professional proposals that close jobs faster and justify premium pricing.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">📊</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">ROI Tracking</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Full transparency — every dollar tracked from ad impression to closed job.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">🎙️</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Vetting Team</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Our team calls every lead within minutes so only serious buyers reach your calendar.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">💳</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Finance Partner</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Give clients flexible payment options and close bigger jobs with ease.</div>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF: TESTIMONIALS -->
+<div id="social">
+  <div class="inner reveal">
+    <div class="sec-tag">Client Results</div>
+    <div class="sec-title">What other renovation<br>companies are achieving</div>
+    <div class="sec-body">These are real clients, real numbers. Scroll through to see what's possible.</div>
+  </div>
+  <div class="testi-track">
+    
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-josh3.webp" alt="Josh" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$330k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 weeks</div></div>
+          <div class="testi-name">Josh, Quality Custom Homes</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 South Burnett Region</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-elijah.png" alt="Elijah" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$350k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 3 months</div></div>
+          <div class="testi-name">Elijah, Spa Space</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Brisbane</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-scott.webp" alt="Scott" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$450k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">pipeline in 3 months</div></div>
+          <div class="testi-name">Scott, Rapid Bathroom Specialists</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Sydney</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-vish.png" alt="Vish" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$500k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">over 5 months</div></div>
+          <div class="testi-name">Vish, Streamline Building Projects</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Canberra</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-ryan.png" alt="Ryan" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$200k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 months</div></div>
+          <div class="testi-name">Ryan, Mode Group</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Melbourne</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-sean2.webp" alt="Sean" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$500k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 3-4 months</div></div>
+          <div class="testi-name">Sean, Quality Custom Homes</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 South Burnett Region</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-kbg.webp" alt="Zoran" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$1.2M</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 months</div></div>
+          <div class="testi-name">Zoran, KBG Renovations</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Melbourne</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-dws.png" alt="DWS" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$300k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 months</div></div>
+          <div class="testi-name">DWS, DWS Building Co.</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Melbourne</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-jeremy2.png" alt="Jeremy" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$112k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">kitchen in 2 weeks</div></div>
+          <div class="testi-name">Jeremy, Aurum Kitchens</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Newcastle</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-jorge.png" alt="Jorge" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$93k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 1 month</div></div>
+          <div class="testi-name">Jorge, Budget Reno</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Canberra</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-harry.png" alt="Harry" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$300k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">over 5 months</div></div>
+          <div class="testi-name">Harry, Simply Shutters & Shades</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Adelaide</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-andrew.png" alt="Andrew" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$70k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in first month</div></div>
+          <div class="testi-name">Andrew, Buildavate</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Gold Coast</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-rr.png" alt="Derek" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$120k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 30 days</div></div>
+          <div class="testi-name">Derek, Renovate Right Homes</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Gold Coast</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-l2-2.jpg" alt="Jackson" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$2M+</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">pipeline filled</div></div>
+          <div class="testi-name">Jackson, L2 Homes</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Canberra</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-barco2.png" alt="Ryan" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$140k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 months</div></div>
+          <div class="testi-name">Ryan, Barco Build</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Adelaide</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-boss.png" alt="Boss Carpentry Group" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$100k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in first month</div></div>
+          <div class="testi-name">Boss Carpentry Group</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Melbourne</div>
+        </div>
+      </div>
+  </div>
+  <div class="inner">
+    
+    <div class="insight-card reveal">
+      <div class="itag">From Our Conversation</div>
+      <div class="insight-line"><span>→</span>Grand Tiling & Waterproofing currently generates 70% of revenue from builder referrals with minimal profit margins, while private bathroom renovation work offers significantly higher margins—up to 25% profit per job—making it an attractive growth avenue.</div><div class="insight-line"><span>→</span>The business has built a strong portfolio of quality work over seven years but has never invested in marketing, relying entirely on word-of-mouth referrals, leaving untapped potential in the high-value St Kilda and Melbourne CBD renovation market.</div><div class="insight-line"><span>→</span>Gursimran is expanding his team to handle more work but needs a consistent pipeline of private jobs to fully utilize his growing capacity and improve profitability beyond what builder contracts allow.</div>
+    </div>
+  </div>
+</div>
+
+<!-- INVESTMENT -->
+<div style="background:var(--charcoal);padding:100px 40px;">
+  <div style="max-width:1040px;margin:0 auto;">
+    <div class="reveal">
+      <div class="sec-tag">Ready to move?</div>
+      <div class="sec-title">This was built<br>for <span style="color:var(--gold);">Lifestyle Building Services</span></div>
+      <p style="font-size:17px;color:rgba(255,255,255,0.45);max-width:560px;line-height:1.8;margin-top:20px;">Everything covered in your proposal — the system, the strategy, the guarantee — is locked in inside your agreement. Open it to see your investment and sign when you're ready.</p>
+      <div style="margin-top:36px;margin-bottom:8px;"></div>
+      <a href="https://proposals.qualityjobs.com.au/qj-agreement-lifestyle-building-services-1796939103208.html" target="_blank" style="display:inline-block;margin-top:24px;background:linear-gradient(135deg,#C9A225,#E8C04A);color:#000;font-weight:900;font-size:16px;letter-spacing:0.5px;padding:18px 44px;border-radius:14px;text-decoration:none;box-shadow:0 8px 40px rgba(201,162,37,0.3);">📄 Open Your Agreement →</a>
+    </div>
+  </div>
+</div>
+
+<!-- NEXT STEPS -->
+<div id="next-steps" style="background:#111;border-top:1px solid #1e1e1e;padding:100px 40px;">
+  <div style="max-width:1040px;margin:0 auto;">
+    <div class="reveal">
+      <div class="sec-tag">Next Steps</div>
+      <div class="sec-title">Here's how we<br>get started</div>
+    </div>
+    <div class="steps">
+      <div class="step-row reveal"><div class="step-num">1</div><div><div class="step-title">You say yes</div><div class="step-desc">Sign the agreement and lock in your kick-off date. <a href="https://proposals.qualityjobs.com.au/qj-agreement-lifestyle-building-services-1796939103208.html" target="_blank" style="color:#C9A225;font-weight:700;text-decoration:none;">Sign here →</a></div></div></div>
+      <div class="step-row reveal"><div class="step-num">2</div><div><div class="step-title">Onboarding call (Day 1)</div><div class="step-desc">We access your pages, configure the CRM and brief the team on everything about Lifestyle Building Services.</div></div></div>
+      <div class="step-row reveal"><div class="step-num">3</div><div><div class="step-title">Ads live (Day 5–7)</div><div class="step-desc">Your campaigns go live and qualified leads start flowing into your system.</div></div></div>
+      <div class="step-row reveal"><div class="step-num">4</div><div><div class="step-title">First appointments (Week 2)</div><div class="step-desc">You'll see real, qualified bookings appearing on your calendar.</div></div></div>
+      <div class="step-row reveal"><div class="step-num">5</div><div><div class="step-title">Scale (Day 30+)</div><div class="step-desc">We optimise hard on live data and push every metric toward your 10 Qualified Job Quotes target.</div></div></div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- SIGN AGREEMENT CTA -->
+<div style="background:linear-gradient(160deg,#0a0a0a,#111820);border-top:1px solid #1e1e2e;padding:100px 40px;text-align:center;">
+  <div style="max-width:700px;margin:0 auto;" class="reveal">
+    <div style="font-size:11px;font-weight:800;color:#C9A225;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;">✍️ Ready to Lock It In?</div>
+    <div style="font-size:52px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px;">Sign your<br>agreement</div>
+    <p style="font-size:16px;color:#888;line-height:1.7;max-width:540px;margin:0 auto 40px;">Everything we walked through is covered in your agreement. Click below to review and sign — it takes less than 2 minutes, and once it's done we'll lock in your kick-off date and get everything rolling.</p>
+    <a href="https://proposals.qualityjobs.com.au/qj-agreement-lifestyle-building-services-1796939103208.html" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#C9A225,#E8C04A);color:#000;font-weight:900;font-size:16px;letter-spacing:0.5px;padding:20px 48px;border-radius:14px;text-decoration:none;box-shadow:0 8px 40px rgba(201,162,37,0.35);">Review &amp; Sign Agreement →</a>
+    <div style="margin-top:20px;font-size:12px;color:#333;">Secure digital signing · Takes less than 2 minutes</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <img src="https://proposals.qualityjobs.com.au/qj-logo.png" alt="Quality Jobs" onerror="this.style.display='none'">
+  <div class="cta">Ready to get started, Kathy & Eddie?</div>
+  <p>This proposal was prepared exclusively for <strong style="color:#fff;">Lifestyle Building Services</strong>.</p>
+  <p style="margin-top:6px;">Quality Jobs · qualityjobs.com.au</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible');}),{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // ── MIRO MOBILE BOARD NAVIGATION ─────────────────────────────────
+  const mbFrames = [{"id":"b4-frame-title","label":"Renovation Marketing System"},{"id":"b4-frame-social","label":"Social Media Set Up"},{"id":"b4-frame-ads","label":"Targeted Renovation Ads"},{"id":"b4-frame-vetting","label":"Lead Vetting Team"},{"id":"b4-frame-crm","label":"CRM Ecosystem"},{"id":"b4-frame-booking","label":"Booking System"},{"id":"b4-frame-quoting","label":"Quoting Software"},{"id":"b4-frame-roi","label":"ROI Dashboard"},{"id":"b4-frame-testimonials","label":"Client Results"}];
+  let mbIdx = 0;
+  function mbGoTo(n) {
+    mbIdx = Math.max(0, Math.min(n, mbFrames.length - 1));
+    const frame = mbFrames[mbIdx];
+    // Update label + counter
+    document.getElementById('mb-step-label').textContent   = frame.label;
+    document.getElementById('mb-step-counter').textContent = 'Step ' + (mbIdx+1) + ' of ' + mbFrames.length;
+    // Tell the Miro Board iframe to navigate to this frame via postMessage
+    const ifrm = document.getElementById('mb-iframe');
+    if (ifrm && ifrm.contentWindow) {
+      const navAction = frame.id.startsWith('b7-') ? 'navToB7Frame' : frame.id.startsWith('b5-') ? 'navToB5Frame' : 'navToB4Frame';
+      ifrm.contentWindow.postMessage({ action: navAction, frameId: frame.id }, '*');
+    }
+    // Dots
+    document.querySelectorAll('.mb-dot').forEach((d, i) => {
+      d.style.width      = i === mbIdx ? '18px' : '6px';
+      d.style.background = i === mbIdx ? '#C9A225' : 'rgba(255,255,255,0.12)';
+    });
+    // Prev arrow
+    const prev = document.getElementById('mb-prev');
+    prev.disabled        = mbIdx === 0;
+    prev.style.opacity   = mbIdx === 0 ? '0.3' : '1';
+    prev.style.color     = mbIdx === 0 ? '#444' : '#fff';
+    // Next arrow
+    const next = document.getElementById('mb-next');
+    const last = mbIdx === mbFrames.length - 1;
+    next.disabled          = last;
+    next.style.background  = last ? '#1a1a2a' : 'linear-gradient(135deg,#C9A225,#E8C04A)';
+    next.style.color       = last ? '#444'    : '#000';
+    next.style.border      = last ? '1px solid #2a2a3a' : 'none';
+  }
+  function mbNext() { mbGoTo(mbIdx + 1); }
+  function mbPrev() { mbGoTo(mbIdx - 1); }
+  // Navigate to first frame once iframe has loaded
+  const mbIframe = document.getElementById('mb-iframe');
+  if (mbIframe) {
+    mbIframe.addEventListener('load', () => { setTimeout(() => mbGoTo(0), 600); });
+  }
+</script>
+</body>
+</html>
