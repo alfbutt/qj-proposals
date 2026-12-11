@@ -8909,32 +8909,101 @@ footer strong{color:#111;}
     <p style="font-size:11px;color:#444;margin-top:12px;text-align:center;">Swipe to see more → Results vary by market, niche, and close rate.</p>
   </div>
 
-  <!-- SIGN AGREEMENT -->
+  <!-- SERVICE AGREEMENT -->
   <div class="sign-section" id="qn-sign-wrap">
-    <div class="sec-tag">Ready to Get Started?</div>
-    <div class="sec-title" style="margin-bottom:8px;">Sign your agreement<br>below.</div>
-    <p style="font-size:14px;color:#666;line-height:1.7;margin-bottom:28px;">By signing below, <strong>${clientName}</strong> agrees to engage Quality Jobs under the Job Quote Programme as outlined in this proposal. Quality Jobs Pty Ltd ABN 86 666 830 196.</p>
 
-    <div id="qn-signed-banner" class="signed-banner">
-      <h3>✅ Agreement Signed</h3>
-      <p>Thank you — your agreement has been received. Quality Jobs will be in touch shortly to get the programme underway.</p>
+    <!-- Agreement header -->
+    <div style="border-bottom:2px solid #111;padding-bottom:20px;margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:10px;font-weight:800;color:#999;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;">Service Agreement</div>
+          <div style="font-size:22px;font-weight:900;color:#111;line-height:1.2;">Job Quote Programme<br>Agreement</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:10px;color:#aaa;margin-bottom:3px;">QUALITY JOBS PTY LTD</div>
+          <div style="font-size:10px;color:#aaa;margin-bottom:3px;">ABN 86 666 830 196</div>
+          <div style="font-size:10px;color:#aaa;">qualityjobs.com.au</div>
+        </div>
+      </div>
     </div>
 
+    <!-- Parties -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
+      <div style="background:#f7f7f9;border-radius:10px;padding:16px 18px;">
+        <div style="font-size:10px;font-weight:800;color:#999;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Service Provider</div>
+        <div style="font-size:14px;font-weight:800;color:#111;">Quality Jobs Pty Ltd</div>
+        <div style="font-size:12px;color:#666;margin-top:2px;">ABN 86 666 830 196</div>
+        <div style="font-size:12px;color:#666;">qualityjobs.com.au</div>
+      </div>
+      <div style="background:#f7f7f9;border-radius:10px;padding:16px 18px;">
+        <div style="font-size:10px;font-weight:800;color:#999;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Client</div>
+        <div style="font-size:14px;font-weight:800;color:#111;">${clientName}</div>
+        <div style="font-size:12px;color:#666;margin-top:2px;">Contact: ${contactName}</div>
+        <div style="font-size:12px;color:#666;">Date: ${today}</div>
+      </div>
+    </div>
+
+    <!-- Terms -->
+    <div style="border:1.5px solid #e5e5e8;border-radius:12px;padding:24px 26px;margin-bottom:24px;">
+      <div style="font-size:11px;font-weight:800;color:#111;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;">Terms &amp; Conditions</div>
+
+      <div style="font-size:13px;color:#444;line-height:1.8;display:flex;flex-direction:column;gap:14px;">
+
+        <div><strong style="color:#111;">1. Services.</strong> Quality Jobs Pty Ltd ("Quality Jobs") agrees to provide the Job Quote Programme to ${clientName} ("Client") for a period of ${duration} from the commencement date. The programme includes: management of paid advertising campaigns under the Quality Jobs brand, inbound lead engagement, qualification of enquiries against the criteria set out in the proposal, and delivery of job quote opportunities to the Client.</div>
+
+        <div><strong style="color:#111;">2. Fees.</strong> The Client agrees to pay a monthly service fee of ${retainer} for the duration of the programme. Fees are due in advance each month. The service fee covers programme management only. Ad spend during the initial ${duration} programme period is funded by Quality Jobs.</div>
+
+        <div><strong style="color:#111;">3. Job Quote Guarantee.</strong> Quality Jobs guarantees delivery of a minimum of <strong>${guarTotal} job quotes</strong> over the ${duration} programme. If this target is not met by programme end, Quality Jobs will continue managing the programme at no additional management service fee until the ${guarTotal} job quote target is fulfilled. During any such extension period, ad spend will continue and remains the responsibility of Quality Jobs. This guarantee applies to job quotes delivered, not to conversion rate, revenue, or project outcomes.</div>
+
+        <div><strong style="color:#111;">4. Client Obligations.</strong> The Client agrees to: (a) respond promptly to job quote opportunities passed through by Quality Jobs; (b) provide accurate business and trade information as required; (c) make timely payment of service fees; and (d) not engage directly with Quality Jobs advertising audiences in a manner that conflicts with the programme.</div>
+
+        <div><strong style="color:#111;">5. Limitation of Liability.</strong> Quality Jobs is not liable for the Client's conversion rate, close rate, or revenue outcomes arising from job quotes delivered. Results may vary based on market conditions, pricing, demand, and factors outside of Quality Jobs' control. The total liability of Quality Jobs under this agreement is limited to the fees paid by the Client in the preceding 30 days.</div>
+
+        <div><strong style="color:#111;">6. Confidentiality.</strong> Both parties agree to keep the terms of this agreement and any proprietary information shared during the programme confidential and not to disclose it to third parties without prior written consent.</div>
+
+        <div><strong style="color:#111;">7. Termination.</strong> Either party may terminate this agreement with 30 days' written notice after the initial programme period. Early termination by the Client during the initial ${duration} period does not entitle the Client to a refund of fees paid. Quality Jobs may terminate this agreement immediately if fees are not paid within 14 days of the due date.</div>
+
+        <div><strong style="color:#111;">8. Governing Law.</strong> This agreement is governed by the laws of New South Wales, Australia. Any disputes shall be resolved in the courts of New South Wales.</div>
+
+      </div>
+    </div>
+
+    <!-- Signed banner -->
+    <div id="qn-signed-banner" class="signed-banner">
+      <h3>✅ Agreement Signed</h3>
+      <p>Thank you — your signed agreement has been received. Quality Jobs will be in touch shortly to get the programme underway.</p>
+    </div>
+
+    <!-- Sign form -->
     <div id="qn-sign-form">
-      <div class="sign-field">
-        <label>Full Name</label>
-        <input type="text" id="qn-sig-name" placeholder="Your full name">
+      <div style="font-size:11px;font-weight:800;color:#111;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;">Authorised Signature</div>
+      <p style="font-size:13px;color:#666;line-height:1.7;margin-bottom:20px;">By signing below, the signatory confirms they are authorised to bind <strong>${clientName}</strong> to this agreement and that they have read, understood, and agree to all terms and conditions set out above.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+        <div class="sign-field">
+          <label>Full Name *</label>
+          <input type="text" id="qn-sig-name" placeholder="e.g. John Smith">
+        </div>
+        <div class="sign-field">
+          <label>Title / Role</label>
+          <input type="text" id="qn-sig-role" placeholder="e.g. Director">
+        </div>
+      </div>
+      <div class="sign-field" style="margin-bottom:16px;">
+        <label>Business Name *</label>
+        <input type="text" id="qn-sig-biz" value="${clientName}">
       </div>
       <div class="sign-field">
-        <label>Business Name</label>
-        <input type="text" id="qn-sig-biz" placeholder="${clientName}" value="${clientName}">
-      </div>
-      <div class="sign-field">
-        <label>Signature — draw below</label>
+        <label>Signature — draw in the box below *</label>
         <canvas id="qn-sig-canvas"></canvas>
-        <button class="clear-btn" onclick="qnClearSig()">Clear</button>
+        <button class="clear-btn" onclick="qnClearSig()">↺ Clear signature</button>
       </div>
-      <button class="sign-btn" onclick="qnSubmitSig()" id="qn-sig-btn">✍️ Sign &amp; Submit Agreement</button>
+
+      <div style="background:#f7f7f9;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:12px;color:#666;line-height:1.6;">
+        By clicking <strong>Sign &amp; Execute Agreement</strong> below, you confirm that your electronic signature above is a legally binding representation of your handwritten signature and constitutes your agreement to all terms and conditions in this document. Date: <strong>${today}</strong>.
+      </div>
+
+      <button class="sign-btn" onclick="qnSubmitSig()" id="qn-sig-btn">✍️ Sign &amp; Execute Agreement</button>
       <div id="qn-sign-status"></div>
     </div>
   </div>
@@ -8985,12 +9054,15 @@ footer strong{color:#111;}
 })();
 
 window.qnSubmitSig = async function(){
-  var name = document.getElementById('qn-sig-name').value.trim();
-  var biz  = document.getElementById('qn-sig-biz').value.trim();
+  var name   = document.getElementById('qn-sig-name').value.trim();
+  var role   = document.getElementById('qn-sig-role').value.trim();
+  var biz    = document.getElementById('qn-sig-biz').value.trim();
   var canvas = document.getElementById('qn-sig-canvas');
   var status = document.getElementById('qn-sign-status');
   if (!name) { status.textContent = 'Please enter your full name.'; status.style.color='#e74c3c'; return; }
   var sigData = canvas.toDataURL();
+  var blank = document.createElement('canvas'); blank.width=canvas.width; blank.height=canvas.height;
+  if (sigData === blank.toDataURL()) { status.textContent = 'Please draw your signature above.'; status.style.color='#e74c3c'; return; }
   var btn = document.getElementById('qn-sig-btn');
   btn.disabled = true;
   status.style.color = '#C9A225';
@@ -8999,7 +9071,7 @@ window.qnSubmitSig = async function(){
   try {
     await fetch('https://qj-ad-previews.netlify.app/.netlify/functions/qj-notify', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ action:'signed', doc_type:'Quote Proposal', client_name:biz||'${clientName}', contact_name:name, doc_url:location.href, signed_at:signedAt, sig_data:sigData.slice(0,200) })
+      body: JSON.stringify({ action:'signed', doc_type:'Quote Agreement', client_name:biz||'${clientName}', contact_name:name+(role?' ('+role+')':''), doc_url:location.href, signed_at:signedAt, sig_data:sigData.slice(0,200) })
     });
     document.getElementById('qn-sign-form').style.display='none';
     document.getElementById('qn-signed-banner').style.display='block';
