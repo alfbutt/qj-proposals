@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Quote Programme — Client</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#C9A225;--gold-light:#E8C04A;--dark:#0a0a0a;}
+body{background:#f5f5f7;color:#111;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;}
+.page{max-width:860px;margin:0 auto;}
+.hero{background:linear-gradient(160deg,#050508,#0d1220);padding:72px 48px 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-40%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(201,162,37,0.07) 0%,transparent 70%);pointer-events:none;}
+.hero-tag{display:inline-block;background:rgba(201,162,37,0.12);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:20px;border:1px solid rgba(201,162,37,0.25);margin-bottom:28px;}
+.hero h1{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.1;color:#fff;margin-bottom:16px;}
+.hero h1 span{color:var(--gold);}
+.hero-sub{font-size:16px;color:rgba(255,255,255,0.5);max-width:560px;margin-bottom:40px;line-height:1.7;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.stat{text-align:left;}
+.stat-val{font-size:32px;font-weight:900;color:var(--gold);line-height:1;}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+.sec{background:#fff;border-radius:16px;padding:40px 44px;margin:24px 24px 0;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+.sec:last-child{margin-bottom:24px;}
+.sec-tag{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;}
+.sec-title{font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.15;margin-bottom:16px;color:#111;}
+.sec-body{font-size:15px;color:#555;line-height:1.75;margin-bottom:24px;}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:8px;}
+.how-card{background:#f9f9fb;border-radius:12px;padding:20px;border-left:3px solid var(--gold);}
+.how-num{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.how-title{font-size:15px;font-weight:800;color:#111;margin-bottom:6px;}
+.how-body{font-size:13px;color:#666;line-height:1.6;}
+.qual-box{background:#fff9ec;border:1.5px solid rgba(201,162,37,0.3);border-radius:12px;padding:20px 24px;margin-bottom:16px;}
+.qual-box h4{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.qual-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.qual-list li{font-size:14px;color:#333;display:flex;align-items:flex-start;gap:10px;}
+.qual-list li::before{content:'✓';color:var(--gold);font-weight:900;flex-shrink:0;margin-top:1px;}
+.guar-box{background:linear-gradient(135deg,#0d1a0d,#111f11);border:2px solid rgba(76,175,80,0.4);border-radius:16px;padding:32px;margin-bottom:16px;}
+.guar-box h3{color:#4caf50;font-size:18px;font-weight:900;margin-bottom:12px;}
+.guar-box p{color:#aaa;font-size:14px;line-height:1.75;margin-bottom:12px;}
+.guar-box strong{color:#fff;}
+.guar-note{font-size:12px;color:#666;line-height:1.6;margin-top:4px;border-top:1px solid rgba(76,175,80,0.15);padding-top:12px;}
+.guar-stats{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;}
+.guar-stat{flex:1;min-width:120px;background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.2);border-radius:10px;padding:14px 16px;text-align:center;}
+.guar-stat .val{font-size:28px;font-weight:900;color:#4caf50;}
+.guar-stat .lbl{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+.invest-box{background:linear-gradient(135deg,#111,#1a1a2a);border-radius:16px;padding:28px;margin-bottom:16px;}
+.invest-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #1e1e2e;font-size:14px;}
+.invest-row:last-child{border-bottom:none;padding-top:16px;}
+.invest-row .label{color:#888;}
+.invest-row .val{font-weight:900;color:var(--gold);font-size:16px;}
+.invest-row.total .label{color:#fff;font-weight:700;}
+.invest-row.total .val{font-size:20px;}
+.results-scroll{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(201,162,37,0.3) transparent;margin-top:4px;}
+.results-scroll::-webkit-scrollbar{height:4px;}
+.results-scroll::-webkit-scrollbar-track{background:transparent;}
+.results-scroll::-webkit-scrollbar-thumb{background:rgba(201,162,37,0.3);border-radius:2px;}
+.result-card{background:linear-gradient(135deg,#1a2235,#243050);border-radius:12px;overflow:hidden;flex:0 0 220px;scroll-snap-align:start;}
+.result-card img{width:100%;height:180px;object-fit:cover;display:block;}
+.result-card .info{padding:10px 12px;}
+.result-card .amount{font-size:17px;color:#f5a623;font-weight:900;}
+.result-card .name{font-size:11px;font-weight:700;color:#fff;margin:3px 0 2px;}
+.result-card .city{font-size:9px;color:rgba(255,255,255,0.4);}
+/* SIGN SECTION */
+.sign-section{background:#fff;border-radius:16px;padding:40px 44px;margin:24px 24px 0;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+.sign-field{margin-bottom:16px;}
+.sign-field label{display:block;font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.sign-field input{width:100%;border:1.5px solid #ddd;border-radius:8px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;}
+.sign-field input:focus{border-color:var(--gold);}
+#qn-sig-canvas{border:2px dashed #ccc;border-radius:10px;width:100%;height:140px;cursor:crosshair;touch-action:none;display:block;background:#fafafa;}
+.sign-btn{display:inline-block;background:linear-gradient(135deg,#C9A225,#E8C04A);color:#000;border:none;border-radius:10px;padding:14px 32px;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;letter-spacing:0.3px;width:100%;margin-top:8px;}
+.sign-btn:disabled{opacity:0.5;cursor:not-allowed;}
+.clear-btn{background:transparent;border:1px solid #ddd;border-radius:8px;padding:6px 14px;font-size:11px;color:#888;cursor:pointer;font-family:inherit;margin-top:6px;}
+#qn-sign-status{font-size:13px;color:#4caf50;margin-top:10px;text-align:center;min-height:18px;}
+.signed-banner{background:linear-gradient(135deg,#0d1a0d,#111f11);border:2px solid rgba(76,175,80,0.5);border-radius:12px;padding:20px 24px;text-align:center;display:none;}
+.signed-banner h3{color:#4caf50;font-size:18px;font-weight:900;margin-bottom:6px;}
+.signed-banner p{color:#aaa;font-size:13px;}
+footer{text-align:center;padding:48px 24px;color:#888;font-size:12px;line-height:1.8;}
+footer strong{color:#111;}
+@media(max-width:600px){.hero{padding:48px 24px 40px;}.sec,.sign-section{padding:28px 20px;margin:12px 12px 0;}.how-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    
+    <div class="hero-tag">Job Quote Programme · Quality Jobs Network</div>
+    <h1>Renovation job quotes.<br><span>Delivered to you.</span></h1>
+    <p class="hero-sub">We run advertising under the Quality Jobs brand, speak to homeowners on your behalf, and pass through job quote opportunities for Client to quote and close.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-val">45</div><div class="stat-lbl">Quotes guaranteed</div></div>
+      <div class="stat"><div class="stat-val">90 days</div><div class="stat-lbl">Programme length</div></div>
+      <div class="stat"><div class="stat-val">15/mo</div><div class="stat-lbl">Avg per month</div></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="sec">
+    <div class="sec-tag">How It Works</div>
+    <div class="sec-title">We do the hunting.<br>You do the closing.</div>
+    <div class="sec-body">Quality Jobs runs paid advertising across Meta under our own brand and network. Our team engages with inbound enquiries, gathers key information, and passes job quote opportunities directly to Client.</div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">Step 01</div>
+        <div class="how-title">We Run the Ads</div>
+        <div class="how-body">Quality Jobs advertises across Meta targeting homeowners in your area who are looking for Renovation services.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">Step 02</div>
+        <div class="how-title">We Engage Every Enquiry</div>
+        <div class="how-body">Our team contacts every inbound enquiry, gathers their project details, and identifies opportunities worth passing through.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">Step 03</div>
+        <div class="how-title">You Receive the Opportunity</div>
+        <div class="how-body">Client receives homeowner enquiries looking for Renovation — ready for a site visit and formal quote.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">Step 04</div>
+        <div class="how-title">You Quote and Win the Job</div>
+        <div class="how-body">Your team meets the homeowner, quotes the project, and wins the work. We keep the pipeline moving every month.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT IS A QUALIFIED QUOTE -->
+  <div class="sec">
+    <div class="sec-tag">Our Standard</div>
+    <div class="sec-title">What counts as a<br>job quote?</div>
+    <div class="sec-body">We have a clear standard. An enquiry is counted as a job quote when the following criteria are met.</div>
+    <div class="qual-box">
+      <h4>Job Quote Criteria</h4>
+      <ul class="qual-list">
+        <li>The homeowner has had a conversation with the Quality Jobs team and their details have been passed to Client</li>
+        <li>They have expressed interest in Renovation services for their property</li>
+        <li>They are looking to start work within a reasonable timeframe and are open to receiving a quote</li>
+      </ul>
+    </div>
+    <p style="font-size:13px;color:#888;line-height:1.6;">We track every conversation and provide transparency on what has been delivered. Results will vary based on market conditions, seasonality, and other factors outside of our control.</p>
+  </div>
+
+  <!-- GUARANTEE -->
+  <div class="sec">
+    <div class="sec-tag">Our Guarantee</div>
+    <div class="sec-title">We back ourselves<br>with a guarantee.</div>
+    <div class="sec-body">The Quality Jobs Job Quote Programme comes with a written guarantee. If we don't hit the target, we keep going until we do — at no extra management cost.</div>
+    <div class="guar-box">
+      <h3>🛡️ Job Quote Guarantee</h3>
+      <p>Quality Jobs guarantees to deliver a minimum of <strong>45 job quotes</strong> to Client over the 90 days programme — an average of <strong>15 per month</strong>. If the 45 job quote target is not reached by the end of the programme, Quality Jobs will continue managing the programme at <strong>no additional management fee</strong> until the full 45 job quotes have been delivered.</p>
+      <div class="guar-note">Please note: while the management service fee is waived during any extension period, ad spend will continue to run and remains the responsibility of Quality Jobs during the extension. This guarantee applies to the total number of job quotes delivered, not to conversion rate or revenue outcomes.</div>
+      <div class="guar-stats">
+        <div class="guar-stat"><div class="val">45</div><div class="lbl">Total guaranteed</div></div>
+        <div class="guar-stat"><div class="val">15/mo</div><div class="lbl">Per month avg</div></div>
+        <div class="guar-stat"><div class="val">90 days</div><div class="lbl">Programme</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVESTMENT -->
+  <div class="sec">
+    <div class="sec-tag">Your Investment</div>
+    <div class="sec-title">Simple, transparent<br>pricing.</div>
+    <div class="sec-body">One flat monthly retainer. No hidden fees. No lock-in after the initial term.</div>
+    <div class="invest-box">
+      <div class="invest-row">
+        <div class="label">Job Quote Programme — 90 days</div>
+        <div class="val">$2,200 + GST / month</div>
+      </div>
+      <div class="invest-row">
+        <div class="label">Job quotes delivered</div>
+        <div class="val" style="color:#4caf50;">45 guaranteed</div>
+      </div>
+      <div class="invest-row">
+        <div class="label">Ad spend</div>
+        <div class="val" style="color:#888;font-size:13px;">Covered by Quality Jobs</div>
+      </div>
+      <div class="invest-row total">
+        <div class="label">Monthly retainer</div>
+        <div class="val">$2,200 + GST / month</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#aaa;line-height:1.6;">Ad spend during the initial programme period is managed and funded through the Quality Jobs network. The monthly retainer covers the management service fee only.</p>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="sec" style="background:var(--dark);padding-bottom:32px;">
+    <div class="sec-tag" style="color:var(--gold);">Real Results</div>
+    <div class="sec-title" style="color:#fff;margin-bottom:20px;">Businesses already<br>winning with us.</div>
+    <div class="results-scroll">
+      <div class="result-card"><img src="https://proposals.qualityjobs.com.au/qj-tp-scott.webp" alt="Scott"><div class="info"><div class="amount">$450k</div><div class="name">Scott, Rapid Bathroom Specialists</div><div class="city">📍 Sydney</div></div></div>
+      <div class="result-card"><img src="https://proposals.qualityjobs.com.au/qj-tp-josh3.webp" alt="Josh"><div class="info"><div class="amount">$330k</div><div class="name">Josh, Quality Custom Homes</div><div class="city">📍 South Burnett</div></div></div>
+      <div class="result-card"><img src="https://proposals.qualityjobs.com.au/qj-tp-elijah.png" alt="Elijah"><div class="info"><div class="amount">$350k</div><div class="name">Elijah, Spa Space</div><div class="city">📍 Brisbane</div></div></div>
+      <div class="result-card"><img src="https://proposals.qualityjobs.com.au/qj-tp-barbalace.webp" alt="Joseph" onerror="this.src='https://proposals.qualityjobs.com.au/qj-tp-scott.webp'"><div class="info"><div class="amount">$280k</div><div class="name">Joseph, Barbalace Construction</div><div class="city">📍 Sydney</div></div></div>
+      <div class="result-card"><img src="https://proposals.qualityjobs.com.au/qj-tp-josh3.webp" alt="Chris"><div class="info"><div class="amount">$190k</div><div class="name">Chris, CMK Bathrooms</div><div class="city">📍 Melbourne</div></div></div>
+    </div>
+    <p style="font-size:11px;color:#444;margin-top:12px;text-align:center;">Swipe to see more → Results vary by market, niche, and close rate.</p>
+  </div>
+
+  <!-- SIGN AGREEMENT -->
+  <div class="sign-section" id="qn-sign-wrap">
+    <div class="sec-tag">Ready to Get Started?</div>
+    <div class="sec-title" style="margin-bottom:8px;">Sign your agreement<br>below.</div>
+    <p style="font-size:14px;color:#666;line-height:1.7;margin-bottom:28px;">By signing below, <strong>Client</strong> agrees to engage Quality Jobs under the Job Quote Programme as outlined in this proposal. Quality Jobs Pty Ltd ABN 86 666 830 196.</p>
+
+    <div id="qn-signed-banner" class="signed-banner">
+      <h3>✅ Agreement Signed</h3>
+      <p>Thank you — your agreement has been received. Quality Jobs will be in touch shortly to get the programme underway.</p>
+    </div>
+
+    <div id="qn-sign-form">
+      <div class="sign-field">
+        <label>Full Name</label>
+        <input type="text" id="qn-sig-name" placeholder="Your full name">
+      </div>
+      <div class="sign-field">
+        <label>Business Name</label>
+        <input type="text" id="qn-sig-biz" placeholder="Client" value="Client">
+      </div>
+      <div class="sign-field">
+        <label>Signature — draw below</label>
+        <canvas id="qn-sig-canvas"></canvas>
+        <button class="clear-btn" onclick="qnClearSig()">Clear</button>
+      </div>
+      <button class="sign-btn" onclick="qnSubmitSig()" id="qn-sig-btn">✍️ Sign &amp; Submit Agreement</button>
+      <div id="qn-sign-status"></div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Client</strong> × Quality Jobs · qualityjobs.com.au<br>
+    This proposal was prepared exclusively for there on 11 December 2026.<br>
+    <span style="color:#bbb;">Quality Jobs Pty Ltd · ABN 86 666 830 196</span>
+  </footer>
+
+</div>
+
+<script>
+// ── OPEN NOTIFICATION ──
+(function(){
+  try {
+    var sent = sessionStorage.getItem('qj_notified_qn');
+    if (sent) return;
+    sessionStorage.setItem('qj_notified_qn','1');
+    fetch('https://qj-ad-previews.netlify.app/.netlify/functions/qj-notify', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ action:'opened', doc_type:'Quote Proposal', client_name:'Client', contact_name:'there', doc_url: location.href, opened_at: new Date().toLocaleString('en-AU',{timeZone:'Australia/Sydney'}) })
+    });
+  } catch(e){}
+})();
+
+// ── SIGNATURE CANVAS ──
+(function(){
+  var canvas = document.getElementById('qn-sig-canvas');
+  var ctx = canvas.getContext('2d');
+  var drawing = false;
+  function resize(){ canvas.width = canvas.offsetWidth; canvas.height = 140; }
+  resize();
+  window.addEventListener('resize', resize);
+  function getPos(e){
+    var r = canvas.getBoundingClientRect();
+    var src = e.touches ? e.touches[0] : e;
+    return { x: src.clientX - r.left, y: src.clientY - r.top };
+  }
+  canvas.addEventListener('mousedown', function(e){ drawing=true; ctx.beginPath(); var p=getPos(e); ctx.moveTo(p.x,p.y); });
+  canvas.addEventListener('mousemove', function(e){ if(!drawing) return; var p=getPos(e); ctx.lineTo(p.x,p.y); ctx.strokeStyle='#111'; ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.stroke(); });
+  canvas.addEventListener('mouseup', function(){ drawing=false; });
+  canvas.addEventListener('mouseleave', function(){ drawing=false; });
+  canvas.addEventListener('touchstart', function(e){ e.preventDefault(); drawing=true; ctx.beginPath(); var p=getPos(e); ctx.moveTo(p.x,p.y); });
+  canvas.addEventListener('touchmove', function(e){ e.preventDefault(); if(!drawing) return; var p=getPos(e); ctx.lineTo(p.x,p.y); ctx.strokeStyle='#111'; ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.stroke(); });
+  canvas.addEventListener('touchend', function(){ drawing=false; });
+  window.qnClearSig = function(){ ctx.clearRect(0,0,canvas.width,canvas.height); };
+})();
+
+window.qnSubmitSig = async function(){
+  var name = document.getElementById('qn-sig-name').value.trim();
+  var biz  = document.getElementById('qn-sig-biz').value.trim();
+  var canvas = document.getElementById('qn-sig-canvas');
+  var status = document.getElementById('qn-sign-status');
+  if (!name) { status.textContent = 'Please enter your full name.'; status.style.color='#e74c3c'; return; }
+  var sigData = canvas.toDataURL();
+  var btn = document.getElementById('qn-sig-btn');
+  btn.disabled = true;
+  status.style.color = '#C9A225';
+  status.textContent = '⏳ Submitting…';
+  var signedAt = new Date().toLocaleString('en-AU', {timeZone:'Australia/Sydney'});
+  try {
+    await fetch('https://qj-ad-previews.netlify.app/.netlify/functions/qj-notify', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ action:'signed', doc_type:'Quote Proposal', client_name:biz||'Client', contact_name:name, doc_url:location.href, signed_at:signedAt, sig_data:sigData.slice(0,200) })
+    });
+    document.getElementById('qn-sign-form').style.display='none';
+    document.getElementById('qn-signed-banner').style.display='block';
+    status.textContent='';
+  } catch(e){
+    status.textContent = '⚠️ Submission failed — please try again.';
+    status.style.color='#e74c3c';
+    btn.disabled=false;
+  }
+};
+</script>
+</body>
+</html>
