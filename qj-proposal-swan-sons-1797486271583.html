@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><!-- v28sep -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quality Jobs — Proposal for Swan & Sons</title>
+<script>
+(function(){
+  try {
+    var sent = sessionStorage.getItem('qj_notified');
+    if (sent) return;
+    sessionStorage.setItem('qj_notified','1');
+    fetch('https://qj-ad-previews.netlify.app/.netlify/functions/qj-notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action:       'opened',
+        doc_type:     'Proposal',
+        client_name:  'Swan & Sons',
+        contact_name: 'David Swan',
+        doc_url:      location.href,
+        filename:     window._QJ_FILENAME || '',
+        opened_at:    new Date().toLocaleString('en-AU',{timeZone:'Australia/Sydney'})
+      })
+    });
+  } catch(e) {}
+})();
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --gold:#C9A225;--gold-light:#E8C04A;--gold-dark:#A07B10;
+    --charcoal:#1a1a1a;--charcoal2:#252525;--charcoal3:#2a2a2a;
+    --cream:#F2EDE4;--cream2:#EDE8DF;
+    --white:#ffffff;--text-mid:#555;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--charcoal);color:var(--white);overflow-x:hidden;}
+
+  /* ── HERO ── */
+  #hero{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;padding:80px 40px;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#000 0%,var(--charcoal) 100%);
+  }
+  .grid-bg{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(201,162,37,0.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(201,162,37,0.05) 1px,transparent 1px);
+    background-size:80px 80px;
+  }
+  .hero-glow{
+    position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+    width:700px;height:700px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,37,0.15) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .logos-row{
+    display:flex;align-items:center;gap:16px;margin-bottom:36px;
+    animation:fadeUp 0.5s ease both;
+  }
+  .logos-row .divider{
+    width:1px;height:48px;background:rgba(201,162,37,0.3);
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(201,162,37,0.1);border:1px solid rgba(201,162,37,0.2);
+    border-radius:100px;padding:6px 18px;font-size:11px;font-weight:700;
+    color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;
+    margin-bottom:24px;animation:fadeUp 0.5s 0.1s ease both;
+  }
+  .hero-prepared{font-size:12px;color:#666;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;animation:fadeUp 0.5s 0.15s ease both;}
+  .hero-client{
+    font-size:clamp(52px,8vw,96px);font-weight:900;line-height:1;
+    background:linear-gradient(135deg,#fff 30%,var(--gold) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:20px;animation:fadeUp 0.5s 0.2s ease both;
+  }
+  .hero-sub{font-size:17px;color:rgba(255,255,255,0.45);max-width:580px;line-height:1.8;margin-bottom:48px;animation:fadeUp 0.5s 0.3s ease both;}
+  .hero-cta{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:#000;border:none;border-radius:100px;padding:16px 40px;
+    font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;
+    box-shadow:0 8px 40px rgba(201,162,37,0.35);
+    transition:transform 0.2s,box-shadow 0.2s;animation:fadeUp 0.5s 0.4s ease both;
+  }
+  .hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(201,162,37,0.45);}
+  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:10px;color:#333;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite;}
+
+  /* ── SECTION BASE ── */
+  .sec{padding:100px 40px;max-width:1040px;margin:0 auto;}
+  .sec-tag{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+  .sec-title{font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1.05;margin-bottom:16px;}
+  .sec-body{font-size:16px;color:rgba(255,255,255,0.45);line-height:1.8;max-width:680px;}
+
+  /* ── PROBLEM ── */
+  #problem{background:#111;border-top:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;max-width:100%;padding:100px 40px;}
+  #problem .inner{max-width:1040px;margin:0 auto;}
+  .pain-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:40px;}
+  .pain-card{
+    background:var(--charcoal2);border:1px solid #2e2e2e;border-radius:16px;padding:24px;
+    position:relative;overflow:hidden;
+  }
+  .pain-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#e74c3c,transparent);}
+  .pain-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.4;}
+  .pain-no{font-size:28px;font-weight:900;color:#e74c3c;opacity:0.15;position:absolute;top:14px;right:16px;line-height:1;}
+
+  /* ── MIRO BOARD EMBED ── */
+  #system{background:var(--charcoal);max-width:100%;padding:100px 40px;}
+  #system .inner{max-width:1040px;margin:0 auto;}
+  .miro-frame{
+    margin-top:40px;border-radius:20px;overflow:hidden;
+    border:1px solid rgba(201,162,37,0.25);
+    box-shadow:0 20px 80px rgba(0,0,0,0.6);
+    position:relative;
+  }
+  .miro-bar{
+    background:#111;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e1e1e;
+  }
+  .miro-dots{display:flex;gap:5px;}
+  .miro-dots span{width:11px;height:11px;border-radius:50%;display:block;}
+  .miro-url{flex:1;background:#0a0a0a;border-radius:5px;padding:4px 12px;font-size:11px;color:#555;font-family:monospace;}
+  .miro-iframe{width:100%;height:600px;border:none;display:block;background:#1a1a1a;}
+
+  /* ── TESTIMONIALS ── */
+  #social{background:#111;border-top:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;max-width:100%;padding:100px 0 100px;}
+  #social .inner{max-width:1040px;margin:0 auto;padding:0 40px;}
+  .testi-track{
+    display:flex;gap:16px;overflow-x:auto;padding:32px 40px 16px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:var(--gold) #222;
+  }
+  .testi-track::-webkit-scrollbar{height:4px;}
+  .testi-track::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+  .testi-card{
+    flex-shrink:0;width:220px;scroll-snap-align:start;
+    background:var(--charcoal2);border:1px solid #2e2e2e;border-radius:16px;overflow:hidden;
+    transition:transform 0.2s,border-color 0.2s;
+  }
+  .testi-card:hover{transform:translateY(-4px);border-color:var(--gold);}
+  .testi-photo{position:relative;}
+  .testi-photo img{width:100%;height:200px;object-fit:cover;object-position:top;display:block;}
+  .testi-photo .placeholder{width:100%;height:200px;background:linear-gradient(135deg,#1a1a2e,#2a2a4e);display:flex;align-items:center;justify-content:center;font-size:40px;}
+  .testi-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .testi-play div{width:46px;height:46px;background:rgba(0,0,0,0.6);border-radius:50%;border:2.5px solid rgba(255,255,255,0.8);display:flex;align-items:center;justify-content:center;}
+  .testi-play div::after{content:'';width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:17px solid #fff;margin-left:3px;}
+  .testi-info{padding:12px 14px;}
+  .testi-amount{font-size:20px;color:var(--gold);font-weight:900;}
+  .testi-name{font-size:11px;font-weight:700;color:#fff;margin:3px 0 2px;}
+  .testi-result{font-size:10px;color:rgba(255,255,255,0.5);line-height:1.4;}
+
+  /* ── STATS ── */
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0;}
+  .stat-card{background:var(--charcoal2);border:1px solid #2e2e2e;border-radius:16px;padding:28px;text-align:center;}
+  .stat-val{font-size:52px;font-weight:900;color:var(--gold);line-height:1;}
+  .stat-label{font-size:11px;color:#555;margin-top:8px;text-transform:uppercase;letter-spacing:1px;}
+
+  /* ── INSIGHTS (from transcript) ── */
+  .insight-card{background:#111;border:1px solid #1e1e1e;border-radius:16px;padding:28px;margin-top:24px;}
+  .insight-card .itag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:16px;}
+  .insight-line{display:flex;gap:10px;font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:10px;}
+  .insight-line span{color:var(--gold);flex-shrink:0;font-weight:700;}
+
+  /* ── INVESTMENT ── */
+  .price-card{
+    background:linear-gradient(145deg,var(--charcoal),var(--charcoal2));
+    border:1px solid var(--gold);border-radius:24px;padding:52px;
+    margin-top:40px;position:relative;overflow:hidden;text-align:center;
+  }
+  .price-card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(201,162,37,0.08),transparent);
+  }
+  .price-amount{font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--gold);line-height:1.2;}
+  .price-period{font-size:16px;color:#555;margin-top:6px;}
+  .price-adspend{font-size:13px;color:#444;margin-top:4px;}
+  .incl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:32px auto;max-width:600px;text-align:left;}
+  .incl-item{display:flex;align-items:center;gap:8px;font-size:13px;color:#ccc;}
+  .incl-item::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;}
+  .guarantee{
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(201,162,37,0.1);border:1px solid rgba(201,162,37,0.2);
+    border-radius:100px;padding:12px 24px;font-size:13px;color:var(--gold);font-weight:600;margin-top:24px;
+  }
+
+  /* ── NEXT STEPS ── */
+  .steps{margin-top:40px;display:flex;flex-direction:column;gap:14px;}
+  .step-row{display:flex;align-items:flex-start;gap:16px;background:var(--charcoal2);border:1px solid #2e2e2e;border-radius:14px;padding:20px;}
+  .step-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#000;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+  .step-desc{font-size:12px;color:#555;line-height:1.5;}
+
+  /* ── FOOTER ── */
+  footer{background:#000;border-top:1px solid #111;text-align:center;padding:70px 40px;}
+  footer img{height:44px;margin-bottom:16px;}
+  footer .cta{font-size:22px;font-weight:800;color:#fff;margin-bottom:8px;}
+  footer p{font-size:12px;color:#333;}
+
+  /* ── CREAM ACCENT STRIP ── */
+  .cream-strip{
+    background:var(--cream);padding:60px 40px;border-top:none;border-bottom:none;
+    max-width:100%;
+  }
+  .cream-strip .inner{max-width:1040px;margin:0 auto;}
+  .cream-strip .sec-tag{color:var(--gold-dark);}
+  .cream-strip .sec-title{color:var(--charcoal);}
+  .cream-strip .sec-body{color:var(--text-mid);}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ── MOBILE RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .hero-title{font-size:clamp(32px,9vw,52px);}
+    .hero-sub{font-size:15px;}
+    .hero-cta{padding:14px 28px;font-size:14px;}
+    .sec{padding:64px 20px;}
+    #problem{padding:64px 20px;}
+    #social{padding:64px 0;}
+    #social .inner{padding:0 20px;}
+    .testi-track{padding:24px 20px 16px;}
+    .testi-card{width:180px;}
+    .testi-photo img,.testi-photo .placeholder{height:180px;}
+    .pain-grid{grid-template-columns:1fr;}
+    .stats-row{grid-template-columns:1fr;gap:12px;}
+    .incl-grid{grid-template-columns:1fr;}
+    .steps{gap:16px;}
+    .step-row{gap:14px;}
+    .step-num{width:36px;height:36px;font-size:14px;flex-shrink:0;}
+    /* Show mobile Miro board nav, hide desktop iframe */
+    .miro-iframe{display:none !important;}
+    .miro-mobile-fallback{display:flex !important;}
+    /* Logos bar */
+    .logo-bar{gap:16px 24px;}
+    /* Next steps section */
+    #next-steps{padding:64px 20px;}
+    /* Quoting bonus */
+    .quoting-inner{flex-direction:column;gap:24px;}
+    footer{padding:60px 20px;}
+    footer .cta{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="logos-row">
+    <img src="https://proposals.qualityjobs.com.au/qj-logo.png" style="height:56px;width:auto;" alt="Quality Jobs" onerror="this.style.display='none'">
+    <div class="divider"></div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPoAAACTCAYAAACnFwSvAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMDY3IDc5LjE1Nzc0NywgMjAxNS8wMy8zMC0yMzo0MDo0MiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTUgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjU0MkFBMEJDM0E2NDExRTVCOEQyQTQ0QjBBRjlGQ0M5IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjU0MkFBMEJEM0E2NDExRTVCOEQyQTQ0QjBBRjlGQ0M5Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6NTQyQUEwQkEzQTY0MTFFNUI4RDJBNDRCMEFGOUZDQzkiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6NTQyQUEwQkIzQTY0MTFFNUI4RDJBNDRCMEFGOUZDQzkiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz45j4csAABByUlEQVR42uxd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" style="height:56px;width:auto;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.05);padding:6px;">
+  </div>
+  <div class="hero-tag">✦ Exclusive Proposal · 17 December 2026</div>
+  <div class="hero-prepared">Prepared exclusively for</div>
+  <div class="hero-client">Swan & Sons</div>
+  <div class="hero-sub">Hi David Swan — this is exactly how Quality Jobs is going to take your Renovations, Brisbane business to 10+ Qualified Inquiries every 30 days. Built just for you.</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;">
+    <a class="hero-cta" href="#problem">See the plan →</a>
+    <a href="https://proposals.qualityjobs.com.au/qj-agreement-swan-sons-1797486264734.html" target="_blank" style="display:inline-block;background:transparent;border:2px solid rgba(201,162,37,0.6);color:#C9A225;font-weight:800;font-size:15px;letter-spacing:0.5px;padding:16px 36px;border-radius:14px;text-decoration:none;transition:all 0.2s;">✍️ Review &amp; Sign Agreement</a>
+  </div>
+  <div class="scroll-hint">↓ scroll to explore</div>
+</div>
+
+<!-- PROBLEM -->
+<div id="problem">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-tag">The Problem</div>
+      <div class="sec-title">What we identified<br>standing in your way</div>
+      <div class="sec-body">From our conversation, these are the exact friction points we're going to eliminate.</div>
+    </div>
+    <div class="pain-grid">
+      
+          <div class="pain-card reveal">
+            <div class="pain-no">1</div>
+            <div class="pain-title">Right now, three stalled projects have left your pipeline bare heading into the new year, while your team sits idle waiting for work. Without a structured lead generation system in place, you've relied primarily on word-of-mouth and referrals—a strategy that's become unsustainable given recent market shifts beyond your control. It's time to build a predictable, consistent flow of qualified leads that keeps your talented team productive and your business moving forward.</div>
+          </div>
+    </div>
+  </div>
+</div>
+
+<!-- SYSTEM: MIRO BOARD EMBED -->
+<div id="system">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-tag">Your Custom Renovation System</div>
+      <div class="sec-title">The full system<br>we walked you through</div>
+      <div class="sec-body">This is the exact framework we're implementing for Swan & Sons. Scroll through every component below.</div>
+    </div>
+    <div class="miro-frame reveal">
+      <div class="miro-bar">
+        <div class="miro-dots">
+          <span style="background:#ff5f57;"></span>
+          <span style="background:#febc2e;"></span>
+          <span style="background:#28c840;"></span>
+        </div>
+        <div class="miro-url">qualityjobs.com.au — Renovation Marketing System</div>
+      </div>
+      <iframe class="miro-iframe" src="https://proposals.qualityjobs.com.au/qj-pitch-canvas.html?board=4" scrolling="yes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" id="miro-embed"></iframe>
+
+      <!-- MOBILE MIRO NAV — actual Board 4 iframe with step navigation -->
+      <div class="miro-mobile-fallback" style="display:none;flex-direction:column;background:#0a0a14;">
+        <!-- Step label bar -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#111;border-bottom:1px solid #1a1a2a;flex-shrink:0;">
+          <div>
+            <div id="mb-step-label" style="font-size:13px;font-weight:800;color:#fff;line-height:1.2;">Renovation Marketing System</div>
+            <div id="mb-step-counter" style="font-size:10px;color:#C9A225;font-weight:700;margin-top:1px;">Step 1 of 9</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="mb-prev" onclick="event.preventDefault();event.stopPropagation();mbPrev();" style="width:44px;height:44px;border-radius:50%;background:#1a1a2a;border:1px solid #2a2a3a;color:#888;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;" disabled>‹</button>
+            <button id="mb-next" onclick="event.preventDefault();event.stopPropagation();mbNext();" style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#C9A225,#E8C04A);border:none;color:#000;font-size:18px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;">›</button>
+          </div>
+        </div>
+        <!-- The actual Miro Board iframe -->
+        <iframe id="mb-iframe" src="https://proposals.qualityjobs.com.au/qj-pitch-canvas.html?board=4"
+          style="width:100%;height:480px;border:none;display:block;background:#111;pointer-events:none;"
+          scrolling="no"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+        <!-- Dot strip -->
+        <div style="display:flex;gap:5px;align-items:center;justify-content:center;padding:10px;background:#111;border-top:1px solid #1a1a2a;flex-wrap:wrap;">
+          <div class="mb-dot" onclick="mbGoTo(0)" title="Renovation Marketing System" style="width:18px;height:6px;border-radius:3px;background:#C9A225;transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(1)" title="Social Media Set Up" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(2)" title="Targeted Renovation Ads" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(3)" title="Lead Vetting Team" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(4)" title="CRM Ecosystem" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(5)" title="Booking System" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(6)" title="Quoting Software" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(7)" title="ROI Dashboard" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div><div class="mb-dot" onclick="mbGoTo(8)" title="Client Results" style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);transition:all 0.3s;cursor:pointer;flex-shrink:0;"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:32px;">
+      
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">🎯</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Meta Ads</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Hyper-targeted campaigns engineered to reach homeowners with real renovation budgets.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">📱</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Social Media Setup</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Your pages rebuilt from the ground up to attract and convert high-quality leads.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">💬</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">CRM Ecosystem</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Every enquiry, message and follow-up centralised in one branded mobile app.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">📅</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Booking System</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Qualified leads book directly into your calendar — fully automated.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">📋</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Quoting Software</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Professional proposals that close jobs faster and justify premium pricing.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">📊</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">ROI Tracking</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Full transparency — every dollar tracked from ad impression to closed job.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">🎙️</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Vetting Team</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Our team calls every lead within minutes so only serious buyers reach your calendar.</div>
+        </div>
+        <div class="reveal" style="background:var(--charcoal2);border:1px solid rgba(201,162,37,0.2);border-radius:14px;padding:20px;transition:transform 0.2s,border-color 0.2s;">
+          <div style="font-size:28px;margin-bottom:10px;">💳</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px;">Finance Partner</div>
+          <div style="font-size:11px;color:#555;line-height:1.5;">Give clients flexible payment options and close bigger jobs with ease.</div>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF: TESTIMONIALS -->
+<div id="social">
+  <div class="inner reveal">
+    <div class="sec-tag">Client Results</div>
+    <div class="sec-title">What other renovation<br>companies are achieving</div>
+    <div class="sec-body">These are real clients, real numbers. Scroll through to see what's possible.</div>
+  </div>
+  <div class="testi-track">
+    
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-josh3.webp" alt="Josh" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$330k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 weeks</div></div>
+          <div class="testi-name">Josh, Quality Custom Homes</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 South Burnett Region</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-elijah.png" alt="Elijah" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$350k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 3 months</div></div>
+          <div class="testi-name">Elijah, Spa Space</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Brisbane</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-scott.webp" alt="Scott" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$450k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">pipeline in 3 months</div></div>
+          <div class="testi-name">Scott, Rapid Bathroom Specialists</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Sydney</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-vish.png" alt="Vish" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$500k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">over 5 months</div></div>
+          <div class="testi-name">Vish, Streamline Building Projects</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Canberra</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-ryan.png" alt="Ryan" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$200k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 months</div></div>
+          <div class="testi-name">Ryan, Mode Group</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Melbourne</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-sean2.webp" alt="Sean" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$500k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 3-4 months</div></div>
+          <div class="testi-name">Sean, Quality Custom Homes</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 South Burnett Region</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-kbg.webp" alt="Zoran" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$1.2M</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 months</div></div>
+          <div class="testi-name">Zoran, KBG Renovations</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Melbourne</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-dws.png" alt="DWS" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$300k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 months</div></div>
+          <div class="testi-name">DWS, DWS Building Co.</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Melbourne</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-jeremy2.png" alt="Jeremy" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$112k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">kitchen in 2 weeks</div></div>
+          <div class="testi-name">Jeremy, Aurum Kitchens</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Newcastle</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-jorge.png" alt="Jorge" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$93k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 1 month</div></div>
+          <div class="testi-name">Jorge, Budget Reno</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Canberra</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-harry.png" alt="Harry" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$300k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">over 5 months</div></div>
+          <div class="testi-name">Harry, Simply Shutters & Shades</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Adelaide</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-andrew.png" alt="Andrew" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$70k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in first month</div></div>
+          <div class="testi-name">Andrew, Buildavate</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Gold Coast</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-rr.png" alt="Derek" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$120k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 30 days</div></div>
+          <div class="testi-name">Derek, Renovate Right Homes</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Gold Coast</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-l2-2.jpg" alt="Jackson" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$2M+</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">pipeline filled</div></div>
+          <div class="testi-name">Jackson, L2 Homes</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Canberra</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-barco2.png" alt="Ryan" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$140k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in 2 months</div></div>
+          <div class="testi-name">Ryan, Barco Build</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Adelaide</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-photo">
+          <img src="https://proposals.qualityjobs.com.au/qj-tp-boss.png" alt="Boss Carpentry Group" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>🏗️</div><div class=\'testi-play\'><div></div></div>'">
+          <div class="testi-play"><div></div></div>
+        </div>
+        <div class="testi-info">
+          <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><div class="testi-amount">$100k</div><div class="testi-result" style="font-weight:800;color:rgba(255,255,255,0.8);">in first month</div></div>
+          <div class="testi-name">Boss Carpentry Group</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:2px;">📍 Melbourne</div>
+        </div>
+      </div>
+  </div>
+  <div class="inner">
+    
+  </div>
+</div>
+
+<!-- INVESTMENT -->
+<div style="background:var(--charcoal);padding:100px 40px;">
+  <div style="max-width:1040px;margin:0 auto;">
+    <div class="reveal">
+      <div class="sec-tag">Ready to move?</div>
+      <div class="sec-title">This was built<br>for <span style="color:var(--gold);">Swan & Sons</span></div>
+      <p style="font-size:17px;color:rgba(255,255,255,0.45);max-width:560px;line-height:1.8;margin-top:20px;">Everything covered in your proposal — the system, the strategy, the guarantee — is locked in inside your agreement. Open it to see your investment and sign when you're ready.</p>
+      <div style="margin-top:36px;margin-bottom:8px;"></div>
+      <a href="https://proposals.qualityjobs.com.au/qj-agreement-swan-sons-1797486264734.html" target="_blank" style="display:inline-block;margin-top:24px;background:linear-gradient(135deg,#C9A225,#E8C04A);color:#000;font-weight:900;font-size:16px;letter-spacing:0.5px;padding:18px 44px;border-radius:14px;text-decoration:none;box-shadow:0 8px 40px rgba(201,162,37,0.3);">📄 Open Your Agreement →</a>
+    </div>
+  </div>
+</div>
+
+<!-- NEXT STEPS -->
+<div id="next-steps" style="background:#111;border-top:1px solid #1e1e1e;padding:100px 40px;">
+  <div style="max-width:1040px;margin:0 auto;">
+    <div class="reveal">
+      <div class="sec-tag">Next Steps</div>
+      <div class="sec-title">Here's how we<br>get started</div>
+    </div>
+    <div class="steps">
+      <div class="step-row reveal"><div class="step-num">1</div><div><div class="step-title">You say yes</div><div class="step-desc">Sign the agreement and lock in your kick-off date. <a href="https://proposals.qualityjobs.com.au/qj-agreement-swan-sons-1797486264734.html" target="_blank" style="color:#C9A225;font-weight:700;text-decoration:none;">Sign here →</a></div></div></div>
+      <div class="step-row reveal"><div class="step-num">2</div><div><div class="step-title">Onboarding call (Day 1)</div><div class="step-desc">We access your pages, configure the CRM and brief the team on everything about Swan & Sons.</div></div></div>
+      <div class="step-row reveal"><div class="step-num">3</div><div><div class="step-title">Ads live (Day 5–7)</div><div class="step-desc">Your campaigns go live and qualified leads start flowing into your system.</div></div></div>
+      <div class="step-row reveal"><div class="step-num">4</div><div><div class="step-title">First appointments (Week 2)</div><div class="step-desc">You'll see real, qualified bookings appearing on your calendar.</div></div></div>
+      <div class="step-row reveal"><div class="step-num">5</div><div><div class="step-title">Scale (Day 30+)</div><div class="step-desc">We optimise hard on live data and push every metric toward your 10+ Qualified Inquiries every 30 days target.</div></div></div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- SIGN AGREEMENT CTA -->
+<div style="background:linear-gradient(160deg,#0a0a0a,#111820);border-top:1px solid #1e1e2e;padding:100px 40px;text-align:center;">
+  <div style="max-width:700px;margin:0 auto;" class="reveal">
+    <div style="font-size:11px;font-weight:800;color:#C9A225;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;">✍️ Ready to Lock It In?</div>
+    <div style="font-size:52px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px;">Sign your<br>agreement</div>
+    <p style="font-size:16px;color:#888;line-height:1.7;max-width:540px;margin:0 auto 40px;">Everything we walked through is covered in your agreement. Click below to review and sign — it takes less than 2 minutes, and once it's done we'll lock in your kick-off date and get everything rolling.</p>
+    <a href="https://proposals.qualityjobs.com.au/qj-agreement-swan-sons-1797486264734.html" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#C9A225,#E8C04A);color:#000;font-weight:900;font-size:16px;letter-spacing:0.5px;padding:20px 48px;border-radius:14px;text-decoration:none;box-shadow:0 8px 40px rgba(201,162,37,0.35);">Review &amp; Sign Agreement →</a>
+    <div style="margin-top:20px;font-size:12px;color:#333;">Secure digital signing · Takes less than 2 minutes</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <img src="https://proposals.qualityjobs.com.au/qj-logo.png" alt="Quality Jobs" onerror="this.style.display='none'">
+  <div class="cta">Ready to get started, David Swan?</div>
+  <p>This proposal was prepared exclusively for <strong style="color:#fff;">Swan & Sons</strong>.</p>
+  <p style="margin-top:6px;">Quality Jobs · qualityjobs.com.au</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible');}),{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // ── MIRO MOBILE BOARD NAVIGATION ─────────────────────────────────
+  const mbFrames = [{"id":"b4-frame-title","label":"Renovation Marketing System"},{"id":"b4-frame-social","label":"Social Media Set Up"},{"id":"b4-frame-ads","label":"Targeted Renovation Ads"},{"id":"b4-frame-vetting","label":"Lead Vetting Team"},{"id":"b4-frame-crm","label":"CRM Ecosystem"},{"id":"b4-frame-booking","label":"Booking System"},{"id":"b4-frame-quoting","label":"Quoting Software"},{"id":"b4-frame-roi","label":"ROI Dashboard"},{"id":"b4-frame-testimonials","label":"Client Results"}];
+  let mbIdx = 0;
+  function mbGoTo(n) {
+    mbIdx = Math.max(0, Math.min(n, mbFrames.length - 1));
+    const frame = mbFrames[mbIdx];
+    // Update label + counter
+    document.getElementById('mb-step-label').textContent   = frame.label;
+    document.getElementById('mb-step-counter').textContent = 'Step ' + (mbIdx+1) + ' of ' + mbFrames.length;
+    // Tell the Miro Board iframe to navigate to this frame via postMessage
+    const ifrm = document.getElementById('mb-iframe');
+    if (ifrm && ifrm.contentWindow) {
+      const navAction = frame.id.startsWith('b7-') ? 'navToB7Frame' : frame.id.startsWith('b5-') ? 'navToB5Frame' : 'navToB4Frame';
+      ifrm.contentWindow.postMessage({ action: navAction, frameId: frame.id }, '*');
+    }
+    // Dots
+    document.querySelectorAll('.mb-dot').forEach((d, i) => {
+      d.style.width      = i === mbIdx ? '18px' : '6px';
+      d.style.background = i === mbIdx ? '#C9A225' : 'rgba(255,255,255,0.12)';
+    });
+    // Prev arrow
+    const prev = document.getElementById('mb-prev');
+    prev.disabled        = mbIdx === 0;
+    prev.style.opacity   = mbIdx === 0 ? '0.3' : '1';
+    prev.style.color     = mbIdx === 0 ? '#444' : '#fff';
+    // Next arrow
+    const next = document.getElementById('mb-next');
+    const last = mbIdx === mbFrames.length - 1;
+    next.disabled          = last;
+    next.style.background  = last ? '#1a1a2a' : 'linear-gradient(135deg,#C9A225,#E8C04A)';
+    next.style.color       = last ? '#444'    : '#000';
+    next.style.border      = last ? '1px solid #2a2a3a' : 'none';
+  }
+  function mbNext() { mbGoTo(mbIdx + 1); }
+  function mbPrev() { mbGoTo(mbIdx - 1); }
+  // Navigate to first frame once iframe has loaded
+  const mbIframe = document.getElementById('mb-iframe');
+  if (mbIframe) {
+    mbIframe.addEventListener('load', () => { setTimeout(() => mbGoTo(0), 600); });
+  }
+</script>
+</body>
+</html>
