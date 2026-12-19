@@ -7222,6 +7222,9 @@ async function _buildAgreement(tunnelBase) {
   const transcript       = document.getElementById('pa-transcript').value   || '';
   const pain             = document.getElementById('pa-pain').value         || '';
   const services         = getChecked(document.querySelector('.pa-checkbox-grid'));
+  const vetting          = services.includes('Vetting Team');
+  const showRepresenting = vetting && (QJ_TEMPLATES[window._qjTemplate] || QJ_TEMPLATES.renovator).id !== 'windows';
+  const sectionShift     = showRepresenting ? 0 : 1;
   const includeGuarantee = document.getElementById('guarantee-toggle').dataset.on !== 'false';
 
   // Price as a number (needed for GST calcs etc.)
@@ -7252,7 +7255,7 @@ async function _buildAgreement(tunnelBase) {
   const serviceScope = services.filter(s => !['Meta Ads','Social Media Setup'].includes(s)).map(s => {
     const map = {
       'CRM Ecosystem': 'CRM Ecosystem — one unified inbox for all enquiries, messages and leads',
-      'Booking System': 'Appointment Booking System — automated calendar bookings on your behalf',
+      'Booking System': vetting ? 'Appointment Booking System — automated calendar bookings on your behalf' : 'Online Booking System — leads can choose a time directly in your calendar',
       'Quoting Software': 'Access to QJ Quoting Software — fast professional quotes in minutes',
       'ROI Tracking': 'ROI Tracking Dashboard — live visibility of pipeline and ad performance',
       'Vetting Team': 'Lead Calling, Screening & Qualification (with systemised follow-ups)',
@@ -7502,7 +7505,7 @@ async function _buildAgreement(tunnelBase) {
 
   <!-- 2. PURPOSE -->
   <h2>2. Purpose</h2>
-  <p>${_tpl.purposeLine(clientName, niche)}</p>
+  <p>${vetting ? _tpl.purposeLine(clientName, niche) : _tpl.purposeLine(clientName, niche).replace('Qualification and ', '').replace(/qualified /g, '')}</p>
 
   <hr>
 
@@ -7520,7 +7523,7 @@ async function _buildAgreement(tunnelBase) {
   <h2>4. Marketing Campaign Timeline</h2>
   <div class="timeline-row"><div class="timeline-week">Week 1</div><p style="margin:0">Onboarding call, CRM setup, copywriting &amp; creative production for ${clientName}.</p></div>
   <div class="timeline-row"><div class="timeline-week">Week 2</div><p style="margin:0">Campaign launch — ads go live &amp; leads start flowing in.</p></div>
-  <div class="timeline-row"><div class="timeline-week">Week 2+</div><p style="margin:0">Qualified leads begin; lead qualification starts within 24 hours of launch.</p></div>
+  <div class="timeline-row"><div class="timeline-week">Week 2+</div><p style="margin:0">${vetting ? 'Qualified leads begin; lead qualification starts within 24 hours of launch.' : 'Leads are delivered into your CRM for your team to follow up.'}</p></div>
   <div class="timeline-row"><div class="timeline-week">Months 2–3</div><p style="margin:0">Scaling, optimisation, refinements &amp; recruitment campaign assistance.</p></div>
   <div class="timeline-row"><div class="timeline-week">Month 3+</div><p style="margin:0">Rotation of ad creative &amp; ongoing campaign improvements.</p></div>
 
@@ -7571,9 +7574,9 @@ async function _buildAgreement(tunnelBase) {
   ${includePipelineGuarantee ? `
   <div class="guarantee-box" style="margin-top:12px;border-color:#C9A225;">
     <h3>${includeDepositGuarantee ? '7.5' : '7.4'} $500,000 Pipeline Opportunity Guarantee</h3>
-    <p style="margin:0">Quality Jobs guarantees to generate a minimum of <strong>$500,000 in pipeline opportunity</strong> (combined value of quotes issued and leads qualified) for ${clientName} within the initial ${duration} term. If this benchmark is not reached by the end of the ${duration} term, Quality Jobs will continue providing all services at <strong>no management fee</strong> until the $500,000 pipeline figure is achieved.</p>
+    <p style="margin:0">Quality Jobs guarantees to generate a minimum of <strong>$500,000 in pipeline opportunity</strong> (combined value of quotes issued and ${vetting ? 'leads qualified' : 'leads generated'}) for ${clientName} within the initial ${duration} term. If this benchmark is not reached by the end of the ${duration} term, Quality Jobs will continue providing all services at <strong>no management fee</strong> until the $500,000 pipeline figure is achieved.</p>
     <ul style="margin-top:10px;">
-      <li><span>Pipeline opportunity is defined as the combined value of all quotes issued and qualified leads passed to ${clientName} during the term</span></li>
+      <li><span>Pipeline opportunity is defined as the combined value of all quotes issued and ${vetting ? 'qualified leads' : 'leads'} passed to ${clientName} during the term</span></li>
       <li><span>Ad spend continues to be paid directly by ${clientName} during any extended free-service period</span></li>
       <li><span>This guarantee operates independently of the revenue guarantee in 7.1 and the commitment in 7.3</span></li>
     </ul>
@@ -7589,11 +7592,11 @@ async function _buildAgreement(tunnelBase) {
 
   <!-- 8. REPORTING -->
   <h2>8. Reporting</h2>
-  <p>Monthly reports include: total leads, qualification notes, booked appointments, quotes issued, estimated pipeline value, and conversions (where available).</p>
+  <p>Monthly reports include: total leads, ${vetting ? 'qualification notes, ' : ''}booked appointments, quotes issued, estimated pipeline value, and conversions (where available).</p>
 
   <hr>
 
-  ${_tpl.id !== 'windows' ? `<!-- 9. REPRESENTING -->
+  ${showRepresenting ? `<!-- 9. REPRESENTING -->
   <h2>9. Representing ${clientName}</h2>
   <p>Quality Jobs will:</p>
   <ul>
@@ -7605,17 +7608,17 @@ async function _buildAgreement(tunnelBase) {
   <hr>` : ''}
 
   <!-- 10. MONTHLY ACTIVITY -->
-  <h2>10. Monthly Activity Outline</h2>
+  <h2>${10 - sectionShift}. Monthly Activity Outline</h2>
   <p><strong>Advertising &amp; Campaign Management</strong></p>
   <ul>
     <li><span>Continuous optimisation including audience adjustments, creative updates and budget improvements</span></li>
     <li><span>Regular performance monitoring to maintain cost-efficiency and lead quality</span></li>
     <li><span>Rotational updates of ads and offers when required</span></li>
   </ul>
-  <p><strong>Lead Management &amp; Qualification</strong></p>
+  <p><strong>Lead Management${vetting ? ' &amp; Qualification' : ''}</strong></p>
   <ul>
     <li><span>Daily monitoring of incoming leads</span></li>
-    ${_tpl.id !== 'windows' ? `<li><span>Lead screening, calling and qualification within 24 hours</span></li>
+    ${showRepresenting ? `<li><span>Lead screening, calling and qualification within 24 hours</span></li>
     <li><span>Appointment booking based on ${clientName}'s availability</span></li>` : ''}
     <li><span>Automated SMS &amp; email sequences (confirmations, reminders)</span></li>
   </ul>
@@ -7634,20 +7637,20 @@ async function _buildAgreement(tunnelBase) {
   <hr>
 
   <!-- 11. DATA OWNERSHIP -->
-  <h2>11. Data Ownership</h2>
+  <h2>${11 - sectionShift}. Data Ownership</h2>
   <p>All leads, communication logs, creative and CRM data belong to ${clientName}. Upon termination, all data will be transferred within 7 days.</p>
 
   <hr>
 
   <!-- 12. PAYMENT TERMS -->
-  <h2>12. Payment Terms</h2>
+  <h2>${12 - sectionShift}. Payment Terms</h2>
   <p>Payments are payable in advance. Late payments may pause delivery.</p>
 
   <hr>
 
   <!-- 13. ACCEPTANCE / SIGNATURES -->
   <div class="sig-section">
-    <h2>13. Acceptance</h2>
+    <h2>${13 - sectionShift}. Acceptance</h2>
     <p style="font-size:13px;color:#888;">By signing below, both parties agree to the terms of this Service Agreement.</p>
 
     <div class="sig-grid">
@@ -7942,7 +7945,7 @@ if (document.readyState === 'loading') {
     btn.disabled = false;
     status.innerHTML = `<span style="color:#e53935;font-weight:700;">⚠️ ${isCredits ? 'Netlify credit limit reached.' : 'Upload failed: ' + uploadErr.message}</span>${isCredits ? ' Go to <a href="https://netlify.com" target="_blank" style="color:#C9A225;">netlify.com</a> to add credits, then try again.' : ''}`;
     setTimeout(() => { btn.textContent = '📄 Generate Agreement'; btn.style.background = ''; btn.style.color = '#C9A225'; }, 4000);
-    return;
+    return html;
   }
 
   document.getElementById('pa-agreement-url').value = netlifyUrl;
@@ -7973,6 +7976,7 @@ if (document.readyState === 'loading') {
     btn.style.borderColor = '';
     btn.style.color = '#C9A225';
   }, 4000);
+  return html;
 }
 
 // ── END AGREEMENT GENERATOR ─────────────────────────────────────────────────
@@ -8032,6 +8036,7 @@ async function _buildProposal(tunnelBase, polished = {}) {
   const transcript   = document.getElementById('pa-transcript').value || '';
   const pain         = document.getElementById('pa-pain').value || '';
   const services     = getChecked(document.querySelector('.pa-checkbox-grid'));
+  const vetting      = services.includes('Vetting Team');
   const toneEl       = document.querySelector('#pa-sidebar .pa-check.checked[id^="tone-"]');
   const tone         = toneEl ? toneEl.textContent.trim() : 'Bold & Direct';
 
@@ -8049,7 +8054,7 @@ async function _buildProposal(tunnelBase, polished = {}) {
     'Meta Ads': _tpl.metaAdsDesc,
     'Social Media Setup': 'Your pages rebuilt from the ground up to attract and convert high-quality leads.',
     'CRM Ecosystem': 'Every enquiry, message and follow-up centralised in one branded mobile app.',
-    'Booking System': 'Qualified leads book directly into your calendar — fully automated.',
+    'Booking System': vetting ? 'Qualified leads book directly into your calendar — fully automated.' : 'Leads can book directly into your calendar — fully automated.',
     'Quoting Software': 'Professional proposals that close jobs faster and justify premium pricing.',
     'ROI Tracking': 'Full transparency — every dollar tracked from ad impression to closed job.',
     'Vetting Team': 'Our team calls every lead within minutes so only serious buyers reach your calendar.',
@@ -8516,8 +8521,8 @@ async function _buildProposal(tunnelBase, polished = {}) {
     <div class="steps">
       <div class="step-row reveal"><div class="step-num">1</div><div><div class="step-title">You say yes</div><div class="step-desc">Sign the agreement and lock in your kick-off date.${agreementUrl ? ` <a href="${agreementUrl}" target="_blank" style="color:#C9A225;font-weight:700;text-decoration:none;">Sign here →</a>` : ''}</div></div></div>
       <div class="step-row reveal"><div class="step-num">2</div><div><div class="step-title">Onboarding call (Day 1)</div><div class="step-desc">We access your pages, configure the CRM and brief the team on everything about ${clientName}.</div></div></div>
-      <div class="step-row reveal"><div class="step-num">3</div><div><div class="step-title">Ads live (Day 5–7)</div><div class="step-desc">Your campaigns go live and qualified leads start flowing into your system.</div></div></div>
-      <div class="step-row reveal"><div class="step-num">4</div><div><div class="step-title">First appointments (Week 2)</div><div class="step-desc">You'll see real, qualified bookings appearing on your calendar.</div></div></div>
+      <div class="step-row reveal"><div class="step-num">3</div><div><div class="step-title">Ads live (Day 5–7)</div><div class="step-desc">Your campaigns go live and ${vetting ? 'qualified leads' : 'leads'} start flowing into your system.</div></div></div>
+      <div class="step-row reveal"><div class="step-num">4</div><div><div class="step-title">First appointments (Week 2)</div><div class="step-desc">You'll see real${vetting ? ', qualified' : ''} bookings appearing on your calendar.</div></div></div>
       <div class="step-row reveal"><div class="step-num">5</div><div><div class="step-title">Scale (Day 30+)</div><div class="step-desc">We optimise hard on live data and push every metric toward your ${goal} target.</div></div></div>
     </div>
   </div>
