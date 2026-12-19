@@ -7392,7 +7392,7 @@ async function _buildAgreement(tunnelBase) {
   const aSlug = (clientName).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const filename = `qj-agreement-${aSlug}-${Date.now()}.html`;
 
-  const html = `<!DOCTYPE html>
+  let html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><!-- v28sep -->
@@ -7495,6 +7495,15 @@ async function _buildAgreement(tunnelBase) {
 
   <hr>
 
+  <div class="guarantee-box">
+    <h3>Key terms</h3>
+    <p style="font-size:12px;">A summary only. If it differs from a numbered section, the numbered section applies.</p>
+    <p style="margin:0"><strong>Management fee:</strong> ${price}<br>
+    <strong>Ad spend (including CRM usage):</strong> ${adspendMin}<br>
+    <strong>Term:</strong> ${isMtM ? 'Month to month' : duration + ' initial term, then month to month'}, 30 days' written notice<br>
+    <strong>Ad account:</strong> In ${clientName}'s name</p>
+  </div>
+
   <!-- 1. PARTIES -->
   <h2>1. Parties</h2>
   <p>This Agreement is between:</p>
@@ -7545,6 +7554,8 @@ async function _buildAgreement(tunnelBase) {
   <ul>
     <li><strong>Budget:</strong> <span>${adspendMin}</span></li>
     <li><span>Meta bills ${clientName} directly. Quality Jobs manages and optimises spend.</span></li>
+    <li><strong>CRM usage costs:</strong> <span>CRM usage charges (${vetting ? 'including text messages and phone calls made on behalf of ' + clientName : 'including text messages'}) form part of the agreed ad spend.</span></li>
+    <li><strong>Spending cap:</strong> <span>The Meta ad spend and CRM usage costs combined will not exceed the agreed ad spend of ${adspendMin}. Quality Jobs will set the Meta budget to allow for CRM usage. Any increase must be approved by ${clientName} in writing.</span></li>
   </ul>
 
   <hr>
@@ -7578,7 +7589,7 @@ async function _buildAgreement(tunnelBase) {
     <ul style="margin-top:10px;">
       <li><span>Pipeline opportunity is defined as the combined value of all quotes issued and ${vetting ? 'qualified leads' : 'leads'} passed to ${clientName} during the term</span></li>
       <li><span>Ad spend continues to be paid directly by ${clientName} during any extended free-service period</span></li>
-      <li><span>This guarantee operates independently of the revenue guarantee in 7.1 and the commitment in 7.3</span></li>
+      <li><span>This guarantee operates independently of the other guarantees and commitments in this section</span></li>
     </ul>
   </div>` : ''}
   ${ongoingRetainer ? `
@@ -7586,6 +7597,11 @@ async function _buildAgreement(tunnelBase) {
     <h3>${[includeDepositGuarantee, includePipelineGuarantee].filter(Boolean).length === 2 ? '7.6' : [includeDepositGuarantee, includePipelineGuarantee].some(Boolean) ? '7.5' : '7.4'} Ongoing Monthly Retainer</h3>
     <p style="margin:0">${isMtM ? `This agreement operates on a rolling month-by-month basis at a retainer of <strong>${price}</strong>. Either party may terminate by providing <strong>30 days written notice</strong> at any time.` : `Following the completion of the initial ${duration} term, this agreement will continue on a rolling monthly basis at a retainer of <strong>${ongoingRetainer}</strong>. Either party may terminate the ongoing arrangement by providing 30 days written notice at any time.`}</p>
   </div>` : ''}
+  ${vetting ? `<div class="guarantee-box" style="margin-top:12px;">
+    <h3>What counts as a qualified job quote</h3>
+    <p style="margin:0">A lead booked into ${clientName}'s calendar where the person is a homeowner, the property is within ${clientName}'s service area, they have spoken with the Quality Jobs team by phone, they have explained the scope of works and their intended spend, and their budget aligns with that scope.</p>
+  </div>` : ''}
+  <p style="margin-top:14px;"><strong>Conditions.</strong> The guarantees in this section do not apply if ${clientName} does not maintain the agreed ad spend, does not pay a management fee when due, or ends this Agreement early other than for Quality Jobs' breach.</p>
 
   <hr>` : ''}
 
@@ -7644,7 +7660,63 @@ async function _buildAgreement(tunnelBase) {
 
   <!-- 12. PAYMENT TERMS -->
   <h2>${12 - sectionShift}. Payment Terms</h2>
-  <p>Payments are payable in advance. Late payments may pause delivery.</p>
+  <ul>
+    <li><span>Management fees are payable in advance. Quality Jobs will issue a tax invoice before each payment.</span></li>
+    <li><span>Payment is due within 7 days of the invoice date and before the billing period starts.</span></li>
+    <li><span>The first fee is payable on signing. Billing periods are 30 days, starting on the date the ads go live.</span></li>
+    <li><span>If a payment is late, Quality Jobs may pause services after giving 48 hours' written notice.</span></li>
+    <li><span>Interest on overdue amounts accrues daily at 2% per annum above the RBA cash rate.</span></li>
+  </ul>
+
+  <hr>
+
+  <h2>0. Term</h2>
+  <p>This Agreement starts when both parties have signed it. ${isMtM ? 'It runs month to month' : 'The Initial Term runs for ' + duration + ' from the date the ads go live'}${isMtM ? '' : ', after which it continues month to month at ' + (ongoingRetainer || price)}. Either party may end it by giving 30 days' written notice${isMtM ? '' : ', to take effect no earlier than the end of the Initial Term and any call-off period in this Agreement'}.</p>
+
+  <hr>
+
+  <h2>0. Ad Account</h2>
+  <p>The Meta ad account will be in ${clientName}'s name. ${clientName} has full access to and control of the account during this Agreement and after it ends, and will give Quality Jobs the access needed to manage the campaigns.</p>
+
+  <hr>
+
+  <h2>0. Confidentiality</h2>
+  <p>Each party will keep confidential all non-public information received from the other, including business processes, lead data, ad performance data and commercial terms, and will not disclose it without prior written consent except as required by law. This obligation continues for 2 years after this Agreement ends.</p>
+
+  <hr>
+
+  <h2>0. Intellectual Property</h2>
+  <p>Advertising creative, copy, CRM configurations and automations developed specifically for ${clientName} belong to ${clientName}. Quality Jobs keeps ownership of its pre-existing tools, templates and methods, and grants ${clientName} a non-exclusive licence to use them solely to receive the services.</p>
+
+  <hr>
+
+  <h2>0. GST and Privacy</h2>
+  <p>Amounts marked &quot;+ GST&quot; exclude goods and services tax. Each party will handle personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles. Quality Jobs will use lead data only to perform the services.</p>
+
+  <hr>
+
+  <h2>0. Limitation of Liability</h2>
+  <p>To the maximum extent permitted by law, Quality Jobs' total liability is limited to the fees paid by ${clientName} in the 3 months before the event giving rise to the claim, and Quality Jobs is not liable for indirect or consequential loss, including loss of profit, revenue or business opportunity. Nothing in this Agreement excludes rights under the Australian Consumer Law that cannot be excluded.</p>
+
+  <hr>
+
+  <h2>0. Termination for Cause</h2>
+  <p>Either party may end this Agreement immediately by written notice if the other commits a material breach and does not remedy it within 14 days of written notice.</p>
+
+  <hr>
+
+  <h2>0. Dispute Resolution</h2>
+  <p>The parties will first try to resolve any dispute through good-faith negotiation within 10 business days of written notice, then by mediation with an agreed mediator. If mediation fails, either party may go to court.</p>
+
+  <hr>
+
+  <h2>0. Governing Law</h2>
+  <p>This Agreement is governed by the laws of Victoria, Australia, and the parties submit to the non-exclusive jurisdiction of its courts.</p>
+
+  <hr>
+
+  <h2>0. General</h2>
+  <p>This Agreement is the entire agreement between the parties and replaces all earlier proposals and understandings. Amendments must be in writing and signed by both parties. A failure to exercise a right is not a waiver. If any provision is unenforceable, the rest continues in force. Written notices must be sent by email to the other party's last known email address.</p>
 
   <hr>
 
@@ -7931,6 +8003,9 @@ if (document.readyState === 'loading') {
 <\/script>
 </body>
 </html>`;
+
+  let sectionNo = 0;
+  html = html.replace(/<h2>\d+\. /g, () => `<h2>${++sectionNo}. `);
 
   // Upload to Netlify → permanent URL
 
