@@ -796,6 +796,8 @@
 .fs-play{position:absolute;left:50%;top:200px;transform:translate(-50%,-50%);width:56px;height:56px;line-height:56px;text-align:center;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;pointer-events:none;}
 .fs-ad.on .fs-play{display:none;}
 .fs-cap{color:#fff;font-size:11px;font-weight:700;padding:8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tl-btn{padding:8px 4px;border:1.5px solid #ddd;border-radius:8px;background:#fff;font-size:11px;font-weight:700;cursor:pointer;}
+.tl-btn.on{background:#1a1a1a;color:#DAB876;border-color:#1a1a1a;}
 .fs-arrow{width:34px;height:34px;border-radius:50%;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer;}
 </style>
 </head>
@@ -1304,6 +1306,16 @@
         </div>
       </div>
     </div>
+    <div class="frame" id="frame-tools-fs" style="left:3320px;top:980px;width:680px;" data-w="680" data-h="760">
+      <div class="frame-handle"><span></span><span></span><span></span></div>
+      <div class="frame-label">Lead Nurture</div>
+      <h2 style="margin:0 0 8px;">✨ AI Design Tools Landing Page</h2>
+      <p style="margin:0 0 12px;font-size:12px;color:#777;">Homeowners visualise their new bathroom or kitchen, browse inspiration and check costs before the booking call.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;"><button class="tl-btn" data-url="https://innovare-bathroom-designer.netlify.app/">Bathroom · AI designer</button><button class="tl-btn" data-url="https://innovare-bathroom-designer.netlify.app/inspiration.html">Bathroom · Inspiration</button><button class="tl-btn" data-url="https://innovare-bathroom-designer.netlify.app/cost.html">Bathroom · Cost calculator</button><button class="tl-btn" data-url="https://innovare-kitchen-designer.netlify.app/">Kitchen · AI designer</button><button class="tl-btn" data-url="https://innovare-kitchen-designer.netlify.app/inspiration.html">Kitchen · Inspiration</button><button class="tl-btn" data-url="https://innovare-kitchen-designer.netlify.app/cost.html">Kitchen · Cost calculator</button></div>
+      <a id="tl-open" target="_blank" style="font-size:12px;font-weight:700;color:#A97C3F;">↗ Open full screen</a>
+      <iframe id="tl-frame" loading="lazy" title="AI design tools" style="width:100%;height:560px;margin-top:8px;border:2px solid #222;border-radius:10px;background:#fff;"></iframe>
+    </div>
+
     <!-- ════════════════════════════════════════
          FRAME 3: HOME-OWNER VETTING TEAM
     ════════════════════════════════════════ -->
@@ -2103,11 +2115,12 @@
   <button class="nav-dot" onclick="navTo(3)" title="Social Media"></button>
   <button class="nav-dot" onclick="navTo(4)" title="Ads"></button>
   <button class="nav-dot" onclick="navTo(5)" title="Landing Page"></button>
-  <button class="nav-dot" onclick="navTo(6)" title="Vetting Team"></button>
-  <button class="nav-dot" onclick="navTo(7)" title="Booking"></button>
-  <button class="nav-dot" onclick="navTo(8)" title="Sale / Close"></button>
-  <button class="nav-dot" onclick="navTo(9)" title="Quoting Software"></button>
-  <button class="nav-dot" onclick="navTo(10)" title="Agreement"></button>
+  <button class="nav-dot" onclick="navTo(6)" title="AI Design Tools"></button>
+  <button class="nav-dot" onclick="navTo(7)" title="Vetting Team"></button>
+  <button class="nav-dot" onclick="navTo(8)" title="Booking"></button>
+  <button class="nav-dot" onclick="navTo(9)" title="Sale / Close"></button>
+  <button class="nav-dot" onclick="navTo(10)" title="Quoting Software"></button>
+  <button class="nav-dot" onclick="navTo(11)" title="Agreement"></button>
 </div>
 
 </div><!-- end board1 -->
@@ -4659,7 +4672,7 @@ function clearDrawing() {
 
 // ── NAVIGATION ────────────────────────────────────────
 const frameIds = [
-  'frame-clients','frame-testimonials','frame-title','frame-social','frame-ads-fs','frame-landing-page',
+  'frame-clients','frame-testimonials','frame-title','frame-social','frame-ads-fs','frame-landing-page','frame-tools-fs',
   'frame-vetting','frame-booking','frame-sale','frame-quoting','frame-agreement-fs'
 ];
 
@@ -5275,7 +5288,7 @@ function initBoard4() {
   if (b4initialized) return;
   b4initialized = true;
 
-  const SKIP = ['frame-agreement-fs', 'frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
+  const SKIP = ['frame-tools-fs', 'frame-agreement-fs', 'frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
   const minimap = document.getElementById('minimap-b4');
   let dotIdx = 0;
 
@@ -9866,6 +9879,15 @@ function fsScroll(btn,d){ btn.closest('div').parentElement.querySelector('.fs-ra
     b.disabled=false;
   };
   window.addEventListener('load',()=>setTimeout(preview,900));
+})();
+</script>
+<script>
+(function(){
+  const f=document.getElementById('frame-tools-fs'); if(!f) return;
+  const bs=[...f.querySelectorAll('.tl-btn')];
+  const show=b=>{bs.forEach(x=>x.classList.toggle('on',x===b));document.getElementById('tl-frame').src=b.dataset.url;document.getElementById('tl-open').href=b.dataset.url;};
+  bs.forEach(b=>{b.addEventListener('mousedown',e=>e.stopPropagation());b.addEventListener('click',()=>show(b));});
+  show(bs[0]);
 })();
 </script>
 </body>
