@@ -811,7 +811,7 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
 #call-box button,#call-box select,#call-mail a{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #C9A225;background:#1a1a1a;color:#DAB876;font-weight:800;font-size:12px;cursor:pointer;text-align:center;text-decoration:none;}
 #call-go{background:#C9A225 !important;color:#000 !important;}
 #call-mail input,#call-mail textarea{width:100%;box-sizing:border-box;margin-top:6px;background:#0d0d16;border:1px solid #2a2a3a;border-radius:8px;padding:8px;color:#eee;font:12px/1.5 inherit;}
-#pl2{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:998;background:#0d0d10;color:#eee;overflow:auto;padding:104px 16px 30px;font-size:13px;}
+#pl2{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:1001;background:#0d0d10;color:#eee;overflow:auto;padding:18px 16px 30px;font-size:13px;}
 #pl2 .box{max-width:760px;margin:0 auto;}
 #pl2 details{background:#16161c;border:1px solid #2a2a33;border-radius:12px;margin-top:10px;padding:12px 14px;}
 #pl2 summary{cursor:pointer;font-weight:800;}
@@ -10201,6 +10201,14 @@ window.QJ_DECKS={
     el('div','🗂 Proposals made from your calls',box).style.cssText='font-size:20px;font-weight:900;';
     if(note) el('div',note,box).style.color='#e0a030';
     el('button','Close',box).onclick=()=>$('pl2').style.display='none';
+    el('button','↻ Refresh',box).onclick=()=>showCallPipeline();
+    const sw=el('button','…',box), info=el('div','',box); sw.style.display='none'; info.style.cssText='color:#999;margin:4px 0;';
+    api({action:'autoStatus'}).then(a=>{
+      sw.style.display='inline-block';
+      sw.textContent=a.on?'⚡ Automatic drafts: ON (turn off)':'⚡ Turn on automatic drafts';
+      info.textContent=!a.on?'When on, each finished sales call appears here as a draft.':a.last?'Last call received: '+a.last.title+', '+new Date(a.last.at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' ('+a.last.result+')':'Waiting for your next call. A draft appears a few minutes after you hang up.';
+      sw.onclick=async()=>{ sw.disabled=true; sw.textContent='Working…'; try{ await api({action:a.on?'autoOff':'autoOn'}); }catch(e){ alert(e.message); } showCallPipeline(); };
+    }).catch(()=>{});
     if(!items.length) el('div','Nothing yet. Proposals you create from a sales call will appear here.',box).style.color='#888';
     const clients=new Map(); items.sort((a,b)=>b.at.localeCompare(a.at)).forEach(i=>{const k=i.client.trim().toLowerCase(); (clients.get(k)||clients.set(k,[]).get(k)).push(i);});
     clients.forEach(list=>{
@@ -10213,6 +10221,12 @@ window.QJ_DECKS={
         view.onclick=()=>showSigned(file);
         el('div',(names[i.offer]||i.offer)+' · '+new Date(i.at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(i.email?' · '+i.email:''),w).style.color='#999';
         el('div',i.subject,w).style.cssText='font-weight:700;margin-top:6px;';
+        if(i.draft){
+          el('div','📝 Draft from your call. Nothing has been created or sent.',w).style.cssText='color:#DAB876;font-weight:800;margin:6px 0;';
+          const go=el('button','Check and create',w); go.onclick=()=>{ $('pl2').style.display='none'; const o=i.pack.offer==='unknown'?'vet':i.pack.offer; openProposalTab(o); reset(); fill(i.pack,i.id); };
+          el('button','Remove',w).onclick=async()=>{ if(!confirm('Remove this draft?')) return; try{await api({action:'remove',id:i.id});}catch(e){alert(e.message);return;} showCallPipeline(); };
+          return;
+        }
         const t=el('textarea','',w); t.rows=10; t.value=i.body;
         for(const [label,u] of [['Open proposal',i.proposal],['Open agreement',i.agreement]]) if(/^https:/.test(u)){const a=el('a',label,w); a.href=u; a.target='_blank';}
         const c=el('button','Copy message',w); c.onclick=()=>navigator.clipboard.writeText(t.value).then(()=>c.textContent='Copied ✓');
@@ -10247,7 +10261,9 @@ window.QJ_DECKS={
 
   async function read(body){
     reset(); say('Reading the call… this takes up to a minute.');
-    const d=await api({action:'read',...body});
+    fill(await api({action:'read',...body}));
+  }
+  function fill(d,id){
     const offer=d.offer==='unknown'?(($('prop-offer').textContent.match(/Lead Gen|Hybrid/)||[''])[0]==='Lead Gen'?'lead':/Hybrid/.test($('prop-offer').textContent)?'hybrid':'vet'):d.offer;
     openProposalTab(offer);
     // clear anything left from a previous client
@@ -10259,7 +10275,7 @@ window.QJ_DECKS={
     const lead=offer==='lead';
     set('guarantee-toggle',toggleGuarantee,!lead&&d.g100.offered); set('pipeline-guarantee-toggle',togglePipelineGuarantee,!lead&&d.g500.offered);
     if($('prop-gdep')) $('prop-gdep').checked=d.deposits.offered; if($('prop-g10')) $('prop-g10').checked=false;
-    pack={d,offer};
+    pack={d,offer,id};
     const g=(n,x)=>(x.offered&&!lead?'ON  ':'off ')+n+(x.offered?' — “'+x.quote+'”':'');
     const notes=d.check.concat(lead&&(d.g100.offered||d.g500.offered||d.deposits.offered)?['A guarantee was mentioned but Lead Gen agreements carry none.']:[]);
     say('Check these before creating:\nClient: '+(d.client_name||'NOT FOUND — type it below')+'\nOffer: '+offer+(d.offer==='unknown'?' (not clear on the call)':'')+'\nPrice: '+$('pa-price').value+'\nAd spend: '+$('pa-adspend-min').value+(d.ad_spend_per_day?'':' (not mentioned, standard used)')+'\nLength: '+$('pa-duration').value
@@ -10287,7 +10303,7 @@ window.QJ_DECKS={
     say(report+'\n\n✅ Done. Read both links before you send.'+(prop?'':'\n⚠️ The proposal did not upload, so the email only has the agreement.'));
     let body=pack.d.email_body.replace('{{AGREEMENT_LINK}}','Your agreement: '+agr).replace('{{PROPOSAL_LINK}}',prop?'Your proposal: '+prop:'');
     if(!body.includes(agr)) body+='\n\nYour agreement: '+agr;
-    saveToPipeline({id:'p'+Date.now(),client:$('pa-client-name').value.trim(),contact:$('pa-contact-name').value.trim(),email:pack.d.contact_email||'',offer:pack.offer,subject:pack.d.email_subject,body,proposal:prop,agreement:agr,at:new Date().toISOString()});
+    saveToPipeline({id:pack.id||'p'+Date.now(),client:$('pa-client-name').value.trim(),contact:$('pa-contact-name').value.trim(),email:pack.d.contact_email||'',offer:pack.offer,subject:pack.d.email_subject,body,proposal:prop,agreement:agr,at:new Date().toISOString()});
     const m=$('call-mail'); m.innerHTML='<input id="m-to" placeholder="Client email"><input id="m-sub"><textarea id="m-body" rows="14"></textarea><a id="m-agr" target="_blank">Open the agreement</a><button id="m-copy">📋 Copy email</button><a id="m-send">✉️ Open in my email app</a>';
     $('m-to').value=pack.d.contact_email||''; $('m-sub').value=pack.d.email_subject; $('m-body').value=body; $('m-agr').href=agr;
     $('m-copy').onclick=()=>navigator.clipboard.writeText($('m-body').value).then(()=>$('m-copy').textContent='Copied ✓');
