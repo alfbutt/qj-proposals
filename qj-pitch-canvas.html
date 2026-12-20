@@ -811,6 +811,12 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
 #call-box button,#call-box select,#call-mail a{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #C9A225;background:#1a1a1a;color:#DAB876;font-weight:800;font-size:12px;cursor:pointer;text-align:center;text-decoration:none;}
 #call-go{background:#C9A225 !important;color:#000 !important;}
 #call-mail input,#call-mail textarea{width:100%;box-sizing:border-box;margin-top:6px;background:#0d0d16;border:1px solid #2a2a3a;border-radius:8px;padding:8px;color:#eee;font:12px/1.5 inherit;}
+#pl2{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:998;background:#0d0d10;color:#eee;overflow:auto;padding:104px 16px 30px;font-size:13px;}
+#pl2 .box{max-width:760px;margin:0 auto;}
+#pl2 details{background:#16161c;border:1px solid #2a2a33;border-radius:12px;margin-top:10px;padding:12px 14px;}
+#pl2 summary{cursor:pointer;font-weight:800;}
+#pl2 textarea{width:100%;box-sizing:border-box;margin:8px 0;background:#0d0d16;border:1px solid #2a2a3a;border-radius:8px;padding:10px;color:#eee;font:12px/1.6 inherit;}
+#pl2 a,#pl2 button{display:inline-block;margin:0 6px 6px 0;padding:8px 12px;border-radius:8px;border:1px solid #C9A225;background:#1a1a1a;color:#DAB876;font-weight:800;font-size:12px;text-decoration:none;cursor:pointer;}
 .fs-rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-behavior:smooth;overscroll-behavior:contain;touch-action:pan-x;cursor:grab;}
 .fs-ad{flex:0 0 226px;position:relative;background:#000;border-radius:12px;overflow:hidden;cursor:pointer;}
 .fs-ad video{width:100%;height:400px;object-fit:cover;display:block;}
@@ -10070,6 +10076,7 @@ window.QJ_DECKS={
     top.insertAdjacentHTML('beforeend','<span class="nv-sep"></span>');
     top.appendChild(btn('📄 Proposals',group==='prop',()=>openProposalTab(prop||'lead')));
     top.appendChild(btn('Tools',group==='tools',()=>switchBoard(4)));
+    top.appendChild(btn('🗂 Pipeline',false,()=>window.showCallPipeline()));
     top.appendChild(btn('🎙 Closer Copilot',false,()=>window.open('https://dashboard.qualityjobs.com.au/qj-sales-call.html#live','qjcopilot'),'Open the live call copilot'));
     if(group==='prop'){ Object.keys(OFFERS).forEach(o=>sub.appendChild(btn(OFFERS[o].n+' Proposal',prop===o,()=>openProposalTab(o))));
       sub.insertAdjacentHTML('beforeend','<span class="nv-sep"></span>'); PRESALES.forEach(([i,n])=>sub.appendChild(btn(n,board===i,()=>switchBoard(i)))); }
@@ -10083,12 +10090,13 @@ window.QJ_DECKS={
     el.innerHTML='<div><div style="font-size:26px;font-weight:900;color:#121212;margin-bottom:8px;">'+name+' · '+OFFERS[offer].n+'</div>This pitch board hasn\'t been built yet.'+(group==='homes'?'<br>Planned angle: email nurture sequences and a 3 to 6 month agreement.':'')+'</div>';
   }
   function pickIndustry(id){
+    const pl=$('pl2'); if(pl) pl.style.display='none';
     if(id==='reno'){ switchBoard(DECK[offer]); return; }
     group=id; if(offer==='hybrid'&&(id==='conc'||id==='homes')) offer='vet';
     soon(); render();
   }
   window.navSync=function(tabNo){
-    board=tabNo; $('soon').style.display='none';
+    board=tabNo; $('soon').style.display='none'; const pl=$('pl2'); if(pl) pl.style.display='none';
     const deck=Object.keys(DECK).find(o=>DECK[o]===tabNo);
     if(deck){ group='reno'; offer=deck; }
     else if((tabNo===3 && prop) || PRESALES.some(x=>x[0]===tabNo)){ group='prop'; }
@@ -10148,6 +10156,45 @@ window.QJ_DECKS={
     if(!r.ok) throw new Error(d.error);
     return d;
   }
+  const local=()=>{try{return JSON.parse(localStorage.getItem('qj-call-pipeline'))||[];}catch(e){return [];}};
+  const keep=a=>localStorage.setItem('qj-call-pipeline',JSON.stringify(a.slice(0,200)));
+  async function saveToPipeline(item){
+    keep([item,...local()]);
+    try{ await api({action:'save',item}); keep(local().map(x=>x.id===item.id?{...x,synced:true}:x)); }catch(e){ say($('call-status').textContent+'\n⚠️ Saved on this computer only: '+e.message); }
+  }
+  document.body.insertAdjacentHTML('beforeend','<div id="pl2"><div class="box"></div></div>');
+  const el=(tag,text,parent)=>{const n=document.createElement(tag); if(text) n.textContent=text; parent.appendChild(n); return n;};
+  const names={lead:'Lead Gen',vet:'Vetting Team Agency',hybrid:'Hybrid Network'};
+  window.showCallPipeline=async function(){
+    const box=$('pl2').firstChild; $('pl2').style.display='block'; $('soon').style.display='none'; box.textContent='Loading your pipeline…';
+    let items, note='';
+    try{
+      items=(await api({action:'pipeline'})).items;
+      // anything that only saved on this computer is still listed
+      const have=new Set(items.map(i=>i.id)); items=items.concat(local().filter(i=>!have.has(i.id)&&!i.synced));
+    }catch(e){ items=local(); note='⚠️ '+e.message+' Showing what is saved on this computer.'; }
+    let seen=[]; try{ seen=await (await fetch(NOTIFY_URL)).json(); }catch(e){}
+    box.textContent='';
+    el('div','🗂 Proposals made from your calls',box).style.cssText='font-size:20px;font-weight:900;';
+    if(note) el('div',note,box).style.color='#e0a030';
+    el('button','Close',box).onclick=()=>$('pl2').style.display='none';
+    if(!items.length) el('div','Nothing yet. Proposals you create from a sales call will appear here.',box).style.color='#888';
+    const clients=new Map(); items.sort((a,b)=>b.at.localeCompare(a.at)).forEach(i=>{const k=i.client.trim().toLowerCase(); (clients.get(k)||clients.set(k,[]).get(k)).push(i);});
+    clients.forEach(list=>{
+      const d=el('details','',box); el('summary',list[0].client+'  ·  '+list.length+(list.length>1?' proposals':' proposal'),d);
+      list.forEach(i=>{
+        const w=el('div','',d); w.style.cssText='border-top:1px solid #2a2a33;margin-top:10px;padding-top:10px;';
+        const flag=u=>{const e=seen.find(x=>u&&x.url===u); return e?(e.signed?' ✅ signed':e.opened?' 👀 opened':' not opened yet'):'';};
+        el('div',(names[i.offer]||i.offer)+' · '+new Date(i.at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(i.email?' · '+i.email:''),w).style.color='#999';
+        el('div',i.subject,w).style.cssText='font-weight:700;margin-top:6px;';
+        const t=el('textarea','',w); t.rows=10; t.value=i.body;
+        for(const [label,u] of [['Open proposal',i.proposal],['Open agreement',i.agreement]]) if(/^https:/.test(u)){const a=el('a',label+flag(u),w); a.href=u; a.target='_blank';}
+        const c=el('button','Copy message',w); c.onclick=()=>navigator.clipboard.writeText(t.value).then(()=>c.textContent='Copied ✓');
+        const m=el('a','Open in email app',w); m.href='#'; m.onclick=()=>{m.href='mailto:'+encodeURIComponent(i.email)+'?subject='+encodeURIComponent(i.subject)+'&body='+encodeURIComponent(t.value);};
+        el('button','Remove',w).onclick=async()=>{ if(!confirm('Remove this from the pipeline? The proposal links keep working.')) return; try{await api({action:'remove',id:i.id});}catch(e){alert(e.message);return;} keep(local().filter(x=>x.id!==i.id)); showCallPipeline(); };
+      });
+    });
+  };
   const run=async fn=>{ if(busy) return; busy=true; try{ await fn(); }catch(e){ say('⚠️ '+e.message); } busy=false; };
   function reset(){ pack=null; $('call-go').style.display='none'; $('call-mail').innerHTML=''; }
 
@@ -10193,6 +10240,7 @@ window.QJ_DECKS={
     say(report+'\n\n✅ Done. Read both links before you send.'+(prop?'':'\n⚠️ The proposal did not upload, so the email only has the agreement.'));
     let body=pack.d.email_body.replace('{{AGREEMENT_LINK}}','Your agreement: '+agr).replace('{{PROPOSAL_LINK}}',prop?'Your proposal: '+prop:'');
     if(!body.includes(agr)) body+='\n\nYour agreement: '+agr;
+    saveToPipeline({id:'p'+Date.now(),client:$('pa-client-name').value.trim(),contact:$('pa-contact-name').value.trim(),email:pack.d.contact_email||'',offer:pack.offer,subject:pack.d.email_subject,body,proposal:prop,agreement:agr,at:new Date().toISOString()});
     const m=$('call-mail'); m.innerHTML='<input id="m-to" placeholder="Client email"><input id="m-sub"><textarea id="m-body" rows="14"></textarea><a id="m-agr" target="_blank">Open the agreement</a><button id="m-copy">📋 Copy email</button><a id="m-send">✉️ Open in my email app</a>';
     $('m-to').value=pack.d.contact_email||''; $('m-sub').value=pack.d.email_subject; $('m-body').value=body; $('m-agr').href=agr;
     $('m-copy').onclick=()=>navigator.clipboard.writeText($('m-body').value).then(()=>$('m-copy').textContent='Copied ✓');
