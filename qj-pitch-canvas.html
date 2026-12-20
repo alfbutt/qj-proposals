@@ -794,6 +794,7 @@
 body[data-deck="lead"] #world > #frame-phone-ld, body[data-deck="hybrid"] #world > #frame-network-hy { display:block !important; }
 body[data-deck="hybrid"] .hy-field { display:block !important; }
 body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar { display:none !important; }
+#pitch-tabs{position:fixed;top:64px;left:12px;z-index:1000;display:flex;gap:4px;background:#1a1a1a;padding:6px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.25);}
 .fs-rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-behavior:smooth;overscroll-behavior:contain;touch-action:pan-x;cursor:grab;}
 .fs-ad{flex:0 0 226px;position:relative;background:#000;border-radius:12px;overflow:hidden;cursor:pointer;}
 .fs-ad video{width:100%;height:400px;object-fit:cover;display:block;}
@@ -874,9 +875,6 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
 
   <!-- BOARD TABS -->
   <div id="tab-bar">
-    <button class="tab-btn" id="tab11-btn" onclick="switchBoard(11)" title="Ads + leads, client calls them">Lead Gen</button>
-    <button class="tab-btn active" id="tab1-btn" onclick="switchBoard(1)" title="Homeowner Vetting Team Marketing Agency Offer">Vetting Team Agency</button>
-    <button class="tab-btn" id="tab12-btn" onclick="switchBoard(12)" title="Quality Jobs Network hybrid offer">Hybrid Network</button>
     <button class="tab-btn" id="tab5-btn" onclick="switchBoard(5)">Full System W&D</button>
     <button class="tab-btn" id="tab2-btn" onclick="switchBoard(2)">DIY CRM</button>
     <button class="tab-btn" id="tab3-btn" onclick="switchBoard(3)">Proposals</button>
@@ -888,6 +886,12 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
     <button class="tab-btn" id="tab10-btn" onclick="switchBoard(10)">Quote Network</button>
     <button onclick="qjSetupToken()" title="One-time setup — save upload token to this browser" style="margin-left:auto;background:transparent;border:1px solid #2a2a3a;border-radius:8px;padding:6px 12px;color:#555;font-size:11px;cursor:pointer;white-space:nowrap;transition:all 0.2s;" onmouseover="this.style.color='#C9A225';this.style.borderColor='#C9A225'" onmouseout="this.style.color='#555';this.style.borderColor='#2a2a3a'" id="setup-token-btn">🔑 Setup</button>
   </div>
+</div>
+
+<div id="pitch-tabs">
+    <button class="tab-btn" id="tab11-btn" onclick="switchBoard(11)" title="Ads + leads, client calls them">1 · Lead Gen</button>
+    <button class="tab-btn active" id="tab1-btn" onclick="switchBoard(1)" title="Homeowner Vetting Team Marketing Agency Offer">2 · Vetting Team Agency</button>
+    <button class="tab-btn" id="tab12-btn" onclick="switchBoard(12)" title="Quality Jobs Network hybrid offer">3 · Hybrid Network</button>
 </div>
 
 <!-- BOARD 1 -->
@@ -2049,11 +2053,11 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
       <h2 id="ag-title" style="margin-bottom:12px;">📄 Full Marketing System Agreement</h2>
       <label class="ag-l hy-field" style="margin-bottom:12px;">Payment option<select id="ag-plan" style="display:block;width:100%;height:44px;margin-top:5px;font-size:15px;border:1.5px solid #ccc;border-radius:8px;"><option value="month">$3,000 per month + GST</option><option value="once">$8,000 + GST one-off (3 months)</option></select></label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <label class="ag-l"><span id="ag-price-l">1. Monthly payment (inc. GST)</span><input id="ag-price" value="$2,500"></label>
+        <label class="ag-l"><span id="ag-price-l">1. Monthly payment (+ GST)</span><input id="ag-price" value="$2,000"></label>
         <label class="ag-l">2. Name<input id="ag-name" placeholder="Client business name"></label>
         <label class="ag-l">3. Signature <a href="#" id="ag-clear">clear</a><canvas id="ag-sig" width="800" height="220"></canvas></label>
         <label class="ag-l">4. Programme length<input id="ag-length" value="90 days"></label>
-        <label class="ag-l" style="grid-column:1/-1;">5. Ad spend per day<input id="ag-spend" value="$55"></label>
+        <label class="ag-l" style="grid-column:1/-1;">5. Ad spend per day<input id="ag-spend" value="$50"></label>
         <label class="ag-l hy-field" style="grid-column:1/-1;">6. Monthly lead target (optional)<input id="ag-target" placeholder="e.g. 10 qualified leads"></label>
       </div>
       <div class="ag-guar" style="margin-top:12px;font-size:13px;line-height:2;">
@@ -9927,7 +9931,7 @@ function fsScroll(btn,d){ btn.closest('div').parentElement.querySelector('.fs-ra
 
   async function build(isPreview){
     const name=$('ag-name').value.trim(), deck=document.body.dataset.deck||'vet', D=window.QJ_DECKS[deck], once=deck==='hybrid'&&$('ag-plan').value==='once', amount=$('ag-price').value.replace(/[^\d.]/g,'')||(once?'8000':D.price);
-    const vals={'pa-client-name':name||'[Client name]','pa-contact-name':'','pa-duration':$('ag-length').value.trim()||'90 days','pa-payment-url':'','pa-adspend-min':'$'+(Number($('ag-spend').value.replace(/[^\d.]/g,''))||55)+'/day','agr-t-retainer':'','agr-t-abn':''};
+    const vals={'pa-client-name':name||'[Client name]','pa-contact-name':'','pa-duration':$('ag-length').value.trim()||'90 days','pa-payment-url':'','pa-adspend-min':'$'+(Number($('ag-spend').value.replace(/[^\d.]/g,''))||50)+'/day','agr-t-retainer':'','agr-t-abn':''};
     const old={}; for(const id in vals){const el=$(id); if(el){old[id]=el.value; el.value=vals[id]; if(el.value!==vals[id]) el.add&&el.add(new Option(vals[id],vals[id],true,true));}}
     const checks=[...document.querySelector('.pa-checkbox-grid').querySelectorAll('.pa-check')];
     const was=checks.map(k=>k.classList.contains('checked'));
@@ -9935,7 +9939,7 @@ function fsScroll(btn,d){ btn.closest('div').parentElement.querySelector('.fs-ra
     const tpl=window._qjTemplate; window._qjTemplate='renovator';
     const money='$'+Number(amount).toLocaleString('en-AU'), lead=deck==='lead';
     window._boardAgr={deck,once,target:$('ag-target').value.trim().replace(/</g,''),g100:!lead&&$('ag-g100').checked,g500:!lead&&$('ag-g500').checked,g10:!lead&&$('ag-g10').checked,
-      price:deck==='vet'?money+' per month (inc. GST)':lead?money+' per week + GST':once?money+' + GST (one-off)':money+' per month + GST',preview:isPreview};
+      price:lead?money+' per week + GST':once?money+' + GST (one-off)':money+' per month + GST',preview:isPreview};
     let p;
     try{ p=_buildAgreement('https://proposals.qualityjobs.com.au'); }
     finally{
@@ -9993,7 +9997,7 @@ function fsScroll(btn,d){ btn.closest('div').parentElement.querySelector('.fs-ra
 </script>
 <script>
 window.QJ_DECKS={
-  vet:{price:'2500',spend:'$55',length:'90 days',priceL:'1. Monthly payment (inc. GST)',title:'📄 Full Marketing System Agreement'},
+  vet:{price:'2000',spend:'$50',length:'90 days',priceL:'1. Monthly payment (+ GST)',title:'📄 Full Marketing System Agreement'},
   lead:{price:'300',spend:'$50',length:'90 days',priceL:'1. Weekly payment (+ GST)',title:'📄 Lead Generation Agreement'},
   hybrid:{price:'3000',spend:'$50',length:'3 months',priceL:'1. Payment (+ GST)',title:'📄 Hybrid Network Agreement'}
 };
