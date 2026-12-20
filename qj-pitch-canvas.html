@@ -1571,14 +1571,15 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
       </div>
       <div class="sale-quotes">
         <div class="frame-label">Step 04 — Your Appointments</div>
-        <h2>Your Guaranteed Quotes</h2>
+        <div style="aspect-ratio:908/714;overflow:hidden;border-radius:12px;margin:10px 0 14px;"><img src="https://proposals.qualityjobs.com.au/qj-img-sale.png" style="width:100%;height:auto;display:block;" alt="Renovator quoting homeowners on site"></div>
+        <h2>Your Job Quotes</h2>
         <p>Our team vets every homeowner, so you spend your time quoting real jobs.</p>
         <div style="background:linear-gradient(135deg,var(--charcoal),#2a2a2a);border-radius:12px;padding:30px 16px;color:white;text-align:center;margin-top:14px;">
           <div style="font-size:96px;line-height:1;font-weight:900;color:var(--gold);">10+</div>
           <div style="font-size:21px;font-weight:800;margin-top:10px;">Qualified job quotes</div>
           <div style="font-size:15px;color:#bbb;margin-top:4px;">every 30 days</div>
         </div>
-        <div style="background:var(--cream);border-radius:10px;padding:14px;margin-top:14px;text-align:center;font-size:14px;font-weight:700;">We guarantee your company a minimum of 10 qualified job quotes every 30 days.</div>
+        <div style="background:var(--cream);border-radius:10px;padding:14px;margin-top:14px;text-align:center;font-size:14px;font-weight:700;">You can reasonably expect 10+ qualified job quotes every 30 days.</div>
       </div>
     </div>
 
@@ -10029,14 +10030,14 @@ window.QJ_DECKS={
   ].map(t=>[t[0],{vet:t[0].innerHTML,lead:t[1],hybrid:t[2]}]);
   const LIST=frameIds.map((id,i)=>[id,document.querySelectorAll('#minimap .nav-dot')[i].title]);
   let cur='vet';
-  document.querySelectorAll('#minimap .nav-dot')[frameIds.indexOf('frame-sale')].title='Guaranteed Quotes';
+  document.querySelectorAll('#minimap .nav-dot')[frameIds.indexOf('frame-sale')].title='Job Quotes';
   window.setDeck=function(d){
     if(d===cur) return; cur=d; document.body.dataset.deck=d;
     T.forEach(([el,v])=>el.innerHTML=v[d]??v.vet);
     const list=LIST.slice(), v=list.findIndex(x=>x[0]==='frame-vetting');
     if(d==='lead') list[v]=['frame-phone-ld','Leads On Your Phone'];
     if(d==='hybrid') list.splice(list.findIndex(x=>x[0]==='frame-sale'),0,['frame-network-hy','Network Top-Up']);
-    list.forEach((x,i)=>{ if(x[0]==='frame-sale') list[i]=[x[0], d==='lead'?'Nail The Sale':'Guaranteed Quotes']; });
+    list.forEach((x,i)=>{ if(x[0]==='frame-sale') list[i]=[x[0], d==='lead'?'Nail The Sale':'Job Quotes']; });
     frameIds.splice(0,frameIds.length,...list.map(x=>x[0]));
     $('minimap').innerHTML=list.map((x,i)=>'<button class="nav-dot" onclick="navTo('+i+')" title="'+x[1]+'"></button>').join('');
     const D=QJ_DECKS[d];
