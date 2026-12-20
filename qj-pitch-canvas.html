@@ -811,12 +811,15 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
 #call-box button,#call-box select,#call-mail a{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #C9A225;background:#1a1a1a;color:#DAB876;font-weight:800;font-size:12px;cursor:pointer;text-align:center;text-decoration:none;}
 #call-go{background:#C9A225 !important;color:#000 !important;}
 #call-mail input,#call-mail textarea{width:100%;box-sizing:border-box;margin-top:6px;background:#0d0d16;border:1px solid #2a2a3a;border-radius:8px;padding:8px;color:#eee;font:12px/1.5 inherit;}
-#pl2{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:1001;background:#0d0d10;color:#eee;overflow:auto;padding:18px 16px 30px;font-size:13px;}
+#pl2{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:998;background:#0d0d10;color:#eee;overflow:auto;padding:18px 16px 30px;font-size:13px;}
 #pl2 .box{max-width:760px;margin:0 auto;}
 #pl2 details{background:#16161c;border:1px solid #2a2a33;border-radius:12px;margin-top:10px;padding:12px 14px;}
 #pl2 summary{cursor:pointer;font-weight:800;}
 #pl2 textarea{width:100%;box-sizing:border-box;margin:8px 0;background:#0d0d16;border:1px solid #2a2a3a;border-radius:8px;padding:10px;color:#eee;font:12px/1.6 inherit;}
 #pl2 a,#pl2 button{display:inline-block;margin:0 6px 6px 0;padding:8px 12px;border-radius:8px;border:1px solid #C9A225;background:#1a1a1a;color:#DAB876;font-weight:800;font-size:12px;text-decoration:none;cursor:pointer;}
+body.embed #toolbar,body.embed #navbar,body.embed #pl2,body.embed #soon,body.embed .ag-guar{display:none !important;}
+body.embed .board-wrap{top:0;}
+body.embed #world > #frame-agreement-fs,body.embed #world > #frame-pipeline,body.embed #world > #frame-clients,body.embed a[href*="docs.google.com"]{display:none !important;}
 .fs-rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-behavior:smooth;overscroll-behavior:contain;touch-action:pan-x;cursor:grab;}
 .fs-ad{flex:0 0 226px;position:relative;background:#000;border-radius:12px;overflow:hidden;cursor:pointer;}
 .fs-ad video{width:100%;height:400px;object-fit:cover;display:block;}
@@ -5373,7 +5376,7 @@ function initBoard4() {
   if (b4initialized) return;
   b4initialized = true;
 
-  const SKIP = ['frame-phone-ld', 'frame-network-hy', 'frame-app-fs', 'frame-tools-fs', 'frame-agreement-fs', 'frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
+  const SKIP = ['frame-agreement', 'frame-pipeline', 'frame-phone-ld', 'frame-network-hy', 'frame-app-fs', 'frame-tools-fs', 'frame-agreement-fs', 'frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
   const minimap = document.getElementById('minimap-b4');
   let dotIdx = 0;
 
@@ -5772,7 +5775,7 @@ const QJ_TEMPLATES = {
     socialTitle:    'What other renovation<br>companies are achieving',
     agreementTitle: 'Meta Advertising & Lead Generation Program — Renovator Accelerator',
     purposeLine:    (client, niche) => `${client} engages Quality Jobs to provide a full managed Advertising, Lead Generation, Qualification and CRM Eco-System using Meta advertising systems for ${niche.toLowerCase().includes('renov') ? niche : niche + ' renovation'} project acquisition.`,
-    heroSub:        (contact, niche, goal) => `Hi ${contact} — this is exactly how Quality Jobs is going to take your ${niche} business to ${goal}. Built just for you.`,
+    heroSub:        (contact) => `Hi ${String(contact || 'there').split(' ')[0]}, here is our plan to keep a steady flow of renovation jobs coming in. Built just for you.`,
     metaAdsDesc:    'Hyper-targeted campaigns engineered to reach homeowners with real renovation budgets.',
     defaultPain:    [
       'Inconsistent lead quality wasting your time on unqualified enquiries.',
@@ -5793,7 +5796,7 @@ const QJ_TEMPLATES = {
     socialTitle:    'What other businesses<br>are achieving',
     agreementTitle: 'Meta Advertising & Lead Generation Program — Window & Door Accelerator',
     purposeLine:    (client, niche) => `${client} engages Quality Jobs to provide a full managed Advertising, Lead Generation, Qualification and CRM Eco-System using Meta advertising systems to generate two streams of qualified leads — homeowners looking to replace or upgrade their windows and doors, and builders or construction companies actively sourcing a trusted window & door supplier.`,
-    heroSub:        (contact, niche, goal) => `Hi ${contact} — this is exactly how Quality Jobs is going to generate a consistent pipeline of qualified leads for your ${niche} business. Built just for you.`,
+    heroSub:        (contact) => `Hi ${String(contact || 'there').split(' ')[0]}, here is our plan to keep a steady flow of qualified window and door leads coming in. Built just for you.`,
     metaAdsDesc:    'Hyper-targeted campaigns reaching two audiences — homeowners upgrading their windows & doors, and builders actively sourcing a trusted supplier.',
     defaultPain:    [
       'No consistent flow of leads from either homeowners or builders.',
@@ -5814,7 +5817,7 @@ const QJ_TEMPLATES = {
     socialTitle:    'What other painting<br>businesses are achieving',
     agreementTitle: 'Meta Advertising & Lead Generation Program — Painter Pro',
     purposeLine:    (client, niche) => `${client} engages Quality Jobs to provide a full managed Advertising, Lead Generation, Qualification and CRM Eco-System using Meta advertising systems to generate a consistent pipeline of qualified homeowners and property managers actively seeking professional painting services.`,
-    heroSub:        (contact, niche, goal) => `Hi ${contact} — this is exactly how Quality Jobs is going to fill your painting schedule with high-quality jobs and take your business to ${goal}. Built just for you.`,
+    heroSub:        (contact) => `Hi ${String(contact || 'there').split(' ')[0]}, here is our plan to keep a steady flow of painting jobs coming in. Built just for you.`,
     metaAdsDesc:    'Hyper-targeted campaigns engineered to reach homeowners, landlords and property managers actively looking to book a professional painter.',
     defaultPain:    [
       'Inconsistent work — busy one month, quiet the next with no reliable lead flow.',
@@ -8285,6 +8288,15 @@ async function _buildProposal(tunnelBase, polished = {}) {
     if (services.includes('Finance Partnership')) b4Frames.push({ id:'b4-frame-finance',      label:'Finance Partnership' });
     b4Frames.push({ id:'b4-frame-testimonials',  label:'Client Results' });
   }
+  let boardUrl = _tpl.boardUrl;
+  if (window.QJ_PROP && _tpl.id === 'renovator') {
+    const k = window.QJ_PROP;
+    boardUrl = assetBase + '/qj-pitch-canvas.html?embed=' + k;
+    b4Frames = [['title','Overview'],['social','Social Media'],['ads-fs','Your Ads'],['landing-page','Landing Page'],['tools-fs','AI Design Tools'],
+      k === 'lead' ? ['phone-ld','Leads On Your Phone'] : ['vetting','Home-Owner Vetting Team'],['booking','Booking'],
+      k === 'hybrid' ? ['network-hy','Network Top-Up'] : null,['sale', k === 'lead' ? 'Nail The Sale' : 'Your Job Quotes'],
+      ['quoting','Quoting Software'],['app-fs','Quality Jobs App'],['testimonials','Client Results']].filter(Boolean).map(f => ({ id:'b4-frame-' + f[0], label:f[1] }));
+  }
 
   // Testimonials data
   const testimonials = [
@@ -8619,7 +8631,7 @@ async function _buildProposal(tunnelBase, polished = {}) {
         </div>
         <div class="miro-url">${_tpl.miroBarLabel}</div>
       </div>
-      <iframe class="miro-iframe" src="${_tpl.boardUrl}" scrolling="yes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" id="miro-embed"></iframe>
+      <iframe class="miro-iframe" src="${boardUrl}" scrolling="yes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" id="miro-embed"></iframe>
 
       <!-- MOBILE MIRO NAV — actual Board 4 iframe with step navigation -->
       <div class="miro-mobile-fallback" style="display:none;flex-direction:column;background:#0a0a14;">
@@ -8635,7 +8647,7 @@ async function _buildProposal(tunnelBase, polished = {}) {
           </div>
         </div>
         <!-- The actual Miro Board iframe -->
-        <iframe id="mb-iframe" src="${_tpl.boardUrl}"
+        <iframe id="mb-iframe" src="${boardUrl}"
           style="width:100%;height:480px;border:none;display:block;background:#111;pointer-events:none;"
           scrolling="no"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
@@ -9528,7 +9540,7 @@ document.getElementById('fit-btn').onclick = () => {
 
 // ── POSTMESSAGE: allow proposal's mobile nav to drive Board 4 or 5 ─────
 window.addEventListener('message', function(e) {
-  if (!e.data || !e.data.action) return;
+  if (window.QJ_EMBED || !e.data || !e.data.action) return;
   const frameId = e.data.frameId;
   if (!frameId) return;
   if (e.data.action === 'navToB4Frame') {
@@ -9626,6 +9638,7 @@ window.addEventListener('message', function(e) {
 window.addEventListener('load', () => {
   // Auto-switch board if URL param ?board=N (used by proposal Miro iframe)
   const urlBoard = parseInt(new URLSearchParams(window.location.search).get('board'));
+  if (urlBoard) document.body.classList.add('embed');
   if (urlBoard && [1,2,3,4,5,6,7].includes(urlBoard)) {
     setTimeout(() => switchBoard(urlBoard), 200);
   } else {
@@ -10126,6 +10139,7 @@ window.QJ_DECKS={
     else group='tools';
     if(tabNo!==3) prop=null;
     $('prop-offer').style.display=prop?'block':'none';
+    window.QJ_PROP=prop;
     render();
   };
 
@@ -10189,7 +10203,7 @@ window.QJ_DECKS={
   const el=(tag,text,parent)=>{const n=document.createElement(tag); if(text) n.textContent=text; parent.appendChild(n); return n;};
   const names={lead:'Lead Gen',vet:'Vetting Team Agency',hybrid:'Hybrid Network'};
   window.showCallPipeline=async function(){
-    const box=$('pl2').firstChild; $('pl2').style.display='block'; $('soon').style.display='none'; box.textContent='Loading your pipeline…';
+    const box=$('pl2').firstChild; $('pl2').style.display='block'; $('pl2').style.paddingTop=($('navbar').offsetHeight+20)+'px'; $('soon').style.display='none'; box.textContent='Loading your pipeline…';
     let items, note='';
     try{
       items=(await api({action:'pipeline'})).items;
@@ -10198,7 +10212,7 @@ window.QJ_DECKS={
     }catch(e){ items=local(); note='⚠️ '+e.message+' Showing what is saved on this computer.'; }
     let copies=[]; try{ copies=(await api({action:'signedList'})).signed; }catch(e){}
     box.textContent='';
-    el('div','🗂 Proposals made from your calls',box).style.cssText='font-size:20px;font-weight:900;';
+    el('div','🗂 Your proposals',box).style.cssText='font-size:20px;font-weight:900;';
     if(note) el('div',note,box).style.color='#e0a030';
     el('button','Close',box).onclick=()=>$('pl2').style.display='none';
     el('button','↻ Refresh',box).onclick=()=>showCallPipeline();
@@ -10209,7 +10223,7 @@ window.QJ_DECKS={
       info.textContent=!a.on?'When on, each finished sales call appears here as a draft.':a.last?'Last call received: '+a.last.title+', '+new Date(a.last.at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' ('+a.last.result+')':'Waiting for your next call. A draft appears a few minutes after you hang up.';
       sw.onclick=async()=>{ sw.disabled=true; sw.textContent='Working…'; try{ await api({action:a.on?'autoOff':'autoOn'}); }catch(e){ alert(e.message); } showCallPipeline(); };
     }).catch(()=>{});
-    if(!items.length) el('div','Nothing yet. Proposals you create from a sales call will appear here.',box).style.color='#888';
+    if(!items.length) el('div','Nothing yet. Proposals you create will appear here.',box).style.color='#888';
     const clients=new Map(); items.sort((a,b)=>b.at.localeCompare(a.at)).forEach(i=>{const k=i.client.trim().toLowerCase(); (clients.get(k)||clients.set(k,[]).get(k)).push(i);});
     clients.forEach(list=>{
       const d=el('details','',box); el('summary',list[0].client+'  ·  '+list.length+(list.length>1?' proposals':' proposal'),d);
@@ -10256,6 +10270,16 @@ window.QJ_DECKS={
     const bar=el('div','',o), f=el('iframe','',o); f.setAttribute('sandbox','allow-same-origin allow-modals'); f.style.cssText='flex:1;border:0;background:#fff;border-radius:8px;'; f.srcdoc=html;
     for(const [label,fn] of [['🖨 Save as PDF / print',()=>f.contentWindow.print()],['Close',()=>o.remove()]]){ const b=el('button',label,bar); b.style.cssText='margin-right:8px;padding:9px 14px;border-radius:8px;border:1px solid #C9A225;background:#1a1a1a;color:#DAB876;font-weight:800;cursor:pointer;'; b.onclick=fn; }
   }
+  const buildProposal=window._buildProposal;
+  window._buildProposal=async function(...a){
+    proposalDataUrl=null;
+    await buildProposal(...a);
+    if(window._fromCall || !/^https:/.test(proposalDataUrl||'')) return;
+    const client=$('pa-client-name').value.trim()||'Client', contact=$('pa-contact-name').value.trim(), agr=$('pa-agreement-url').value.trim();
+    await saveToPipeline({id:'p'+Date.now(),client,contact,email:'',offer:window.QJ_PROP||'other',subject:'Your Quality Jobs proposal',
+      body:'Hi '+(contact.split(' ')[0]||'there')+',\n\nHere is your proposal: '+proposalDataUrl+(agr?'\n\nYour agreement: '+agr:'')+'\n\nAlfie, Quality Jobs',
+      proposal:proposalDataUrl,agreement:agr,at:new Date().toISOString()});
+  };
   const run=async fn=>{ if(busy) return; busy=true; try{ await fn(); }catch(e){ say('⚠️ '+e.message); } busy=false; };
   function reset(){ pack=null; $('call-go').style.display='none'; $('call-mail').innerHTML=''; }
 
@@ -10299,7 +10323,7 @@ window.QJ_DECKS={
     $('pa-agreement-url').value=''; await _buildAgreement('https://proposals.qualityjobs.com.au');
     const agr=$('pa-agreement-url').value; if(!agr){ b.style.display='block'; throw new Error('The agreement did not upload. Try again.'); }
     say(report+'\n\nAgreement ready. Creating the proposal…');
-    let prop=''; try{ proposalDataUrl=null; await _buildProposal(null,{pain:pack.d.pain_points,insight:[]}); prop=/^https?:/.test(proposalDataUrl||'')?proposalDataUrl:''; }catch(e){ console.error(e); }
+    let prop=''; try{ window._fromCall=true; proposalDataUrl=null; await _buildProposal(null,{pain:pack.d.pain_points,insight:[]}); prop=/^https?:/.test(proposalDataUrl||'')?proposalDataUrl:''; }catch(e){ console.error(e); } window._fromCall=false;
     say(report+'\n\n✅ Done. Read both links before you send.'+(prop?'':'\n⚠️ The proposal did not upload, so the email only has the agreement.'));
     let body=pack.d.email_body.replace('{{AGREEMENT_LINK}}','Your agreement: '+agr).replace('{{PROPOSAL_LINK}}',prop?'Your proposal: '+prop:'');
     if(!body.includes(agr)) body+='\n\nYour agreement: '+agr;
@@ -10309,6 +10333,26 @@ window.QJ_DECKS={
     $('m-copy').onclick=()=>navigator.clipboard.writeText($('m-body').value).then(()=>$('m-copy').textContent='Copied ✓');
     $('m-send').onclick=()=>{$('m-send').href='mailto:'+encodeURIComponent($('m-to').value)+'?subject='+encodeURIComponent($('m-sub').value)+'&body='+encodeURIComponent($('m-body').value);};
   });
+})();
+</script>
+<script>
+(function(){
+  const key=new URLSearchParams(location.search).get('embed');
+  if(!['lead','vet','hybrid'].includes(key)) return;
+  window.QJ_EMBED=key; document.body.classList.add('embed');
+  window.addEventListener('message',e=>{
+    const id=String(e.data&&e.data.frameId||'').replace('b4-',''), i=frameIds.indexOf(id);
+    if(i>=0) navTo(i);
+  });
+  window.addEventListener('load',()=>setTimeout(()=>{
+    switchBoard({lead:11,vet:1,hybrid:12}[key]);
+    // no guarantee is claimed on a client's board unless the agreement carries it
+    if(key==='vet'){ const stats=document.getElementById('frame-title').querySelector('div[style*="border-top"]'); stats.children[2].innerHTML='<div style="font-size:52px;font-weight:800;color:var(--gold);">📞</div><div style="font-size:16px;color:#888;margin-top:6px;">Every lead vetted by our team</div>'; }
+    const skip=['frame-clients','frame-agreement-fs'];
+    frameIds.splice(0,frameIds.length,...frameIds.filter(x=>!skip.includes(x)));
+    document.getElementById('minimap').innerHTML=frameIds.map((x,i)=>'<button class="nav-dot" onclick="navTo('+i+')"></button>').join('');
+    navTo(frameIds.indexOf('frame-title'));
+  },900));
 })();
 </script>
 </body>
