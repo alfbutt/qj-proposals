@@ -800,6 +800,12 @@ body[data-deck="lead"] #world > #frame-phone-ld, body[data-deck="hybrid"] #world
 body[data-deck="hybrid"] .hy-field { display:block !important; }
 body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar { display:none !important; }
 #pitch-tabs{position:fixed;top:64px;left:12px;z-index:1000;display:flex;gap:4px;background:#1a1a1a;padding:6px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.25);}
+#navbar{position:fixed;top:62px;left:12px;max-width:calc(100% - 24px);z-index:1000;display:flex;flex-direction:column;align-items:flex-start;gap:5px;}
+.nv-row{display:flex;flex-wrap:wrap;gap:4px;background:#1a1a1a;padding:5px;border-radius:11px;box-shadow:0 4px 16px rgba(0,0,0,.25);}
+.nv-sep{width:1px;background:#444;margin:2px 5px;}
+#board3,#board6,#board8,#board9,#board10{top:140px;}
+#soon{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:999;background:#f0ede4;align-items:center;justify-content:center;text-align:center;font-size:15px;color:#666;padding:20px;}
+#prop-offer{display:none;margin:0 0 12px;padding:10px 12px;border:1px solid #C9A225;border-radius:10px;color:#eee;font-size:12px;line-height:1.6;}
 .fs-rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-behavior:smooth;overscroll-behavior:contain;touch-action:pan-x;cursor:grab;}
 .fs-ad{flex:0 0 226px;position:relative;background:#000;border-radius:12px;overflow:hidden;cursor:pointer;}
 .fs-ad video{width:100%;height:400px;object-fit:cover;display:block;}
@@ -879,25 +885,12 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
   </button>
 
   <!-- BOARD TABS -->
-  <div id="tab-bar">
-    <button class="tab-btn" id="tab5-btn" onclick="switchBoard(5)">Full System W&D</button>
-    <button class="tab-btn" id="tab2-btn" onclick="switchBoard(2)">DIY CRM</button>
-    <button class="tab-btn" id="tab3-btn" onclick="switchBoard(3)">Proposals</button>
-    <button class="tab-btn" id="tab4-btn" onclick="switchBoard(4)">Miro Board</button>
-    <button class="tab-btn" id="tab7-btn" onclick="switchBoard(7)">Painting</button>
-    <button class="tab-btn" id="tab6-btn" onclick="switchBoard(6)">Web Agent</button>
-    <button class="tab-btn" id="tab8-btn" onclick="switchBoard(8)">Ads</button>
-    <button class="tab-btn" id="tab9-btn" onclick="switchBoard(9)">Video</button>
-    <button class="tab-btn" id="tab10-btn" onclick="switchBoard(10)">Quote Network</button>
-    <button onclick="qjSetupToken()" title="One-time setup — save upload token to this browser" style="margin-left:auto;background:transparent;border:1px solid #2a2a3a;border-radius:8px;padding:6px 12px;color:#555;font-size:11px;cursor:pointer;white-space:nowrap;transition:all 0.2s;" onmouseover="this.style.color='#C9A225';this.style.borderColor='#C9A225'" onmouseout="this.style.color='#555';this.style.borderColor='#2a2a3a'" id="setup-token-btn">🔑 Setup</button>
-  </div>
+  
 </div>
 
-<div id="pitch-tabs">
-    <button class="tab-btn" id="tab11-btn" onclick="switchBoard(11)" title="Ads + leads, client calls them">1 · Lead Gen</button>
-    <button class="tab-btn active" id="tab1-btn" onclick="switchBoard(1)" title="Homeowner Vetting Team Marketing Agency Offer">2 · Vetting Team Agency</button>
-    <button class="tab-btn" id="tab12-btn" onclick="switchBoard(12)" title="Quality Jobs Network hybrid offer">3 · Hybrid Network</button>
-</div>
+
+<div id="navbar"></div>
+<div id="soon"></div>
 
 <!-- BOARD 1 -->
 <div id="board1" class="board-wrap">
@@ -5009,7 +5002,7 @@ function switchBoard(n) {
   document.getElementById('minimap-b5').style.display = n === 5 ? 'flex' : 'none';
   document.getElementById('minimap-b7').style.display = n === 7 ? 'flex' : 'none';
   [1,2,3,4,5,6,7,8,9,10].forEach(i => { const el = document.getElementById(`tab${i}-btn`); if(el) el.classList.toggle('active', i === n); });
-  [1,11,12].forEach(i => document.getElementById(`tab${i}-btn`).classList.toggle('active', i === tabNo));
+  if (window.navSync) navSync(tabNo);
   if (tabNo === 11 || tabNo === 12) setTimeout(() => navTo(2), 100);
   if (n === 1) document.getElementById('zoom-display').textContent = Math.round(scale*100)+'%';
   if (n === 2) setTimeout(()=>navToB2(0), 100);
@@ -10049,6 +10042,84 @@ window.QJ_DECKS={
   $('ag-plan').addEventListener('change',e=>{$('ag-price').value=e.target.value==='once'?'$8,000':'$3,000';$('ag-price').dispatchEvent(new Event('input'));});
   const q=new URLSearchParams(location.search).get('deck');
   if(q==='lead'||q==='hybrid') window.addEventListener('load',()=>setTimeout(()=>switchBoard(q==='lead'?11:12),600));
+})();
+</script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const OFFERS={
+    lead:{n:'Lead Gen',price:'$300 per week + GST',length:'90 days'},
+    vet:{n:'Vetting Team Agency',price:'$2,000 per month + GST',length:'90 days'},
+    hybrid:{n:'Hybrid Network',price:'$3,000 per month + GST',length:'3 months'}
+  };
+  const INDUSTRIES=[['reno','Renovation'],['roof','Roofing'],['doors','Windows & Doors'],['land','Landscaping'],['conc','Concrete'],['homes','Custom Homes']];
+  const DECK={lead:11,vet:1,hybrid:12}, TOOLS=[[4,'Miro Board'],[7,'Painting'],[6,'Web Agent'],[8,'Ads'],[9,'Video'],[10,'Quote Network']];
+  let group='reno', offer='vet', board=1, prop=null;
+
+  const btn=(label,on,act,title)=>{const b=document.createElement('button');b.className='tab-btn'+(on?' active':'');b.textContent=label;if(title)b.title=title;b.onclick=act;return b;};
+  function render(){
+    const nav=$('navbar'); nav.innerHTML='';
+    const top=document.createElement('div'), sub=document.createElement('div'); top.className=sub.className='nv-row';
+    INDUSTRIES.forEach(([id,n])=>top.appendChild(btn(n,group===id,()=>pickIndustry(id))));
+    top.insertAdjacentHTML('beforeend','<span class="nv-sep"></span>');
+    top.appendChild(btn('📄 Proposals',group==='prop',()=>openProposalTab(prop||'lead')));
+    top.appendChild(btn('Tools',group==='tools',()=>switchBoard(4)));
+    if(group==='prop') Object.keys(OFFERS).forEach(o=>sub.appendChild(btn(OFFERS[o].n+' Proposal',prop===o,()=>openProposalTab(o))));
+    else if(group==='tools'){ TOOLS.forEach(([i,n])=>sub.appendChild(btn(n,board===i,()=>switchBoard(i)))); sub.appendChild(btn('🔑 Setup',false,()=>qjSetupToken(),'Save upload token to this browser')); }
+    else Object.keys(OFFERS).filter(o=>!(o==='hybrid'&&(group==='conc'||group==='homes'))).forEach(o=>sub.appendChild(btn(OFFERS[o].n,offer===o,()=>group==='reno'?switchBoard(DECK[o]):(offer=o,soon(),render()))));
+    nav.append(top,sub);
+  }
+  function soon(){
+    const name=INDUSTRIES.find(x=>x[0]===group)[1], el=$('soon');
+    el.style.display=group==='reno'?'none':'flex';
+    el.innerHTML='<div><div style="font-size:26px;font-weight:900;color:#121212;margin-bottom:8px;">'+name+' · '+OFFERS[offer].n+'</div>This pitch board hasn\'t been built yet.'+(group==='homes'?'<br>Planned angle: email nurture sequences and a 3 to 6 month agreement.':'')+'</div>';
+  }
+  function pickIndustry(id){
+    if(id==='reno'){ switchBoard(DECK[offer]); return; }
+    group=id; if(offer==='hybrid'&&(id==='conc'||id==='homes')) offer='vet';
+    soon(); render();
+  }
+  window.navSync=function(tabNo){
+    board=tabNo; $('soon').style.display='none';
+    const deck=Object.keys(DECK).find(o=>DECK[o]===tabNo);
+    if(deck){ group='reno'; offer=deck; }
+    else if(tabNo===3 && prop){ group='prop'; }
+    else group='tools';
+    if(tabNo!==3) prop=null;
+    $('prop-offer').style.display=prop?'block':'none';
+    render();
+  };
+
+  // ── one proposal tab per offer, all using the Proposals tool ──
+  $('pa-body').insertAdjacentHTML('afterbegin','<div id="prop-offer"></div>');
+  const off=(id,fn)=>{const t=$(id); if(t && t.dataset.on!=='false') fn();};
+  function openProposalTab(o){
+    const changed=prop!==o; prop=o; group='prop';
+    if(changed){
+      const O=OFFERS[o];
+      setTemplate('renovator'); setPaTerm('90');
+      const vals={'pa-price':O.price,'pa-retainer-ongoing':'','pa-adspend-min':'$50/day','pa-adspend-covers':'$50/day','pa-duration':O.length,'pa-agreement-url':'','pa-payment-url':''};
+      for(const id in vals) $(id).value=vals[id];
+      document.querySelector('.pa-checkbox-grid').querySelectorAll('.pa-check').forEach(c=>{const t=c.textContent.trim(); c.classList.toggle('checked', t!=='Finance Partner' && !(o==='lead'&&t==='Vetting Team'));});
+      off('guarantee-toggle',toggleGuarantee); off('pipeline-guarantee-toggle',togglePipelineGuarantee); off('deposit-guarantee-toggle',toggleDepositGuarantee);
+      const c=$('calloff-toggle'); if(c && c.dataset.on!=='false') c.click();
+      $('pa-iframe').style.display='none'; $('pa-placeholder').style.display='';
+      $('prop-offer').innerHTML='<b style="color:#DAB876;">'+O.n+' proposal</b><br>Price, ad spend and agreement terms are set for this offer. Guarantees are off unless you switch them on.'
+        +(o==='lead'?'':'<label style="display:block;margin-top:4px;"><input type="checkbox" id="prop-g10"> Guarantee 10 job quotes a month</label>')
+        +(o==='hybrid'?'<div style="color:#999;">For the one-off option, set the price to $8,000 + GST (one-off).</div>':'');
+    }
+    switchBoard(3);
+  }
+  // agreements made from a proposal tab get that offer's terms
+  const build=window._buildAgreement;
+  window._buildAgreement=function(...a){
+    if(window._boardAgr || !prop) return build(...a);
+    const price=$('pa-price').value.trim()||OFFERS[prop].price, on=id=>$(id)&&$(id).dataset.on==='true';
+    window._boardAgr={deck:prop,once:/one-?off/i.test(price),target:'',price,preview:false,
+      g100:prop!=='lead'&&$('guarantee-toggle').dataset.on!=='false', g500:prop!=='lead'&&on('pipeline-guarantee-toggle'), g10:!!($('prop-g10')&&$('prop-g10').checked)};
+    return build(...a).finally(()=>{window._boardAgr=null;});
+  };
+  render();
 })();
 </script>
 </body>
