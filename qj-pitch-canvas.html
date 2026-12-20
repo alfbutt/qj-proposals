@@ -777,14 +777,19 @@
 </style>
 <style>
 #world > #frame-ads, #world > #frame-finance, #world > #frame-portal, #world > #frame-pricing-a2, #world > #frame-pricing,
-#world > #frame-pricing-b, #world > #frame-pricing-c, #world > #frame-guarantee { display:none !important; }
+#world > #frame-pricing-b, #world > #frame-pricing-c, #world > #frame-guarantee, #world > #frame-agreement, #world > #frame-pricing-fs { display:none !important; }
+.ag-l{font-size:11px;font-weight:800;color:#555;text-transform:uppercase;display:block;}
+.ag-l input,.ag-l canvas{display:block;width:100%;margin-top:5px;border:1.5px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff;}
+.ag-l input{height:44px;padding:0 12px;font-size:15px;}
+.ag-l canvas{height:110px;touch-action:none;cursor:crosshair;}
+#ag-go{width:100%;margin-top:12px;padding:13px;border:0;border-radius:8px;background:linear-gradient(135deg,#C9A225,#E8C04A);font-weight:800;cursor:pointer;}
 #world > #frame-landing-page { left:3320px !important; top:80px !important; }
 #world > #frame-vetting { left:4080px !important; top:80px !important; }
 #world > #frame-booking { left:4740px !important; top:80px !important; }
 #world > #frame-sale { left:5300px !important; top:80px !important; }
 #world > #frame-quoting { left:5840px !important; top:80px !important; }
 #world > #frame-agreement { left:7720px !important; top:80px !important; }
-#world > #frame-pipeline { left:7720px !important; top:1250px !important; }
+#world > #frame-pipeline { left:8200px !important; top:80px !important; }
 .fs-rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-behavior:smooth;overscroll-behavior:contain;touch-action:pan-x;cursor:grab;}
 .fs-ad{flex:0 0 226px;position:relative;background:#000;border-radius:12px;overflow:hidden;cursor:pointer;}
 .fs-ad video{width:100%;height:400px;object-fit:cover;display:block;}
@@ -1160,8 +1165,8 @@
           <div style="font-size:16px;color:#888;margin-top:6px;">Qualified leads/mo</div>
         </div>
         <div style="text-align:center;flex:1;">
-          <div style="font-size:52px;font-weight:800;color:var(--gold);">$25k+</div>
-          <div style="font-size:16px;color:#888;margin-top:6px;">Job budgets</div>
+          <div style="font-size:52px;font-weight:800;color:var(--gold);"><span style="font-size:30px;white-space:nowrap;">$25k · $50k · $100k · $500k+</span></div>
+          <div style="font-size:16px;color:#888;margin-top:6px;">Projects</div>
         </div>
         <div style="text-align:center;flex:1;">
           <div style="font-size:52px;font-weight:800;color:var(--gold);">$100k</div>
@@ -2125,6 +2130,21 @@
     <!-- ════════════════════════════════════════
          FRAME: SAMPLE AGREEMENT
     ════════════════════════════════════════ -->
+    <div class="frame" id="frame-agreement-fs" style="left:7180px;top:80px;width:900px;" data-w="900" data-h="1300">
+      <div class="frame-handle"><span></span><span></span><span></span></div>
+      <div class="frame-label">Agreement</div>
+      <h2 style="margin-bottom:12px;">📄 Full Marketing System Agreement</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <label class="ag-l">1. Monthly payment (inc. GST)<input id="ag-price" value="$2,500"></label>
+        <label class="ag-l">2. Name<input id="ag-name" placeholder="Client business name"></label>
+        <label class="ag-l">3. Signature <a href="#" id="ag-clear">clear</a><canvas id="ag-sig" width="800" height="220"></canvas></label>
+        <label class="ag-l">4. Programme length<input id="ag-length" value="90 days"></label>
+      </div>
+      <button id="ag-go">✍️ Create agreement &amp; signing link</button>
+      <div id="ag-status" style="font-size:12px;color:#777;min-height:18px;margin:6px 0;word-break:break-all;"></div>
+      <iframe id="ag-frame" style="width:100%;height:860px;border:2px solid #222;border-radius:10px;background:#fff;"></iframe>
+    </div>
+
     <div class="frame" id="frame-agreement" style="left:12900px;top:80px;width:900px;" data-w="900" data-h="1060">
       <div class="frame-handle"><span></span><span></span><span></span></div>
       <div class="frame-label" style="background:var(--gold);color:#000;">Agreement Builder</div>
@@ -2184,7 +2204,7 @@
           <div id="fa-url-bar" style="flex:1;background:#1a1a2e;border-radius:6px;padding:4px 10px;font-size:11px;color:#888;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">proposals.qualityjobs.com.au/…</div>
         </div>
         <iframe id="fa-iframe"
-          src="https://proposals.qualityjobs.com.au/qj-agreement-mood-renovations-metalmax-roofing-1784596315078.html"
+          src="about:blank"
           style="width:100%;height:720px;border:none;display:block;background:#fff;"
           scrolling="yes">
         </iframe>
@@ -2230,8 +2250,7 @@
   <button class="nav-dot" onclick="navTo(7)" title="Booking"></button>
   <button class="nav-dot" onclick="navTo(8)" title="Sale / Close"></button>
   <button class="nav-dot" onclick="navTo(9)" title="Quoting Software"></button>
-  <button class="nav-dot" onclick="navTo(10)" title="Investment"></button>
-  <button class="nav-dot" onclick="navTo(11)" title="Agreement"></button>
+  <button class="nav-dot" onclick="navTo(10)" title="Agreement"></button>
 </div>
 
 </div><!-- end board1 -->
@@ -4784,7 +4803,7 @@ function clearDrawing() {
 // ── NAVIGATION ────────────────────────────────────────
 const frameIds = [
   'frame-clients','frame-testimonials','frame-title','frame-social','frame-ads-fs','frame-landing-page',
-  'frame-vetting','frame-booking','frame-sale','frame-quoting','frame-pricing-fs','frame-agreement'
+  'frame-vetting','frame-booking','frame-sale','frame-quoting','frame-agreement-fs'
 ];
 
 function navTo(idx) {
@@ -5399,7 +5418,7 @@ function initBoard4() {
   if (b4initialized) return;
   b4initialized = true;
 
-  const SKIP = ['frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
+  const SKIP = ['frame-agreement-fs', 'frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
   const minimap = document.getElementById('minimap-b4');
   let dotIdx = 0;
 
@@ -7287,7 +7306,7 @@ async function _buildAgreement(tunnelBase) {
   const clientName  = document.getElementById('pa-client-name').value  || 'Client';
   const contactName = document.getElementById('pa-contact-name').value || '';
   const niche       = document.getElementById('pa-niche').value        || _tpl.nicheDefault;
-  const price       = document.getElementById('pa-price').value        || '$2,200 + GST';
+  const price       = window._boardAgr ? window._boardAgr.price : (document.getElementById('pa-price').value || '$2,200 + GST');
   const adspendMin    = (document.getElementById('pa-adspend-min')?.value    || '$55/day').trim();
   const adspendCovers = (document.getElementById('pa-adspend-covers')?.value || '$80/day').trim();
   const adspend = adspendCovers;
@@ -7352,9 +7371,9 @@ async function _buildAgreement(tunnelBase) {
 
   // ── TAX INVOICE HTML (saved alongside agreement when client signs) ──────────
   const invoiceNum = 'QJ-' + Date.now().toString().slice(-6);
-  const priceExGST = priceNum.toLocaleString();
-  const gstAmt     = Math.round(priceNum * 0.1).toLocaleString();
-  const priceTot   = Math.round(priceNum * 1.1).toLocaleString();
+  const priceExGST = (/inc\.? GST/i.test(price) ? Math.round(priceNum / 1.1) : priceNum).toLocaleString();
+  const gstAmt     = (/inc\.? GST/i.test(price) ? priceNum - Math.round(priceNum / 1.1) : Math.round(priceNum * 0.1)).toLocaleString();
+  const priceTot   = (/inc\.? GST/i.test(price) ? priceNum : Math.round(priceNum * 1.1)).toLocaleString();
   const dueDate    = new Date(Date.now() + 7*24*60*60*1000).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});
 
   const invoiceHtml = `<!DOCTYPE html>
@@ -7618,7 +7637,7 @@ async function _buildAgreement(tunnelBase) {
   <div class="price-box">
     <div class="sub">${isMtM ? 'Month-by-Month Programme' : `Initial ${duration} Programme (Minimum)`}</div>
     <div class="amount">${price}</div>
-    <div class="sub">Covers up to ${adspendCovers} in Ad Spend · Paid Advertising Management + Lead Generation</div>
+    <div class="sub">${window._boardAgr ? '' : `Covers up to ${adspendCovers} in Ad Spend · `}Paid Advertising Management + Lead Generation</div>
     <div class="note">Continuation (Month 4 onwards): ongoing management at the same monthly rate, billed in advance.</div>
   </div>
 
@@ -8077,6 +8096,7 @@ if (document.readyState === 'loading') {
 
   let sectionNo = 0;
   html = html.replace(/<h2>\d+\. /g, () => `<h2>${++sectionNo}. `);
+  if (window._boardAgr && window._boardAgr.preview) return html;
 
   // Upload to Netlify → permanent URL
 
@@ -9914,6 +9934,65 @@ function fsScroll(btn,d){ btn.closest('div').parentElement.querySelector('.fs-ra
     rail.querySelectorAll('.fs-ad').forEach(c=>{c.querySelector('video').pause();c.classList.remove('on');});
     if(play){v.play();card.classList.add('on');}
   });
+})();
+</script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), frame=$('frame-agreement-fs'); if(!frame) return;
+  const c=$('ag-sig'), x=c.getContext('2d'); let down=false, signed=false, timer;
+  ['mousedown','touchstart','pointerdown','wheel','keydown'].forEach(t=>frame.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+  const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];};
+  c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pos(e));});
+  c.addEventListener('pointermove',e=>{if(!down)return;x.lineWidth=4;x.lineCap='round';x.lineTo(...pos(e));x.stroke();signed=true;});
+  c.addEventListener('pointerup',()=>{down=false;preview();});
+  c.parentElement.addEventListener('click',e=>e.preventDefault());
+  $('ag-clear').onclick=e=>{e.preventDefault();e.stopPropagation();x.clearRect(0,0,c.width,c.height);signed=false;preview();};
+
+  async function build(isPreview){
+    const name=$('ag-name').value.trim(), amount=$('ag-price').value.replace(/[^\d.]/g,'')||'2500';
+    const vals={'pa-client-name':name||'[Client name]','pa-contact-name':'','pa-duration':$('ag-length').value.trim()||'90 days','pa-payment-url':'','pa-adspend-min':'$55/day','agr-t-retainer':'','agr-t-abn':''};
+    const old={}; for(const id in vals){const el=$(id); if(el){old[id]=el.value; el.value=vals[id]; if(el.value!==vals[id]) el.add&&el.add(new Option(vals[id],vals[id],true,true));}}
+    const checks=[...document.querySelector('.pa-checkbox-grid').querySelectorAll('.pa-check')];
+    const was=checks.map(k=>k.classList.contains('checked'));
+    checks.forEach(k=>k.classList.toggle('checked',k.textContent.trim()!=='Finance Partner'));
+    const tpl=window._qjTemplate; window._qjTemplate='renovator';
+    window._boardAgr={price:'$'+Number(amount).toLocaleString('en-AU')+' per month (inc. GST)',preview:isPreview};
+    let p;
+    try{ p=_buildAgreement('https://proposals.qualityjobs.com.au'); }
+    finally{
+      // _buildAgreement reads every field before its first await, so restore straight away
+      for(const id in old) $(id).value=old[id];
+      checks.forEach((k,i)=>k.classList.toggle('checked',was[i]));
+      window._qjTemplate=tpl; if(isPreview) window._boardAgr=null;
+    }
+    try{ return await p; } finally{ window._boardAgr=null; }
+  }
+  function withSignature(html,isPreview){
+    html=html.replace(/<script>\s*\(function\(\)\{\s*try \{\s*var sent[\s\S]*?<\/script>/, isPreview?'':'$&');
+    const sig=signed?c.toDataURL():'';
+    const add='<scr'+'ipt>setTimeout(function(){var n='+JSON.stringify($('ag-name').value.trim()).replace(/</g,'\\u003c')+',d='+JSON.stringify(sig)+';'
+      +'var f=document.getElementById("sig-client-name");if(f&&n){f.value=n;}'
+      +'if(d){sigSwitchTab("draw");var i=new Image();i.onload=function(){var k=document.getElementById("sig-canvas");k.getContext("2d").drawImage(i,0,0,k.width,k.height);_sigDrawn=true;checkReady();};i.src=d;}checkReady();},700);</scr'+'ipt>'
+      +(isPreview?'<style>#sig-submit-btn{display:none!important}</style>':'');
+    const k=html.lastIndexOf('</body>'); return html.slice(0,k)+add+html.slice(k);
+  }
+  async function preview(){
+    try{ $('ag-frame').srcdoc=withSignature(await build(true),true); }catch(e){ $('ag-status').textContent='Preview error: '+e.message; }
+  }
+  ['ag-price','ag-name','ag-length'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(preview,500);}));
+  $('ag-go').onclick=async()=>{
+    if(!$('ag-name').value.trim()){alert('Enter the client name first.');return;}
+    const b=$('ag-go'); b.disabled=true; $('ag-status').textContent='Creating…';
+    try{
+      $('pa-agreement-url').value='';
+      const html=await build(false), url=$('pa-agreement-url').value;
+      $('ag-frame').srcdoc=withSignature(html,false);
+      if(url){ $('ag-status').innerHTML='Signing link (live in a few minutes): <a target="_blank" href="'+url+'">'+url+'</a>'; navigator.clipboard.writeText(url).catch(()=>{}); }
+      else $('ag-status').textContent='The link did not upload. You can still sign below, or try again.';
+    }catch(e){ $('ag-status').textContent='Error: '+e.message; }
+    b.disabled=false;
+  };
+  window.addEventListener('load',()=>setTimeout(preview,900));
 })();
 </script>
 </body>
