@@ -790,6 +790,10 @@
 #world > #frame-quoting { left:5840px !important; top:80px !important; }
 #world > #frame-agreement { left:7720px !important; top:80px !important; }
 #world > #frame-pipeline { left:8200px !important; top:80px !important; }
+#world > #frame-phone-ld, #world > #frame-network-hy, .hy-field { display:none !important; }
+body[data-deck="lead"] #world > #frame-phone-ld, body[data-deck="hybrid"] #world > #frame-network-hy { display:block !important; }
+body[data-deck="hybrid"] .hy-field { display:block !important; }
+body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar { display:none !important; }
 .fs-rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-behavior:smooth;overscroll-behavior:contain;touch-action:pan-x;cursor:grab;}
 .fs-ad{flex:0 0 226px;position:relative;background:#000;border-radius:12px;overflow:hidden;cursor:pointer;}
 .fs-ad video{width:100%;height:400px;object-fit:cover;display:block;}
@@ -870,7 +874,9 @@
 
   <!-- BOARD TABS -->
   <div id="tab-bar">
-    <button class="tab-btn active" id="tab1-btn" onclick="switchBoard(1)">Full System</button>
+    <button class="tab-btn" id="tab11-btn" onclick="switchBoard(11)" title="Ads + leads, client calls them">Lead Gen</button>
+    <button class="tab-btn active" id="tab1-btn" onclick="switchBoard(1)" title="Homeowner Vetting Team Marketing Agency Offer">Vetting Team Agency</button>
+    <button class="tab-btn" id="tab12-btn" onclick="switchBoard(12)" title="Quality Jobs Network hybrid offer">Hybrid Network</button>
     <button class="tab-btn" id="tab5-btn" onclick="switchBoard(5)">Full System W&D</button>
     <button class="tab-btn" id="tab2-btn" onclick="switchBoard(2)">DIY CRM</button>
     <button class="tab-btn" id="tab3-btn" onclick="switchBoard(3)">Proposals</button>
@@ -1454,6 +1460,36 @@
       </div>
     </div>
 
+    <div class="frame" id="frame-phone-ld" style="left:4080px;top:80px;width:580px;" data-w="580" data-h="760">
+      <div class="frame-handle"><span></span><span></span><span></span></div>
+      <div class="frame-label">Step 03</div>
+      <h2>Your Leads, On Your Phone</h2>
+      <p>Every new lead lands in the app on your phone. You call them, chat with them, qualify them and book them in.</p>
+      <div style="background:#111;border-radius:34px;padding:16px;width:300px;margin:16px auto 6px;color:#fff;">
+        <div style="background:#1f2a1f;border:1px solid #2f5c33;border-radius:14px;padding:12px;font-size:12px;">🔔 <b>New lead</b> · just now<br><span style="color:#aaa;">Sarah M · Bathroom renovation · Reservoir</span></div>
+        <div style="display:flex;gap:6px;margin:10px 0;"><div style="flex:1;text-align:center;background:#4caf50;color:#fff;border-radius:8px;padding:9px 4px;font-size:12px;font-weight:800;">📞 Call</div><div style="flex:1;text-align:center;background:#2563eb;color:#fff;border-radius:8px;padding:9px 4px;font-size:12px;font-weight:800;">💬 Text</div><div style="flex:1;text-align:center;background:#DAB876;color:#000;border-radius:8px;padding:9px 4px;font-size:12px;font-weight:800;">📅 Book</div></div>
+        <div style="background:#222;border-radius:12px 12px 12px 2px;padding:9px 11px;font-size:12px;margin-right:40px;">Hi, I'd like a quote to redo our bathroom.</div>
+        <div style="background:#2563eb;border-radius:12px 12px 2px 12px;padding:9px 11px;font-size:12px;margin:8px 0 8px 40px;">Thanks Sarah, can I call you at 4pm?</div>
+        <div style="background:#222;border-radius:12px 12px 12px 2px;padding:9px 11px;font-size:12px;margin-right:40px;">Yes, 4pm works 👍</div>
+        <div style="font-size:10px;color:#666;text-align:right;margin-top:8px;">Example conversation</div>
+      </div>
+<div style="display:flex;gap:12px;background:#f7f5ef;border-radius:10px;padding:12px;margin-top:10px;"><div style="font-size:24px;">⚡</div><div><div style="font-weight:800;font-size:13px;">Speed to lead</div><div style="font-size:11px;color:#666;margin-top:2px;">Call while the enquiry is fresh.</div></div></div><div style="display:flex;gap:12px;background:#f7f5ef;border-radius:10px;padding:12px;margin-top:10px;"><div style="font-size:24px;">🗂️</div><div><div style="font-weight:800;font-size:13px;">Built-in CRM</div><div style="font-size:11px;color:#666;margin-top:2px;">Calls, messages and lead stages in one place.</div></div></div><div style="display:flex;gap:12px;background:#f7f5ef;border-radius:10px;padding:12px;margin-top:10px;"><div style="font-size:24px;">🧰</div><div><div style="font-weight:800;font-size:13px;">Quoting software included free</div><div style="font-size:11px;color:#666;margin-top:2px;">Quote the job and track it from the same system.</div></div></div>
+    </div>
+
+    <div class="frame" id="frame-network-hy" style="left:4080px;top:1100px;width:580px;background:transparent;border:0;box-shadow:none;padding:0;" data-w="580" data-h="720">
+      <svg width="580" height="80" style="display:block;"><path d="M290 0 V62 M266 42 L290 68 L314 42" fill="none" stroke="#C9A225" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="background:#111;border-radius:22px;padding:24px;color:#fff;">
+        <div style="font-size:11px;font-weight:800;color:#DAB876;letter-spacing:2px;">QUALITY JOBS NETWORK</div>
+        <div style="font-size:26px;font-weight:900;margin:6px 0;">We top up your leads with ours</div>
+        <div style="font-size:13px;color:#bbb;line-height:1.6;">We invest <b style="color:#DAB876;">over $100,000 every month</b> into homeowner advertising to acquire renovation leads. If your campaign falls behind, we add leads from our network so you stay on track to your targets.</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:18px;text-align:center;font-size:12px;font-weight:800;">
+          <div style="flex:1;background:#1b1b1b;border-radius:12px;padding:14px 6px;">📣<br>Your campaign leads</div><div style="color:#DAB876;font-size:22px;">+</div>
+          <div style="flex:1;background:#1b1b1b;border-radius:12px;padding:14px 6px;">🌐<br>QJ Network leads</div><div style="color:#DAB876;font-size:22px;">=</div>
+          <div style="flex:1;background:#DAB876;color:#000;border-radius:12px;padding:14px 6px;">📈<br>A topped-up pipeline</div></div>
+        <div style="color:#222;"><div style="display:flex;gap:12px;background:#f7f5ef;border-radius:10px;padding:12px;margin-top:10px;"><div style="font-size:24px;">🎧</div><div><div style="font-weight:800;font-size:13px;">Your own receptionist</div><div style="font-size:11px;color:#666;margin-top:2px;">Answers and calls on behalf of your company.</div></div></div><div style="display:flex;gap:12px;background:#f7f5ef;border-radius:10px;padding:12px;margin-top:10px;"><div style="font-size:24px;">📞</div><div><div style="font-weight:800;font-size:13px;">Home-Owner Vetting Team</div><div style="font-size:11px;color:#666;margin-top:2px;">Calls, qualifies and books every lead.</div></div></div></div>
+      </div>
+    </div>
+
     <!-- ════════════════════════════════════════
          FRAME 4: BOOKING SYSTEM
     ════════════════════════════════════════ -->
@@ -2010,15 +2046,17 @@
     <div class="frame" id="frame-agreement-fs" style="left:7180px;top:80px;width:900px;" data-w="900" data-h="1300">
       <div class="frame-handle"><span></span><span></span><span></span></div>
       <div class="frame-label">Agreement</div>
-      <h2 style="margin-bottom:12px;">📄 Full Marketing System Agreement</h2>
+      <h2 id="ag-title" style="margin-bottom:12px;">📄 Full Marketing System Agreement</h2>
+      <label class="ag-l hy-field" style="margin-bottom:12px;">Payment option<select id="ag-plan" style="display:block;width:100%;height:44px;margin-top:5px;font-size:15px;border:1.5px solid #ccc;border-radius:8px;"><option value="month">$3,000 per month + GST</option><option value="once">$8,000 + GST one-off (3 months)</option></select></label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <label class="ag-l">1. Monthly payment (inc. GST)<input id="ag-price" value="$2,500"></label>
+        <label class="ag-l"><span id="ag-price-l">1. Monthly payment (inc. GST)</span><input id="ag-price" value="$2,500"></label>
         <label class="ag-l">2. Name<input id="ag-name" placeholder="Client business name"></label>
         <label class="ag-l">3. Signature <a href="#" id="ag-clear">clear</a><canvas id="ag-sig" width="800" height="220"></canvas></label>
         <label class="ag-l">4. Programme length<input id="ag-length" value="90 days"></label>
         <label class="ag-l" style="grid-column:1/-1;">5. Ad spend per day<input id="ag-spend" value="$55"></label>
+        <label class="ag-l hy-field" style="grid-column:1/-1;">6. Monthly lead target (optional)<input id="ag-target" placeholder="e.g. 10 qualified leads"></label>
       </div>
-      <div style="margin-top:12px;font-size:13px;line-height:2;">
+      <div class="ag-guar" style="margin-top:12px;font-size:13px;line-height:2;">
         <div style="font-size:11px;font-weight:800;color:#555;text-transform:uppercase;">Guarantees (none unless ticked)</div>
         <label style="display:block;"><input type="checkbox" id="ag-g100"> $100,000 in confirmed work over 90 days</label>
         <label style="display:block;"><input type="checkbox" id="ag-g500"> $500,000 in pipeline opportunity over 90 days</label>
@@ -4929,6 +4967,11 @@ function fitAllB2() {
 // ── BOARD SWITCHING ───────────────────────────────────
 let activeBoard = 1;
 function switchBoard(n) {
+  // Boards 1, 11 and 12 are the same canvas in three offer modes; other boards clone the agency version
+  const deck = n === 11 ? 'lead' : n === 12 ? 'hybrid' : 'vet';
+  if (window.setDeck) setDeck(deck);
+  const tabNo = n;
+  if (n === 11 || n === 12) n = 1;
   activeBoard = n;
   document.getElementById('board1').classList.toggle('hidden', n !== 1);
   document.getElementById('board2').classList.toggle('hidden', n !== 2);
@@ -4946,6 +4989,8 @@ function switchBoard(n) {
   document.getElementById('minimap-b5').style.display = n === 5 ? 'flex' : 'none';
   document.getElementById('minimap-b7').style.display = n === 7 ? 'flex' : 'none';
   [1,2,3,4,5,6,7,8,9,10].forEach(i => { const el = document.getElementById(`tab${i}-btn`); if(el) el.classList.toggle('active', i === n); });
+  [1,11,12].forEach(i => document.getElementById(`tab${i}-btn`).classList.toggle('active', i === tabNo));
+  if (tabNo === 11 || tabNo === 12) setTimeout(() => navTo(2), 100);
   if (n === 1) document.getElementById('zoom-display').textContent = Math.round(scale*100)+'%';
   if (n === 2) setTimeout(()=>navToB2(0), 100);
   if (n === 4) { initBoard4(); setTimeout(()=>fitAllB4(), 200); }
@@ -5304,7 +5349,7 @@ function initBoard4() {
   if (b4initialized) return;
   b4initialized = true;
 
-  const SKIP = ['frame-app-fs', 'frame-tools-fs', 'frame-agreement-fs', 'frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
+  const SKIP = ['frame-phone-ld', 'frame-network-hy', 'frame-app-fs', 'frame-tools-fs', 'frame-agreement-fs', 'frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
   const minimap = document.getElementById('minimap-b4');
   let dotIdx = 0;
 
@@ -7183,6 +7228,36 @@ function toggleGuarantee() {
   }
 }
 
+function _deckTerms(html, b, client, price, duration) {
+  const swap = (a, c) => { if (a instanceof RegExp ? !a.test(html) : !html.includes(a)) throw new Error('Agreement layout changed: ' + String(a).slice(0, 40)); html = html.replace(a, () => c); };
+  const li = t => `<li><strong>${t[0]}</strong><span> — ${t[1]}</span></li>\n    `;
+  const add = b.deck === 'lead'
+    ? [['Landing Page', 'built and managed for your campaign'], ['Lead App', 'new leads sent to your phone so you can call, message, qualify and book them yourself']]
+    : [['Landing Page', 'built and managed for your campaign'], ['Dedicated Receptionist', 'answering and calling on behalf of ' + client], ['Quality Jobs Network Lead Top-Up', 'additional leads when your campaign needs them']];
+  swap('<ol>\n    ', '<ol>\n    ' + add.map(li).join(''));
+  const note = /<div class="note">Continuation \(Month 4 onwards\)[^<]*<\/div>/;
+  if (b.deck === 'lead') {
+    swap('including text messages)', 'including calls and text messages made through the app)');
+    swap(note, '<div class="note">Continuation: the same weekly rate, billed in advance.</div>');
+    swap('Billing periods are 30 days, starting on the date the ads go live.', 'Billing periods are 7 days, starting on the date the ads go live.');
+  } else {
+    if (b.once) {
+      swap(note, `<div class="note">One-off management fee covering the ${duration} programme. Ad spend is paid separately.</div>`);
+      swap('Management fees are payable in advance.', 'The management fee is a one-off payment, payable in advance.');
+      swap('Payment is due before each billing period starts.', 'It covers the whole programme. There are no further management fees during the programme.');
+      swap('The first fee is payable on signing. Billing periods are 30 days, starting on the date the ads go live.', 'The fee is payable on signing.');
+      swap(/This Agreement starts when both parties have signed it\.[^<]*/, `This Agreement starts when both parties have signed it. It runs for ${duration} from the date the ads go live and then ends, unless both parties agree in writing to continue.`);
+    }
+    const top = `<h2>0. Quality Jobs Network Lead Top-Up</h2>
+  <p>Quality Jobs runs its own homeowner advertising to acquire renovation enquiries. If ${client}'s campaign falls behind ${b.target ? 'the monthly target of <strong>' + b.target + '</strong>' : 'the targets agreed in writing at onboarding'}, Quality Jobs will add leads from the Quality Jobs Network to the campaign at no extra cost.</p>
+  <p>Top-up leads depend on the enquiries available for ${client}'s services and service area. A top-up is not a promise of sales or revenue.</p>
+  <hr>
+  `;
+    swap('<!-- 8. REPORTING -->', top + '<!-- 8. REPORTING -->');
+  }
+  return html;
+}
+
 async function _buildAgreement(tunnelBase) {
   const btn    = document.getElementById('pa-agr-btn');
   const status = document.getElementById('pa-agr-status');
@@ -7994,6 +8069,7 @@ if (document.readyState === 'loading') {
   }
 
   if (window._boardAgr) html = html.replace(' and any call-off period in this Agreement', '');
+  if (window._boardAgr && window._boardAgr.deck !== 'vet') html = _deckTerms(html, window._boardAgr, clientName, price, duration);
 
   let sectionNo = 0;
   html = html.replace(/<h2>\d+\. /g, () => `<h2>${++sectionNo}. `);
@@ -9850,14 +9926,16 @@ function fsScroll(btn,d){ btn.closest('div').parentElement.querySelector('.fs-ra
   $('ag-clear').onclick=e=>{e.preventDefault();e.stopPropagation();x.clearRect(0,0,c.width,c.height);signed=false;preview();};
 
   async function build(isPreview){
-    const name=$('ag-name').value.trim(), amount=$('ag-price').value.replace(/[^\d.]/g,'')||'2500';
+    const name=$('ag-name').value.trim(), deck=document.body.dataset.deck||'vet', D=window.QJ_DECKS[deck], once=deck==='hybrid'&&$('ag-plan').value==='once', amount=$('ag-price').value.replace(/[^\d.]/g,'')||(once?'8000':D.price);
     const vals={'pa-client-name':name||'[Client name]','pa-contact-name':'','pa-duration':$('ag-length').value.trim()||'90 days','pa-payment-url':'','pa-adspend-min':'$'+(Number($('ag-spend').value.replace(/[^\d.]/g,''))||55)+'/day','agr-t-retainer':'','agr-t-abn':''};
     const old={}; for(const id in vals){const el=$(id); if(el){old[id]=el.value; el.value=vals[id]; if(el.value!==vals[id]) el.add&&el.add(new Option(vals[id],vals[id],true,true));}}
     const checks=[...document.querySelector('.pa-checkbox-grid').querySelectorAll('.pa-check')];
     const was=checks.map(k=>k.classList.contains('checked'));
-    checks.forEach(k=>k.classList.toggle('checked',k.textContent.trim()!=='Finance Partner'));
+    checks.forEach(k=>k.classList.toggle('checked',k.textContent.trim()!=='Finance Partner' && !(deck==='lead'&&k.textContent.trim()==='Vetting Team')));
     const tpl=window._qjTemplate; window._qjTemplate='renovator';
-    window._boardAgr={g100:$('ag-g100').checked,g500:$('ag-g500').checked,g10:$('ag-g10').checked,price:'$'+Number(amount).toLocaleString('en-AU')+' per month (inc. GST)',preview:isPreview};
+    const money='$'+Number(amount).toLocaleString('en-AU'), lead=deck==='lead';
+    window._boardAgr={deck,once,target:$('ag-target').value.trim().replace(/</g,''),g100:!lead&&$('ag-g100').checked,g500:!lead&&$('ag-g500').checked,g10:!lead&&$('ag-g10').checked,
+      price:deck==='vet'?money+' per month (inc. GST)':lead?money+' per week + GST':once?money+' + GST (one-off)':money+' per month + GST',preview:isPreview};
     let p;
     try{ p=_buildAgreement('https://proposals.qualityjobs.com.au'); }
     finally{
@@ -9881,7 +9959,7 @@ function fsScroll(btn,d){ btn.closest('div').parentElement.querySelector('.fs-ra
     try{ $('ag-frame').srcdoc=withSignature(await build(true),true); }catch(e){ $('ag-status').textContent='Preview error: '+e.message; }
   }
   ['ag-g100','ag-g500','ag-g10'].forEach(id=>$(id).addEventListener('change',preview));
-  ['ag-spend','ag-price','ag-name','ag-length'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(preview,500);}));
+  ['ag-spend','ag-price','ag-name','ag-length','ag-target'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(preview,500);}));
   $('ag-go').onclick=async()=>{
     if(!$('ag-name').value.trim()){alert('Enter the client name first.');return;}
     const b=$('ag-go'); b.disabled=true; $('ag-status').textContent='Creating…';
@@ -9911,6 +9989,44 @@ function fsScroll(btn,d){ btn.closest('div').parentElement.querySelector('.fs-ra
   const f=document.getElementById('frame-app-fs'); if(!f) return;
   const tabs=[...f.querySelectorAll('.app-tab')], panes=[...f.querySelectorAll('.app-pane')];
   tabs.forEach((b,i)=>{b.addEventListener('mousedown',e=>e.stopPropagation());b.addEventListener('click',()=>{tabs.forEach((x,j)=>x.classList.toggle('on',i===j));panes.forEach((p,j)=>p.style.display=i===j?'block':'none');});});
+})();
+</script>
+<script>
+window.QJ_DECKS={
+  vet:{price:'2500',spend:'$55',length:'90 days',priceL:'1. Monthly payment (inc. GST)',title:'📄 Full Marketing System Agreement'},
+  lead:{price:'300',spend:'$50',length:'90 days',priceL:'1. Weekly payment (+ GST)',title:'📄 Lead Generation Agreement'},
+  hybrid:{price:'3000',spend:'$50',length:'3 months',priceL:'1. Payment (+ GST)',title:'📄 Hybrid Network Agreement'}
+};
+(function(){
+  const $=id=>document.getElementById(id), stats=$('frame-title').querySelector('p').parentElement;
+  const boxes=[...stats.querySelector('div[style*="border-top"]').children];
+  // every piece of text that differs between decks: [element, lead, hybrid]
+  const T=[
+    [$('frame-title').querySelector('p'),'Done-for-you ads and leads for Australian renovation companies. We generate the enquiries, you call them and book them in.','A done-for-you marketing and vetting system, topped up with leads from the Quality Jobs Network.'],
+    [boxes[0],'<div style="font-size:52px;font-weight:800;color:var(--gold);">📱</div><div style="font-size:16px;color:#888;margin-top:6px;">Leads straight to your phone</div>',null],
+    [boxes[2],'<div style="font-size:52px;font-weight:800;color:var(--gold);">$300</div><div style="font-size:16px;color:#888;margin-top:6px;">Per week + GST</div>','<div style="font-size:52px;font-weight:800;color:var(--gold);">$100k+</div><div style="font-size:16px;color:#888;margin-top:6px;">Our monthly homeowner ad investment</div>'],
+    [$('frame-booking').querySelector('p'),'Book the leads you speak to straight into your calendar. Automated reminders help make sure they show up.',null],
+    [$('frame-sale').querySelector('p'),"You show up to a homeowner you've already spoken to. Our training and systems help you close with confidence.",null]
+  ].map(t=>[t[0],{vet:t[0].innerHTML,lead:t[1],hybrid:t[2]}]);
+  const LIST=frameIds.map((id,i)=>[id,document.querySelectorAll('#minimap .nav-dot')[i].title]);
+  let cur='vet';
+  window.setDeck=function(d){
+    if(d===cur) return; cur=d; document.body.dataset.deck=d;
+    T.forEach(([el,v])=>el.innerHTML=v[d]??v.vet);
+    const list=LIST.slice(), v=list.findIndex(x=>x[0]==='frame-vetting');
+    if(d==='lead') list[v]=['frame-phone-ld','Leads On Your Phone'];
+    if(d==='hybrid') list.splice(v+1,0,['frame-network-hy','Network Top-Up']);
+    frameIds.splice(0,frameIds.length,...list.map(x=>x[0]));
+    $('minimap').innerHTML=list.map((x,i)=>'<button class="nav-dot" onclick="navTo('+i+')" title="'+x[1]+'"></button>').join('');
+    const D=QJ_DECKS[d];
+    $('ag-price').value='$'+Number(D.price).toLocaleString('en-AU'); $('ag-spend').value=D.spend; $('ag-length').value=D.length;
+    $('ag-price-l').textContent=D.priceL; $('ag-title').textContent=D.title; $('ag-plan').value='month'; $('ag-target').value=''; $('ag-status').textContent='';
+    ['ag-g100','ag-g500','ag-g10'].forEach(i=>$(i).checked=false);
+    $('ag-clear').click(); // signature never carries between offers; also refreshes the preview
+  };
+  $('ag-plan').addEventListener('change',e=>{$('ag-price').value=e.target.value==='once'?'$8,000':'$3,000';$('ag-price').dispatchEvent(new Event('input'));});
+  const q=new URLSearchParams(location.search).get('deck');
+  if(q==='lead'||q==='hybrid') window.addEventListener('load',()=>setTimeout(()=>switchBoard(q==='lead'?11:12),600));
 })();
 </script>
 </body>
