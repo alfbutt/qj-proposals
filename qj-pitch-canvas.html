@@ -8005,6 +8005,29 @@ async function submitSignature() {
     });
   } catch(e) {}
 
+  // Keep a full signed copy, with the signature on it
+  try {
+    var copy = document.documentElement.cloneNode(true);
+    copy.querySelectorAll('script,#sig-submit-btn').forEach(function(n){ n.remove(); });
+    var live = document.querySelectorAll('input');
+    copy.querySelectorAll('input').forEach(function(n,i){ n.setAttribute('value', live[i].value); if (live[i].checked) n.setAttribute('checked',''); n.setAttribute('disabled',''); });
+    var cv = copy.querySelector('#sig-canvas');
+    if (cv && _sigMode === 'draw') { var si=document.createElement('img'); si.src=sigData; si.style.cssText='max-width:100%;'; cv.replaceWith(si); }
+    var rec = document.createElement('div');
+    rec.style.cssText = 'margin:32px auto;max-width:720px;padding:24px;border:2px solid #222;border-radius:10px;';
+    var line = function(t){ var d=document.createElement('div'); d.textContent=t; d.style.margin='6px 0'; rec.appendChild(d); };
+    line('SIGNED AND ACCEPTED');
+    line('Signed by: ' + name);
+    line('Date: ' + new Date().toLocaleString('en-AU', { timeZone: 'Australia/Sydney' }) + ' (Sydney)');
+    line('Confirmed: read and agreed to the terms of this Agreement.');
+    if (_sigMode === 'draw') { var im=document.createElement('img'); im.src=sigData; im.alt='Signature'; im.style.cssText='max-width:360px;border-bottom:1px solid #222;'; rec.appendChild(im); }
+    else { var t=document.createElement('div'); t.textContent=typed; t.style.cssText='font:italic 32px cursive;border-bottom:1px solid #222;'; rec.appendChild(t); }
+    copy.querySelector('body').appendChild(rec);
+    var sent = await fetch('https://qj-closer-brain.netlify.app/api/call-pack', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'sign', file: location.pathname.split('/').pop(), by: name, html: '<!DOCTYPE html>' + copy.outerHTML }) });
+    if (!sent.ok) console.warn('Signed copy not saved', sent.status);
+  } catch(e) { console.warn('Signed copy error:', e); }
+
   btn.style.display = 'none';
   var banner = document.getElementById('signed-banner');
   banner.style.display = 'block';
@@ -10173,7 +10196,7 @@ window.QJ_DECKS={
       // anything that only saved on this computer is still listed
       const have=new Set(items.map(i=>i.id)); items=items.concat(local().filter(i=>!have.has(i.id)&&!i.synced));
     }catch(e){ items=local(); note='⚠️ '+e.message+' Showing what is saved on this computer.'; }
-    let seen=[]; try{ seen=await (await fetch(NOTIFY_URL)).json(); }catch(e){}
+    let copies=[]; try{ copies=(await api({action:'signedList'})).signed; }catch(e){}
     box.textContent='';
     el('div','🗂 Proposals made from your calls',box).style.cssText='font-size:20px;font-weight:900;';
     if(note) el('div',note,box).style.color='#e0a030';
@@ -10184,17 +10207,41 @@ window.QJ_DECKS={
       const d=el('details','',box); el('summary',list[0].client+'  ·  '+list.length+(list.length>1?' proposals':' proposal'),d);
       list.forEach(i=>{
         const w=el('div','',d); w.style.cssText='border-top:1px solid #2a2a33;margin-top:10px;padding-top:10px;';
-        const flag=u=>{const e=seen.find(x=>u&&x.url===u); return e?(e.signed?' ✅ signed':e.opened?' 👀 opened':' not opened yet'):'';};
+        const badge=el('div','',w); badge.className='pl-badge'; badge.dataset.agr=i.agreement; badge.style.cssText='font-weight:800;margin-bottom:6px;';
+        const file=String(i.agreement).split('/').pop();
+        const view=el('button','📄 View signed copy',w); view.className='pl-signed'; view.dataset.file=file; view.style.display=copies.includes(file.replace('.html',''))?'inline-block':'none';
+        view.onclick=()=>showSigned(file);
         el('div',(names[i.offer]||i.offer)+' · '+new Date(i.at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(i.email?' · '+i.email:''),w).style.color='#999';
         el('div',i.subject,w).style.cssText='font-weight:700;margin-top:6px;';
         const t=el('textarea','',w); t.rows=10; t.value=i.body;
-        for(const [label,u] of [['Open proposal',i.proposal],['Open agreement',i.agreement]]) if(/^https:/.test(u)){const a=el('a',label+flag(u),w); a.href=u; a.target='_blank';}
+        for(const [label,u] of [['Open proposal',i.proposal],['Open agreement',i.agreement]]) if(/^https:/.test(u)){const a=el('a',label,w); a.href=u; a.target='_blank';}
         const c=el('button','Copy message',w); c.onclick=()=>navigator.clipboard.writeText(t.value).then(()=>c.textContent='Copied ✓');
         const m=el('a','Open in email app',w); m.href='#'; m.onclick=()=>{m.href='mailto:'+encodeURIComponent(i.email)+'?subject='+encodeURIComponent(i.subject)+'&body='+encodeURIComponent(t.value);};
         el('button','Remove',w).onclick=async()=>{ if(!confirm('Remove this from the pipeline? The proposal links keep working.')) return; try{await api({action:'remove',id:i.id});}catch(e){alert(e.message);return;} keep(local().filter(x=>x.id!==i.id)); showCallPipeline(); };
       });
     });
+    await refreshStatus();
   };
+  // signed / opened status, refreshed while the pipeline is open
+  async function refreshStatus(){
+    let seen; try{ seen=await (await fetch(NOTIFY_URL,{cache:'no-store'})).json(); }catch(e){ return; }
+    let copies=null; try{ copies=(await api({action:'signedList'})).signed; }catch(e){}
+    document.querySelectorAll('#pl2 .pl-badge').forEach(b=>{
+      const e=seen.find(x=>x.url===b.dataset.agr)||{};
+      const copy=copies&&copies.includes(b.dataset.agr.split('/').pop().replace('.html',''));
+      b.textContent=(e.signed||copy)?'✅ Accepted and signed'+(e.signedBy?' by '+e.signedBy:'')+(e.signedAt&&!isNaN(new Date(e.signedAt))?' on '+new Date(e.signedAt).toLocaleDateString('en-AU'):''):e.opened?'👀 Opened, not signed yet':'⏳ Not opened yet';
+      b.style.color=(e.signed||copy)?'#4caf50':e.opened?'#e0a030':'#888';
+    });
+    if(copies) document.querySelectorAll('#pl2 .pl-signed').forEach(v=>v.style.display=copies.includes(v.dataset.file.replace('.html',''))?'inline-block':'none');
+  }
+  setInterval(()=>{ if($('pl2').style.display==='block' && !document.hidden) refreshStatus(); },60000);
+  // shown in a frame that cannot run scripts
+  async function showSigned(file){
+    let html; try{ html=(await api({action:'signedCopy',file})).html; }catch(e){ alert(e.message); return; }
+    const o=el('div','',document.body); o.style.cssText='position:fixed;inset:0;z-index:2000;background:#0d0d10;display:flex;flex-direction:column;padding:10px;gap:8px;';
+    const bar=el('div','',o), f=el('iframe','',o); f.setAttribute('sandbox','allow-same-origin allow-modals'); f.style.cssText='flex:1;border:0;background:#fff;border-radius:8px;'; f.srcdoc=html;
+    for(const [label,fn] of [['🖨 Save as PDF / print',()=>f.contentWindow.print()],['Close',()=>o.remove()]]){ const b=el('button',label,bar); b.style.cssText='margin-right:8px;padding:9px 14px;border-radius:8px;border:1px solid #C9A225;background:#1a1a1a;color:#DAB876;font-weight:800;cursor:pointer;'; b.onclick=fn; }
+  }
   const run=async fn=>{ if(busy) return; busy=true; try{ await fn(); }catch(e){ say('⚠️ '+e.message); } busy=false; };
   function reset(){ pack=null; $('call-go').style.display='none'; $('call-mail').innerHTML=''; }
 
