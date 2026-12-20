@@ -778,6 +778,11 @@
 <style>
 #world > #frame-ads, #world > #frame-finance, #world > #frame-portal, #world > #frame-pricing-a2, #world > #frame-pricing,
 #world > #frame-pricing-b, #world > #frame-pricing-c, #world > #frame-guarantee, #world > #frame-agreement, #world > #frame-pricing-fs { display:none !important; }
+.sale-quotes{display:none}
+#world > #frame-sale .sale-train{display:none}
+#world > #frame-sale .sale-quotes{display:block}
+body[data-deck="lead"] #world > #frame-sale .sale-train{display:block}
+body[data-deck="lead"] #world > #frame-sale .sale-quotes{display:none}
 .ag-l{font-size:11px;font-weight:800;color:#555;text-transform:uppercase;display:block;}
 .ag-l input,.ag-l canvas{display:block;width:100%;margin-top:5px;border:1.5px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff;}
 .ag-l input{height:44px;padding:0 12px;font-size:15px;}
@@ -1537,6 +1542,7 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
     ════════════════════════════════════════ -->
     <div class="frame" id="frame-sale" style="left:4280px;top:80px;width:480px;" data-w="480" data-h="460">
       <div class="frame-handle"><span></span><span></span><span></span></div>
+      <div class="sale-train">
       <div class="frame-label">Step 04 — Close</div>
       <h2>Nail The Sale</h2>
       <p>You show up to a pre-sold, budget-qualified homeowner. Our training and systems help you close with confidence.</p>
@@ -1561,6 +1567,18 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
       <div style="background:linear-gradient(135deg,var(--charcoal),#2a2a2a);border-radius:10px;padding:14px;color:white;text-align:center;">
         <div style="font-size:24px;font-weight:900;color:var(--gold);letter-spacing:1px;">NAIL THE SALE</div>
         <div style="font-size:12px;color:#aaa;margin-top:4px;">Full sales training included with your program</div>
+      </div>
+      </div>
+      <div class="sale-quotes">
+        <div class="frame-label">Step 04 — Your Appointments</div>
+        <h2>Your Guaranteed Quotes</h2>
+        <p>Our team vets every homeowner, so you spend your time quoting real jobs.</p>
+        <div style="background:linear-gradient(135deg,var(--charcoal),#2a2a2a);border-radius:12px;padding:30px 16px;color:white;text-align:center;margin-top:14px;">
+          <div style="font-size:96px;line-height:1;font-weight:900;color:var(--gold);">10+</div>
+          <div style="font-size:21px;font-weight:800;margin-top:10px;">Qualified job quotes</div>
+          <div style="font-size:15px;color:#bbb;margin-top:4px;">every 30 days</div>
+        </div>
+        <div style="background:var(--cream);border-radius:10px;padding:14px;margin-top:14px;text-align:center;font-size:14px;font-weight:700;">We guarantee your company a minimum of 10 qualified job quotes every 30 days.</div>
       </div>
     </div>
 
@@ -10011,12 +10029,14 @@ window.QJ_DECKS={
   ].map(t=>[t[0],{vet:t[0].innerHTML,lead:t[1],hybrid:t[2]}]);
   const LIST=frameIds.map((id,i)=>[id,document.querySelectorAll('#minimap .nav-dot')[i].title]);
   let cur='vet';
+  document.querySelectorAll('#minimap .nav-dot')[frameIds.indexOf('frame-sale')].title='Guaranteed Quotes';
   window.setDeck=function(d){
     if(d===cur) return; cur=d; document.body.dataset.deck=d;
     T.forEach(([el,v])=>el.innerHTML=v[d]??v.vet);
     const list=LIST.slice(), v=list.findIndex(x=>x[0]==='frame-vetting');
     if(d==='lead') list[v]=['frame-phone-ld','Leads On Your Phone'];
     if(d==='hybrid') list.splice(list.findIndex(x=>x[0]==='frame-sale'),0,['frame-network-hy','Network Top-Up']);
+    list.forEach((x,i)=>{ if(x[0]==='frame-sale') list[i]=[x[0], d==='lead'?'Nail The Sale':'Guaranteed Quotes']; });
     frameIds.splice(0,frameIds.length,...list.map(x=>x[0]));
     $('minimap').innerHTML=list.map((x,i)=>'<button class="nav-dot" onclick="navTo('+i+')" title="'+x[1]+'"></button>').join('');
     const D=QJ_DECKS[d];
