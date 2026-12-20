@@ -798,6 +798,8 @@
 .fs-cap{color:#fff;font-size:11px;font-weight:700;padding:8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .tl-btn{padding:8px 4px;border:1.5px solid #ddd;border-radius:8px;background:#fff;font-size:11px;font-weight:700;cursor:pointer;}
 .tl-btn.on{background:#1a1a1a;color:#DAB876;border-color:#1a1a1a;}
+.app-tab{flex:1;padding:10px 4px;border:1px solid #333;border-radius:8px;background:#1b1b1b;color:#bbb;font-size:12px;font-weight:700;cursor:pointer;}
+.app-tab.on{background:#DAB876;color:#000;border-color:#DAB876;}
 .fs-arrow{width:34px;height:34px;border-radius:50%;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer;}
 </style>
 </head>
@@ -1631,6 +1633,19 @@
 
     </div>
 
+    <div class="frame" id="frame-app-fs" style="left:5840px;top:1500px;width:900px;background:transparent;border:0;box-shadow:none;padding:0;" data-w="900" data-h="760">
+      <svg width="900" height="110" style="display:block;"><path d="M450 0 V88 M420 62 L450 96 L480 62" fill="none" stroke="#C9A225" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="background:#111;border-radius:22px;padding:22px 26px;box-shadow:0 8px 30px rgba(0,0,0,0.25);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div><div style="color:#fff;font-size:22px;font-weight:900;">📱 The Quality Jobs App</div><div style="color:#999;font-size:12px;margin-top:3px;">Quote your jobs and see the revenue they bring in</div></div>
+          <a href="https://quotes.qualityjobs.com.au/" target="_blank" style="color:#000;background:#DAB876;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;">Open app ↗</a>
+        </div>
+        <div style="display:flex;gap:8px;margin:16px 0;"><button class="app-tab on" data-t="0">📊 Revenue</button><button class="app-tab" data-t="1">✅ Accepted quotes</button><button class="app-tab" data-t="2">🧾 Quote a job</button></div>
+        <div style="min-height:330px;"><div class="app-pane" style="display:block;"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"><div style="background:#1b1b1b;border-radius:10px;padding:14px;text-align:center;"><div style="font-size:26px;font-weight:900;color:#4caf50;">$87,950</div><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;margin-top:4px;">Revenue won</div></div><div style="background:#1b1b1b;border-radius:10px;padding:14px;text-align:center;"><div style="font-size:26px;font-weight:900;color:#DAB876;">3</div><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;margin-top:4px;">Accepted quotes</div></div><div style="background:#1b1b1b;border-radius:10px;padding:14px;text-align:center;"><div style="font-size:26px;font-weight:900;color:#fff;">50%</div><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;margin-top:4px;">Win rate</div></div></div><div style="font-size:11px;font-weight:800;color:#DAB876;text-transform:uppercase;letter-spacing:1px;margin:18px 0 4px;">Revenue by service</div><div style="margin:10px 0;"><div style="display:flex;justify-content:space-between;font-size:12px;color:#ddd;"><span>Bathroom renovations</span><strong>$25,350</strong></div><div style="height:8px;background:#222;border-radius:4px;margin-top:5px;"><div style="height:8px;width:29%;border-radius:4px;background:linear-gradient(90deg,#DAB876,#A97C3F);"></div></div></div><div style="margin:10px 0;"><div style="display:flex;justify-content:space-between;font-size:12px;color:#ddd;"><span>Kitchen renovations</span><strong>$32,400</strong></div><div style="height:8px;background:#222;border-radius:4px;margin-top:5px;"><div style="height:8px;width:37%;border-radius:4px;background:linear-gradient(90deg,#DAB876,#A97C3F);"></div></div></div><div style="margin:10px 0;"><div style="display:flex;justify-content:space-between;font-size:12px;color:#ddd;"><span>Extensions &amp; other</span><strong>$30,200</strong></div><div style="height:8px;background:#222;border-radius:4px;margin-top:5px;"><div style="height:8px;width:34%;border-radius:4px;background:linear-gradient(90deg,#DAB876,#A97C3F);"></div></div></div></div><div class="app-pane" style="display:none;"><div style="font-size:11px;font-weight:800;color:#DAB876;text-transform:uppercase;letter-spacing:1px;margin:18px 0 4px;">Accepted quotes</div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #2a2a2a;font-size:13px;color:#eee;"><span style="flex:1;">Ensuite renovation</span><span style="color:#999;">Accepted</span><strong style="color:#DAB876;width:80px;text-align:right;">$25,350</strong></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #2a2a2a;font-size:13px;color:#eee;"><span style="flex:1;">Kitchen renovation</span><span style="color:#999;">Accepted</span><strong style="color:#DAB876;width:80px;text-align:right;">$32,400</strong></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #2a2a2a;font-size:13px;color:#eee;"><span style="flex:1;">Rear extension</span><span style="color:#999;">Accepted</span><strong style="color:#DAB876;width:80px;text-align:right;">$30,200</strong></div></div><div class="app-pane" style="display:none;"><div style="font-size:11px;font-weight:800;color:#DAB876;text-transform:uppercase;letter-spacing:1px;margin:18px 0 4px;">New quote</div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #2a2a2a;font-size:13px;color:#eee;"><span style="flex:1;">Demolition &amp; disposal</span><span style="color:#999;">1</span><strong style="color:#DAB876;width:80px;text-align:right;">$2,400</strong></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #2a2a2a;font-size:13px;color:#eee;"><span style="flex:1;">Waterproofing</span><span style="color:#999;">1</span><strong style="color:#DAB876;width:80px;text-align:right;">$1,850</strong></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #2a2a2a;font-size:13px;color:#eee;"><span style="flex:1;">Tiling: floor &amp; walls</span><span style="color:#999;">1</span><strong style="color:#DAB876;width:80px;text-align:right;">$6,200</strong></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #2a2a2a;font-size:13px;color:#eee;"><span style="flex:1;">Fixtures &amp; fit-off</span><span style="color:#999;">1</span><strong style="color:#DAB876;width:80px;text-align:right;">$7,900</strong></div><div style="display:flex;justify-content:space-between;padding:14px 0;font-size:18px;font-weight:900;color:#fff;"><span>Total</span><span>$18,350</span></div><div style="background:linear-gradient(135deg,#C9A225,#E8C04A);color:#000;border-radius:8px;padding:12px;text-align:center;font-weight:800;font-size:13px;">Send quote to homeowner</div><div style="font-size:11px;color:#999;text-align:center;margin-top:8px;">Follow-ups send automatically until they answer</div></div></div>
+        <div style="font-size:10px;color:#666;text-align:right;">Example figures</div>
+      </div>
+    </div>
+
     <!-- ════════════════════════════════════════
          FRAME 7: ROI & DATA TRACKING
     ════════════════════════════════════════ -->
@@ -2120,7 +2135,8 @@
   <button class="nav-dot" onclick="navTo(8)" title="Booking"></button>
   <button class="nav-dot" onclick="navTo(9)" title="Sale / Close"></button>
   <button class="nav-dot" onclick="navTo(10)" title="Quoting Software"></button>
-  <button class="nav-dot" onclick="navTo(11)" title="Agreement"></button>
+  <button class="nav-dot" onclick="navTo(11)" title="QJ App"></button>
+  <button class="nav-dot" onclick="navTo(12)" title="Agreement"></button>
 </div>
 
 </div><!-- end board1 -->
@@ -4673,7 +4689,7 @@ function clearDrawing() {
 // ── NAVIGATION ────────────────────────────────────────
 const frameIds = [
   'frame-clients','frame-testimonials','frame-title','frame-social','frame-ads-fs','frame-landing-page','frame-tools-fs',
-  'frame-vetting','frame-booking','frame-sale','frame-quoting','frame-agreement-fs'
+  'frame-vetting','frame-booking','frame-sale','frame-quoting','frame-app-fs','frame-agreement-fs'
 ];
 
 function navTo(idx) {
@@ -5288,7 +5304,7 @@ function initBoard4() {
   if (b4initialized) return;
   b4initialized = true;
 
-  const SKIP = ['frame-tools-fs', 'frame-agreement-fs', 'frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
+  const SKIP = ['frame-app-fs', 'frame-tools-fs', 'frame-agreement-fs', 'frame-ads-fs', 'frame-pricing-fs', 'frame-pricing', 'frame-pricing-b', 'frame-pricing-c', 'frame-pricing-a2', 'frame-clients'];
   const minimap = document.getElementById('minimap-b4');
   let dotIdx = 0;
 
@@ -9888,6 +9904,13 @@ function fsScroll(btn,d){ btn.closest('div').parentElement.querySelector('.fs-ra
   const show=b=>{bs.forEach(x=>x.classList.toggle('on',x===b));document.getElementById('tl-frame').src=b.dataset.url;document.getElementById('tl-open').href=b.dataset.url;};
   bs.forEach(b=>{b.addEventListener('mousedown',e=>e.stopPropagation());b.addEventListener('click',()=>show(b));});
   show(bs[0]);
+})();
+</script>
+<script>
+(function(){
+  const f=document.getElementById('frame-app-fs'); if(!f) return;
+  const tabs=[...f.querySelectorAll('.app-tab')], panes=[...f.querySelectorAll('.app-pane')];
+  tabs.forEach((b,i)=>{b.addEventListener('mousedown',e=>e.stopPropagation());b.addEventListener('click',()=>{tabs.forEach((x,j)=>x.classList.toggle('on',i===j));panes.forEach((p,j)=>p.style.display=i===j?'block':'none');});});
 })();
 </script>
 </body>
