@@ -806,6 +806,11 @@ body[data-deck="lead"] #world > #frame-vetting, body[data-deck="lead"] .ag-guar 
 #board3,#board6,#board8,#board9,#board10{top:140px;}
 #soon{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:999;background:#f0ede4;align-items:center;justify-content:center;text-align:center;font-size:15px;color:#666;padding:20px;}
 #prop-offer{display:none;margin:0 0 12px;padding:10px 12px;border:1px solid #C9A225;border-radius:10px;color:#eee;font-size:12px;line-height:1.6;}
+#pa-leadmagnet,#pa-lm-bar-btn,#vp-lm-btn{display:none !important;}
+#call-box{margin:0 0 14px;padding:12px;border:1px solid #333;border-radius:10px;color:#ddd;font-size:12px;line-height:1.5;}
+#call-box button,#call-box select,#call-mail a{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #C9A225;background:#1a1a1a;color:#DAB876;font-weight:800;font-size:12px;cursor:pointer;text-align:center;text-decoration:none;}
+#call-go{background:#C9A225 !important;color:#000 !important;}
+#call-mail input,#call-mail textarea{width:100%;box-sizing:border-box;margin-top:6px;background:#0d0d16;border:1px solid #2a2a3a;border-radius:8px;padding:8px;color:#eee;font:12px/1.5 inherit;}
 .fs-rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-behavior:smooth;overscroll-behavior:contain;touch-action:pan-x;cursor:grab;}
 .fs-ad{flex:0 0 226px;position:relative;background:#000;border-radius:12px;overflow:hidden;cursor:pointer;}
 .fs-ad video{width:100%;height:400px;object-fit:cover;display:block;}
@@ -8073,6 +8078,7 @@ if (document.readyState === 'loading') {
     const free = 'Quality Jobs will continue managing all campaigns at <strong>no management fee</strong>';
     if (b.g100) g.push(['$100,000 Confirmed Work Guarantee', `Quality Jobs guarantees that ${clientName} will achieve a minimum of <strong>$100,000 in confirmed work</strong> from leads generated through the programme over a 90-day period from campaign launch. If this is not reached, ${free} for a further <strong>1 month</strong>.`]);
     if (b.g500) g.push(['$500,000 Pipeline Opportunity Guarantee', `Quality Jobs guarantees to generate a minimum of <strong>$500,000 in pipeline opportunity</strong> (the combined value of quotes issued and leads passed to ${clientName}) over a 90-day period from campaign launch. If this is not reached, ${free} until it is.`]);
+    if (b.gdep) g.push(['5 Deposit Guarantee', `Quality Jobs guarantees that ${clientName} will secure a minimum of <strong>5 client deposits</strong> from leads generated through the programme within 90 days of campaign launch. If this is not reached, ${free} for a further <strong>1 month</strong>.`]);
     if (b.g10) g.push(['Monthly Job Quote Guarantee', `Quality Jobs guarantees a minimum of <strong>10 job quotes every month</strong> of the programme. If any month falls short, ${free} for a further <strong>1 month</strong>.`]);
     const sec = g.length ? `<h2>0. Guarantees</h2>` + g.map(x => `<div class="guarantee-box" style="margin-top:12px;"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('')
       + `<p style="margin-top:14px;">Guarantees apply to management fees only; ad spend continues to be paid during any free period.</p><p><strong>Conditions.</strong> The guarantees in this section do not apply if ${clientName} does not maintain the agreed ad spend, does not pay a management fee when due, or ends this Agreement early other than for Quality Jobs' breach.</p><hr>` : '';
@@ -10053,7 +10059,7 @@ window.QJ_DECKS={
     hybrid:{n:'Hybrid Network',price:'$3,000 per month + GST',length:'3 months'}
   };
   const INDUSTRIES=[['reno','Renovation'],['roof','Roofing'],['doors','Windows & Doors'],['land','Landscaping'],['conc','Concrete'],['homes','Custom Homes']];
-  const DECK={lead:11,vet:1,hybrid:12}, TOOLS=[[4,'Miro Board'],[7,'Painting'],[6,'Web Agent'],[8,'Ads'],[9,'Video'],[10,'Quote Network']];
+  const DECK={lead:11,vet:1,hybrid:12}, TOOLS=[[4,'Miro Board']], PRESALES=[[6,'Web Agent'],[8,'Ads'],[9,'Video'],[10,'Quote Network']];
   let group='reno', offer='vet', board=1, prop=null;
 
   const btn=(label,on,act,title)=>{const b=document.createElement('button');b.className='tab-btn'+(on?' active':'');b.textContent=label;if(title)b.title=title;b.onclick=act;return b;};
@@ -10064,7 +10070,9 @@ window.QJ_DECKS={
     top.insertAdjacentHTML('beforeend','<span class="nv-sep"></span>');
     top.appendChild(btn('📄 Proposals',group==='prop',()=>openProposalTab(prop||'lead')));
     top.appendChild(btn('Tools',group==='tools',()=>switchBoard(4)));
-    if(group==='prop') Object.keys(OFFERS).forEach(o=>sub.appendChild(btn(OFFERS[o].n+' Proposal',prop===o,()=>openProposalTab(o))));
+    top.appendChild(btn('🎙 Closer Copilot',false,()=>window.open('https://dashboard.qualityjobs.com.au/qj-sales-call.html#live','qjcopilot'),'Open the live call copilot'));
+    if(group==='prop'){ Object.keys(OFFERS).forEach(o=>sub.appendChild(btn(OFFERS[o].n+' Proposal',prop===o,()=>openProposalTab(o))));
+      sub.insertAdjacentHTML('beforeend','<span class="nv-sep"></span>'); PRESALES.forEach(([i,n])=>sub.appendChild(btn(n,board===i,()=>switchBoard(i)))); }
     else if(group==='tools'){ TOOLS.forEach(([i,n])=>sub.appendChild(btn(n,board===i,()=>switchBoard(i)))); sub.appendChild(btn('🔑 Setup',false,()=>qjSetupToken(),'Save upload token to this browser')); }
     else Object.keys(OFFERS).filter(o=>!(o==='hybrid'&&(group==='conc'||group==='homes'))).forEach(o=>sub.appendChild(btn(OFFERS[o].n,offer===o,()=>group==='reno'?switchBoard(DECK[o]):(offer=o,soon(),render()))));
     nav.append(top,sub);
@@ -10083,7 +10091,7 @@ window.QJ_DECKS={
     board=tabNo; $('soon').style.display='none';
     const deck=Object.keys(DECK).find(o=>DECK[o]===tabNo);
     if(deck){ group='reno'; offer=deck; }
-    else if(tabNo===3 && prop){ group='prop'; }
+    else if((tabNo===3 && prop) || PRESALES.some(x=>x[0]===tabNo)){ group='prop'; }
     else group='tools';
     if(tabNo!==3) prop=null;
     $('prop-offer').style.display=prop?'block':'none';
@@ -10105,21 +10113,91 @@ window.QJ_DECKS={
       const c=$('calloff-toggle'); if(c && c.dataset.on!=='false') c.click();
       $('pa-iframe').style.display='none'; $('pa-placeholder').style.display='';
       $('prop-offer').innerHTML='<b style="color:#DAB876;">'+O.n+' proposal</b><br>Price, ad spend and agreement terms are set for this offer. Guarantees are off unless you switch them on.'
-        +(o==='lead'?'':'<label style="display:block;margin-top:4px;"><input type="checkbox" id="prop-g10"> Guarantee 10 job quotes a month</label>')
+        +(o==='lead'?'':'<label style="display:block;margin-top:4px;"><input type="checkbox" id="prop-g10"> Guarantee 10 job quotes a month</label><label style="display:block;"><input type="checkbox" id="prop-gdep"> Guarantee 5 deposits in 90 days</label>')
         +(o==='hybrid'?'<div style="color:#999;">For the one-off option, set the price to $8,000 + GST (one-off).</div>':'');
     }
     switchBoard(3);
   }
+  window.openProposalTab=openProposalTab;
   // agreements made from a proposal tab get that offer's terms
   const build=window._buildAgreement;
   window._buildAgreement=function(...a){
     if(window._boardAgr || !prop) return build(...a);
     const price=$('pa-price').value.trim()||OFFERS[prop].price, on=id=>$(id)&&$(id).dataset.on==='true';
     window._boardAgr={deck:prop,once:/one-?off/i.test(price),target:'',price,preview:false,
-      g100:prop!=='lead'&&$('guarantee-toggle').dataset.on!=='false', g500:prop!=='lead'&&on('pipeline-guarantee-toggle'), g10:!!($('prop-g10')&&$('prop-g10').checked)};
+      gdep:prop!=='lead'&&!!($('prop-gdep')&&$('prop-gdep').checked), g100:prop!=='lead'&&$('guarantee-toggle').dataset.on!=='false', g500:prop!=='lead'&&on('pipeline-guarantee-toggle'), g10:!!($('prop-g10')&&$('prop-g10').checked)};
     return build(...a).finally(()=>{window._boardAgr=null;});
   };
   render();
+})();
+</script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), API='https://qj-closer-brain.netlify.app/api/call-pack';
+  $('prop-offer').insertAdjacentHTML('afterend','<div id="call-box" style="display:none;"><b style="color:#DAB876;">📞 Build from a sales call</b><div>Pulls the Fathom transcript, fills the form and ticks only the guarantees you offered. You check it before anything is created.</div><button id="call-latest">Use my latest Fathom call</button><select id="call-list" style="display:none;"></select><button id="call-paste">Read the transcript I pasted below</button><div id="call-status" style="margin-top:8px;white-space:pre-line;"></div><button id="call-go" style="display:none;">✅ Create agreement, proposal &amp; email</button><div id="call-mail"></div></div>');
+  // only on the three proposal tabs
+  new MutationObserver(()=>{$('call-box').style.display=$('prop-offer').style.display==='block'?'block':'none';}).observe($('prop-offer'),{attributes:true});
+  let pack=null, busy=false;
+  const say=t=>$('call-status').textContent=t;
+  async function api(body){
+    let pass=localStorage.getItem('qj-call-pass');
+    if(!pass){ pass=prompt('Call passcode (the QJ_CALL_PASS you set in Netlify):'); if(!pass) throw new Error('No passcode entered.'); localStorage.setItem('qj-call-pass',pass); }
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','x-qj-pass':pass},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({error:'The call service did not answer ('+r.status+').'}));
+    if(r.status===401) localStorage.removeItem('qj-call-pass');
+    if(!r.ok) throw new Error(d.error);
+    return d;
+  }
+  const run=async fn=>{ if(busy) return; busy=true; try{ await fn(); }catch(e){ say('⚠️ '+e.message); } busy=false; };
+  function reset(){ pack=null; $('call-go').style.display='none'; $('call-mail').innerHTML=''; }
+
+  async function read(body){
+    reset(); say('Reading the call… this takes up to a minute.');
+    const d=await api({action:'read',...body});
+    const offer=d.offer==='unknown'?(($('prop-offer').textContent.match(/Lead Gen|Hybrid/)||[''])[0]==='Lead Gen'?'lead':/Hybrid/.test($('prop-offer').textContent)?'hybrid':'vet'):d.offer;
+    openProposalTab(offer);
+    // clear anything left from a previous client
+    for(const [id,v] of [['pa-client-name',d.client_name],['pa-contact-name',d.contact_name],['pa-niche',d.niche],['pa-goal',d.goal],['pa-pain',d.pain_points.join('\n')],['pa-transcript',d.summary],['pa-agreement-url','']]) $(id).value=v||'';
+    if(d.price) $('pa-price').value=d.price; else if(offer==='hybrid'&&d.one_off) $('pa-price').value='$8,000 + GST (one-off)';
+    if(d.ad_spend_per_day) $('pa-adspend-min').value=$('pa-adspend-covers').value='$'+d.ad_spend_per_day+'/day';
+    if(d.length) $('pa-duration').value=d.length;
+    const set=(id,knob,want)=>{const t=$(id); if((t.dataset.on!=='false')!==want) knob();};
+    const lead=offer==='lead';
+    set('guarantee-toggle',toggleGuarantee,!lead&&d.g100.offered); set('pipeline-guarantee-toggle',togglePipelineGuarantee,!lead&&d.g500.offered);
+    if($('prop-gdep')) $('prop-gdep').checked=d.deposits.offered; if($('prop-g10')) $('prop-g10').checked=false;
+    pack={d,offer};
+    const g=(n,x)=>(x.offered&&!lead?'ON  ':'off ')+n+(x.offered?' — “'+x.quote+'”':'');
+    const notes=d.check.concat(lead&&(d.g100.offered||d.g500.offered||d.deposits.offered)?['A guarantee was mentioned but Lead Gen agreements carry none.']:[]);
+    say('Check these before creating:\nClient: '+(d.client_name||'NOT FOUND — type it below')+'\nOffer: '+offer+(d.offer==='unknown'?' (not clear on the call)':'')+'\nPrice: '+$('pa-price').value+'\nAd spend: '+$('pa-adspend-min').value+(d.ad_spend_per_day?'':' (not mentioned, standard used)')+'\nLength: '+$('pa-duration').value
+      +'\n\n'+g('$100k in 3 months',d.g100)+'\n'+g('$500k pipeline',d.g500)+'\n'+g('5 deposits in 90 days',d.deposits)+(notes.length?'\n\n⚠️ '+notes.join('\n⚠️ '):''));
+    $('call-go').style.display='block';
+  }
+
+  $('call-latest').onclick=()=>run(async()=>{
+    say('Getting your Fathom calls…');
+    const {meetings}=await api({action:'list'}); if(!meetings.length) throw new Error('Fathom returned no calls.');
+    const l=$('call-list'); l.innerHTML=''; meetings.forEach(m=>l.add(new Option(m.title+' — '+new Date(m.at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),m.id)));
+    l.style.display='block'; await read({recordingId:meetings[0].id});
+  });
+  $('call-list').onchange=e=>run(()=>read({recordingId:e.target.value}));
+  $('call-paste').onclick=()=>run(()=>read({transcript:$('pa-transcript').value}));
+
+  $('call-go').onclick=()=>run(async()=>{
+    if(!$('pa-client-name').value.trim()) throw new Error('Type the client name first.');
+    const b=$('call-go'); b.style.display='none'; const report=$('call-status').textContent;
+    say(report+'\n\nCreating the agreement…');
+    $('pa-agreement-url').value=''; await _buildAgreement('https://proposals.qualityjobs.com.au');
+    const agr=$('pa-agreement-url').value; if(!agr){ b.style.display='block'; throw new Error('The agreement did not upload. Try again.'); }
+    say(report+'\n\nAgreement ready. Creating the proposal…');
+    let prop=''; try{ proposalDataUrl=null; await _buildProposal(null,{pain:pack.d.pain_points,insight:[]}); prop=/^https?:/.test(proposalDataUrl||'')?proposalDataUrl:''; }catch(e){ console.error(e); }
+    say(report+'\n\n✅ Done. Read both links before you send.'+(prop?'':'\n⚠️ The proposal did not upload, so the email only has the agreement.'));
+    let body=pack.d.email_body.replace('{{AGREEMENT_LINK}}','Your agreement: '+agr).replace('{{PROPOSAL_LINK}}',prop?'Your proposal: '+prop:'');
+    if(!body.includes(agr)) body+='\n\nYour agreement: '+agr;
+    const m=$('call-mail'); m.innerHTML='<input id="m-to" placeholder="Client email"><input id="m-sub"><textarea id="m-body" rows="14"></textarea><a id="m-agr" target="_blank">Open the agreement</a><button id="m-copy">📋 Copy email</button><a id="m-send">✉️ Open in my email app</a>';
+    $('m-to').value=pack.d.contact_email||''; $('m-sub').value=pack.d.email_subject; $('m-body').value=body; $('m-agr').href=agr;
+    $('m-copy').onclick=()=>navigator.clipboard.writeText($('m-body').value).then(()=>$('m-copy').textContent='Copied ✓');
+    $('m-send').onclick=()=>{$('m-send').href='mailto:'+encodeURIComponent($('m-to').value)+'?subject='+encodeURIComponent($('m-sub').value)+'&body='+encodeURIComponent($('m-body').value);};
+  });
 })();
 </script>
 </body>
